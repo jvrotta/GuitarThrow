@@ -1,11 +1,17 @@
+/* Tokens and shared parts. Menus (home, library, song page, tab bar, covers): menu/menu.css. */
 :root {
-  --bg: #0d0f14;
-  --surface: #161a22;
-  --surface-2: #1e232d;
-  --line: #2a303c;
-  --text: #eef0f5;
-  --muted: #8b93a3;
-  --accent: #f5a524;
+  --bg: #0a0a0b;
+  --surface: #161618;
+  --surface-2: #1f1f22;
+  --line: #2c2c31;
+  --glass: rgba(255, 255, 255, 0.06);
+  --glass-2: rgba(255, 255, 255, 0.1);
+  --edge: rgba(255, 255, 255, 0.09);
+  --text: #f4f4f5;
+  --muted: #a1a1aa;
+  --dim: #71717a;
+  --accent: #ff9f1c;
+  --on-accent: #1a0e00;
   --ok: #3dd68c;
   --near: #f5a524;
   --far: #ff6b5b;
@@ -16,6 +22,7 @@
   --finger-3: #ffd23f;
   --finger-4: #ff79c6;
   --radius: 16px;
+  --tabbar: calc(96px + env(safe-area-inset-bottom));
   color-scheme: dark;
   font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
@@ -26,7 +33,7 @@
 html, body {
   margin: 0;
   height: 100%;
-  background: radial-gradient(120% 80% at 50% 0%, #161b26 0%, var(--bg) 60%) fixed, var(--bg);
+  background: var(--bg);
   color: var(--text);
   overscroll-behavior: none;
   -webkit-user-select: none;
@@ -47,37 +54,6 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .far { color: var(--far); }
 .error { color: var(--far); }
 
-/* ---------- Home ---------- */
-.home { min-height: 100dvh; display: flex; flex-direction: column; gap: 28px; padding: 24px 20px 16px; }
-.brand { display: flex; align-items: center; gap: 14px; }
-.logo { width: 52px; height: 52px; flex: none; }
-.brand h1 { margin: 0; font-size: 1.6rem; font-weight: 800; letter-spacing: -0.02em; }
-.brand p { margin: 2px 0 0; color: var(--muted); }
-.home-body { display: grid; gap: 20px; flex: 1; align-content: start; }
-
-.hero-card {
-  display: flex; align-items: center; gap: 16px; width: 100%; padding: 22px 20px; text-align: left;
-  border: 1px solid #f5a52440; border-radius: 20px;
-  background: linear-gradient(135deg, #f5a52426, #f5a52408 60%), var(--surface);
-  box-shadow: 0 10px 30px -12px #f5a52440;
-}
-.hero-card:active { transform: scale(0.98); }
-.hero-icon { width: 52px; height: 52px; flex: none; display: grid; place-items: center; border-radius: 14px; background: var(--accent); color: #1a1205; }
-.hero-icon svg { width: 30px; height: 30px; }
-.hero-text { flex: 1; display: grid; gap: 2px; }
-.hero-text strong { font-size: 1.3rem; }
-.hero-text span { color: var(--muted); }
-.chevron { font-size: 2rem; color: var(--accent); line-height: 1; }
-
-.home footer { color: var(--muted); font-size: 0.75rem; text-align: center; }
-
-@media (orientation: landscape) and (max-height: 500px) {
-  .home { flex-direction: row; flex-wrap: wrap; align-items: flex-start; gap: 24px; }
-  .brand { width: 34%; flex-direction: column; align-items: flex-start; }
-  .home-body { flex: 1; }
-  .home footer { width: 100%; }
-}
-
 /* ---------- Shared screen parts (bar, overlay, sheet) — tuner layout lives in tuner.css ---------- */
 .bar { display: flex; align-items: center; justify-content: space-between; }
 .bar h2 { margin: 0; font-size: 1.05rem; font-weight: 600; }
@@ -87,9 +63,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
 
 .overlay {
   position: absolute; inset: 0; z-index: 5; border: 0; display: grid; place-content: center; gap: 10px; text-align: center; padding: 24px;
-  background: #0d0f14cc; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  background: #0a0a0bcc; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
 }
-.overlay strong { font-size: 1.3rem; padding: 16px 28px; border-radius: 999px; background: var(--accent); color: #1a1205; }
+.overlay strong { font-size: 1.3rem; padding: 16px 28px; border-radius: 999px; background: var(--accent); color: var(--on-accent); }
 
 .sheet {
   position: absolute; left: 0; right: 0; bottom: 0; z-index: 6; max-height: 70%; overflow: auto;

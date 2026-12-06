@@ -8,7 +8,7 @@ em dois modos: **Espera** (só avança ao acertar) e **Play-along** (no andament
 
 ## Estado atual
 
-Marco atual: **M4 + M5 + M6 (parcial) prontos sem violão — acordes, Play-along, calibração, Ajustes, progresso, importação, estantes Rock, Metal e Tradicionais e clássicas por nível; aguardando o teste completo no iPhone**. No ar: https://jvrotta.github.io/GuitarThrow/
+Marco atual: **M4 + M5 + M6 (parcial) prontos sem violão — acordes, Play-along, calibração, Ajustes, progresso, importação, estantes Rock, Metal e Tradicionais e clássicas por nível, menus refeitos (abas + tela da música); aguardando o teste completo no iPhone**. No ar: https://jvrotta.github.io/GuitarThrow/
 
 ## Mapa — "preciso de X → abro Y"
 
@@ -23,11 +23,12 @@ Marco atual: **M4 + M5 + M6 (parcial) prontos sem violão — acordes, Play-alon
 | Modelo da música, nota↔MIDI↔corda/traste, importadores (texto, GP/MusicXML) | `src/music/index.ts` (`texttab.ts`, `import.ts`) |
 | Relógio, sessão de prática (Espera/Play-along), pontuação, loop | `src/engine/index.ts` (`session.ts`, `practice.ts`, `playalong.ts`) |
 | Telas e componentes | `src/ui/index.ts` |
+| Menus: barra de abas, capas, herói desenhado, estantes/níveis; tela da música (antes da prática) | `src/ui/menu/` (`TabBar.tsx`, `Cover.tsx`, `HeroArt.tsx`, `shelves.ts`, `glyphs.tsx`; estilos `menu.css`, `screens.css`), `src/ui/SongPage.tsx` |
 | Telas Ajustes, Calibrar, Importar | `src/ui/SettingsPage.tsx`, `src/ui/Calibrate.tsx`, `src/ui/Import.tsx` (estilos: `src/ui/forms.css`) |
 | Desenho da tab (canvas, geometria, cores, bolinha) | `src/ui/tab/geometry.ts`, `draw.ts`, `overlay.ts`, `TabCanvas.tsx` |
 | Tela de prática (HUD, controles, mini-mapa, resumo; ligação mic→juiz, relógio+metrônomo) | `src/ui/practice/` (`useJudge.ts`, `useClock.ts`, `metronome.ts`) |
 | Persistência (IndexedDB: ajustes, progresso, importadas) | `src/storage/index.ts` |
-| Entrada do app e estilos (tokens / páginas / afinador / prática / formulários) | `src/main.tsx`, `src/ui/styles.css`, `src/ui/pages.css`, `src/ui/tuner/tuner.css`, `src/ui/practice/practice.css`, `src/ui/forms.css` |
+| Entrada do app e estilos (tokens / páginas / afinador / prática / formulários / menus) | `src/main.tsx`, `src/ui/styles.css`, `src/ui/pages.css`, `src/ui/tuner/tuner.css`, `src/ui/practice/practice.css`, `src/ui/forms.css`, `src/ui/menu/*.css` |
 | Afinador: cabeça do violão (SVG) e medidor | `src/ui/tuner/Headstock.tsx`, `src/ui/tuner/Gauge.tsx` |
 | Scripts: conteúdo (alphaTex → JSON + catálogo), ícones | `scripts/build-content.mjs`, `scripts/gen-icons.mjs` |
 | Testes (Vitest), gerador de áudio realista e áudios de teste (WAV) | `tests/`, `tests/synth.ts`, `tests/fixtures/` |

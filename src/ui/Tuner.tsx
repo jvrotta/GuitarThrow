@@ -15,7 +15,7 @@ const EMA = 0.35;
 
 const LABELS = stringLabels();
 
-export function Tuner({ p, onBack }: { p: PitchState; onBack: () => void }) {
+export function Tuner({ p }: { p: PitchState }) {
   const [locked, setLocked] = useState<number | null>(null);
   const [done, setDone] = useState<ReadonlySet<number>>(new Set());
   const [debug, setDebug] = useState(false);
@@ -46,10 +46,9 @@ export function Tuner({ p, onBack }: { p: PitchState; onBack: () => void }) {
   const target = shown?.string ?? locked;
 
   return (
-    <main class="tuner-screen">
+    <main class="tuner-screen tabbed">
       <header class="bar">
-        <button class="icon-btn" onClick={onBack} aria-label="Voltar">‹</button>
-        <h2>Afinador</h2>
+        <h1 class="screen-title">Afinador</h1>
         <div class="bar-actions">
           <button
             class={`auto-chip ${locked === null ? 'on' : ''}`}

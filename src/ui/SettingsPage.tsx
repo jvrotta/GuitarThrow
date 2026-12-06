@@ -5,21 +5,18 @@ interface Props {
   settings: Settings;
   onChange: (s: Settings) => void;
   onCalibrate: () => void;
-  onBack: () => void;
 }
 
 /** Ajustes: mic latency (calibration or by hand), metronome, click volume, count-in, reset progress. */
-export function SettingsPage({ settings: s, onChange, onCalibrate, onBack }: Props) {
+export function SettingsPage({ settings: s, onChange, onCalibrate }: Props) {
   const [cleared, setCleared] = useState(false);
   const set = (patch: Partial<Settings>) => onChange({ ...s, ...patch });
   const nudge = (ms: number) => set({ latencyMs: Math.max(-100, Math.min(400, s.latencyMs + ms)) });
 
   return (
-    <main class="page settings">
+    <main class="page settings tabbed">
       <header class="bar">
-        <button class="icon-btn" onClick={onBack} aria-label="Voltar">‹</button>
-        <h2>Ajustes</h2>
-        <span class="icon-btn" />
+        <h1 class="screen-title">Ajustes</h1>
       </header>
 
       <section class="set-group">

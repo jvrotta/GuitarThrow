@@ -1,6 +1,8 @@
 import { useState } from 'preact/hooks';
 import { IMPORT_ACCEPT, importFile, importText, type Song } from '../music';
 import { saveImported } from '../storage';
+import { BackGlyph } from './menu/glyphs';
+import { RoundBtn } from './menu/TabBar';
 
 const EXAMPLE = `e|-------0-------|
 B|-----1---1-----|
@@ -52,9 +54,11 @@ export function Import({ onBack, onOpen }: { onBack: () => void; onOpen: (id: st
   return (
     <main class="page import">
       <header class="bar">
-        <button class="icon-btn" onClick={song ? () => setSong(null) : onBack} aria-label="Voltar">‹</button>
+        <RoundBtn label="Voltar" class="solid" onClick={song ? () => setSong(null) : onBack}>
+          <BackGlyph />
+        </RoundBtn>
         <h2>Importar tab</h2>
-        <span class="icon-btn" />
+        <span class="round-gap" />
       </header>
 
       {!song ? (

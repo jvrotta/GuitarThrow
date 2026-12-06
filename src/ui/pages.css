@@ -1,24 +1,9 @@
-/* Library, tab area and controls. Tokens come from styles.css; practice screen in practice/practice.css. */
-
-.hero-card.secondary { border-color: var(--line); background: var(--surface); box-shadow: none; }
-.hero-card.secondary .hero-icon { background: var(--surface-2); color: var(--accent); }
+/* Pushed pages, tab area and controls. Tokens come from styles.css; practice screen in practice/practice.css. */
 
 .bar-meta { min-width: 44px; text-align: right; color: var(--muted); font-size: 0.85rem; font-variant-numeric: tabular-nums; }
 
-/* ---------- Library ---------- */
-.page { min-height: 100dvh; display: flex; flex-direction: column; gap: 16px; padding: 4px 16px 24px; }
-.lib-group h3 { margin: 4px 4px 8px; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
-.lib-item {
-  width: 100%; display: flex; align-items: center; gap: 12px; padding: 14px 16px; margin-bottom: 8px; text-align: left;
-  border: 1px solid transparent; border-radius: var(--radius); background: var(--surface);
-}
-.lib-item:active { border-color: var(--line); transform: scale(0.99); }
-.lib-main { flex: 1; display: grid; gap: 3px; min-width: 0; }
-.lib-main strong { font-size: 1.05rem; }
-.lib-main span { color: var(--muted); font-size: 0.82rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.level { display: flex; gap: 3px; }
-.level i { width: 6px; height: 14px; border-radius: 3px; background: var(--line); }
-.level i.on { background: var(--accent); }
+/* Pushed screens (Importar, Calibrar): a page with a round back button. */
+.page { min-height: 100dvh; display: flex; flex-direction: column; gap: 16px; padding: 8px 16px 24px; }
 
 /* ---------- Tab area ---------- */
 .tab-area { position: relative; min-height: 0; display: grid; }
@@ -35,4 +20,4 @@
 .controls { display: flex; align-items: center; gap: 12px; padding: 8px 4px 0; }
 .chips { display: flex; gap: 6px; flex: 1; }
 .chip { border: 1px solid var(--line); background: none; border-radius: 999px; padding: 8px 12px; min-height: 40px; color: var(--muted); font-variant-numeric: tabular-nums; }
-.chip.on { border-color: var(--accent); color: var(--accent); background: #f5a5241a; }
+.chip.on { border-color: var(--accent); color: var(--accent); background: #ff9f1c1a; }

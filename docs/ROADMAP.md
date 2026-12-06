@@ -5,6 +5,8 @@
 ## Próximo passo
 
 1. **Teste completo no iPhone (usuário, com o violão)**, nesta ordem:
+   - Menus novos: abas Início / Músicas / Afinador / Ajustes; filtros e busca em Músicas; tela da música (modo,
+     velocidade, Tocar); "Continuar" no Início. Ver se o vidro (blur) e o desenho do braço ficam leves no iPhone.
    - Ajustes → **Calibrar com o violão** (corda solta a cada clique) → Salvar.
    - Espera: "Cordas soltas", "Cromático", uma nota errada, ruídos (batida no corpo, palmas, fala).
    - Acordes: "Mi menor e Lá menor" (tocar um acorde incompleto de propósito → "Faltou …"), "Sol, Dó e Ré".
@@ -74,6 +76,8 @@
 - [ ] Outras estantes (blues, cantigas brasileiras de domínio público, violão clássico)
 - [x] Importadores: tab em texto (parser próprio), Guitar Pro / MusicXML (alphaTab sob demanda); apagar importada
 - [x] Progresso por música (melhor por modo, estrelas na biblioteca), "Continuar", tela Ajustes
+- [x] Menus refeitos (referência: apps esportivo/música): barra de abas, Início com braço desenhado, Músicas com
+  busca/estilos/níveis e capas tipográficas, tela da música antes da prática (modo + velocidade + melhor resultado)
 
 ## Problemas conhecidos
 
@@ -95,6 +99,7 @@
 
 ## Histórico (1 linha por tarefa, mais recente no topo)
 
+- 2026-12-06 — Menus refeitos (feedback: "cara de IA"): barra de abas, Início com herói desenhado e estantes, Músicas com busca/filtros/níveis, tela da música (modo, velocidade, Tocar), Ajustes em vidro; verificado no navegador em retrato e paisagem.
 - 2026-11-24 — Estante "Tradicionais e clássicas" (8 músicas completas de domínio público); teste de execução agora cobre toda música; corrigidos 2 bugs do teste (contagem fixa em 4 tempos, notas mudas após 60 s); 113 testes.
 - 2026-11-18 — Estante Metal (6 peças originais no estilo; Metallica é protegido — importar .gp) + 2 de rock; achado: Mi grave em semicolcheia curto demais para o juiz; 104 testes.
 - 2026-11-18 — Estante Rock por nível (7 peças originais) + teste de "execução" sintética de cada peça; corrigido o rastreador de acordes que zerava no Play-along ao mudar os candidatos; 95 testes.

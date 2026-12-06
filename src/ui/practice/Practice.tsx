@@ -16,6 +16,8 @@ const FINGERS = ['indicador', 'médio', 'anelar', 'mínimo'];
 interface Props {
   id: string;
   mode: Mode;
+  /** Starting speed (0.5..1), chosen on the song page. */
+  speed: number;
   p: PitchState;
   settings: Settings;
   onBack: () => void;
@@ -26,14 +28,14 @@ interface Props {
  * runs at tempo; each note is judged on time (Perfeito / Bom). Count-in and metronome clicks, speed,
  * A–B loop, chord names; the result of each full run is saved (best per song and mode).
  */
-export function Practice({ id, mode: initialMode, p, settings, onBack }: Props) {
+export function Practice({ id, mode: initialMode, speed: initialSpeed, p, settings, onBack }: Props) {
   const [song, setSong] = useState<Song | null>(null);
   const [error, setError] = useState('');
   const [, setVersion] = useState(0);
   const [mode, setMode] = useState<Mode>(initialMode);
   const [paused, setPaused] = useState(false);
   const [finished, setFinished] = useState(false);
-  const [speed, setSpeed] = useState(1);
+  const [speed, setSpeed] = useState(initialSpeed);
   const [loopStep, setLoopStep] = useState<LoopStep>('off');
   const [toast, setToast] = useState<{ text: string; id: number } | null>(null);
   const [heard, setHeard] = useState<{ name: string; id: number } | null>(null);

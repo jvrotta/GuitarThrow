@@ -4,6 +4,8 @@ import { ClockMap } from './practice/clock';
 import { Metronome } from './practice/metronome';
 import { MicOverlay } from './practice/Overlays';
 import type { PitchState } from './usePitch';
+import { BackGlyph } from './menu/glyphs';
+import { RoundBtn } from './menu/TabBar';
 
 const SPB = 60 / 90;
 const COUNT = 4;
@@ -85,9 +87,11 @@ export function Calibrate({ p, onBack, onSave }: { p: PitchState; onBack: () => 
   return (
     <main class="page calibrate">
       <header class="bar">
-        <button class="icon-btn" onClick={onBack} aria-label="Voltar">‹</button>
+        <RoundBtn label="Voltar" class="solid" onClick={onBack}>
+          <BackGlyph />
+        </RoundBtn>
         <h2>Calibrar o microfone</h2>
-        <span class="icon-btn" />
+        <span class="round-gap" />
       </header>
 
       <p class="cal-help">
