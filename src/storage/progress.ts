@@ -73,4 +73,5 @@ export async function allProgress(): Promise<Record<string, SongProgress>> {
 export async function clearProgress(): Promise<void> {
   for (const k of await keys('progress:')) await del(k);
   await del('last');
+  await del('guides');
 }

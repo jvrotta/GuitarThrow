@@ -8,7 +8,7 @@ em dois modos: **Espera** (só avança ao acertar) e **Play-along** (no andament
 
 ## Estado atual
 
-Marco atual: **Fases 1 a 6 do `docs/PLAN.md` prontas em código; aguardando o teste completo no iPhone e 3 gravações do violão para fechar a Fase 4**. Plano completo aprovado; próxima: Fase 7 (trilha até a primeira música dedilhada). No ar: https://jvrotta.github.io/GuitarThrow/
+Marco atual: **Fases 1 a 7 do `docs/PLAN.md` prontas em código; aguardando o teste completo no iPhone e 3 gravações do violão para fechar a Fase 4**. Plano completo aprovado; próxima: Fase 8 (acervo completo). No ar: https://jvrotta.github.io/GuitarThrow/
 
 ## Mapa — "preciso de X → abro Y"
 
@@ -24,6 +24,7 @@ Marco atual: **Fases 1 a 6 do `docs/PLAN.md` prontas em código; aguardando o te
 | Microfone, pitch, ataque, juiz (notas e acordes, espectral) | `src/audio/index.ts` (juiz: `judge.ts`, `options.ts`, `harmonic.ts`, `chord.ts`; batida repetida: `restrike.ts`, `repeat.ts`; worklet: `public/capture.worklet.js`) |
 | Modelo da música, nota↔MIDI↔corda/traste, importadores (texto, GP/MusicXML) | `src/music/index.ts` (`texttab.ts`, `import.ts`, `alphatab.ts`, `repeats.ts`, `tempo.ts`) |
 | Ritmo: sentido da batida, contagem, pulso do compasso, desenhos de acorde | `src/music/rhythm.ts`; na tela: `src/ui/tab/lane.ts`, `src/ui/practice/ChordPanel.tsx` |
+| Trilha: etapas e textos dos guias, desenhos, telas | `src/ui/trail/` (`stages.ts` = conteúdo; `Art.tsx`; `Trail.tsx`, `StagePage.tsx`) |
 | Mão direita (p i m a) e quanto cada nota soa | `src/music/fingerstyle.ts` |
 | Ouvir (o app toca): sessão, som de violão, agendamento, saída sem microfone | `src/engine/listen.ts`, `src/audio/guitar.ts` + `pluck.ts` + `output.ts`, `src/ui/practice/playback.ts`, `src/ui/useSound.ts` |
 | Relógio, sessão de prática (Espera/Play-along), pontuação, loop | `src/engine/index.ts` (`session.ts`, `practice.ts`, `playalong.ts`) |

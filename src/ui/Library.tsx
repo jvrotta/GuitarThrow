@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'preact/hooks';
-import { catalog, tempoLabel, type CatalogEntry, type Song } from '../music';
+import { catalog, type CatalogEntry, type Song } from '../music';
 import { allProgress, listImported, type SongProgress } from '../storage';
-import { IconButton, Pill, PlusGlyph, Screen, SearchGlyph, Stars } from './kit';
-import { Cover, initials } from './menu/Cover';
-import { BANDS, bestStars, fold, lookOf, SHELVES } from './menu/shelves';
+import { IconButton, Pill, PlusGlyph, Screen, SearchGlyph } from './kit';
+import { BANDS, fold, SHELVES } from './menu/shelves';
+import { SongRow } from './SongRow';
 
 interface Props {
   onOpen: (id: string) => void;
@@ -13,13 +13,12 @@ interface Props {
 interface Row {
   id: string;
   title: string;
-  meta: string;
   level: number;
   item: CatalogEntry | Song;
 }
 
-const entryRow = (e: CatalogEntry): Row => ({ id: e.id, title: e.title, meta: `${e.tempo} bpm · ${e.bars} compassos`, level: e.level, item: e });
-const songRow = (s: Song): Row => ({ id: s.id, title: s.title, meta: `${tempoLabel(s)} · ${s.bars.length} compassos`, level: 0, item: s });
+const entryRow = (e: CatalogEntry): Row => ({ id: e.id, title: e.title, level: e.level, item: e });
+const songRow = (s: Song): Row => ({ id: s.id, title: s.title, level: 0, item: s });
 
 /** Filters survive leaving Músicas (song page and back), until a shelf is opened from elsewhere. */
 const remembered = { shelf: 'all', band: null as number | null, query: '' };
@@ -98,26 +97,7 @@ export function Library({ onOpen, onImport }: Props) {
 
       {rows.length ? (
         <div class="list">
-          {rows.map((r) => {
-            const stars = bestStars(progress[r.id]);
-            return (
-              <button key={r.id} class="song-row" onClick={() => onOpen(r.id)}>
-                <Cover look={lookOf(r.item)} word={initials(r.title)} skill={r.item.skill} seed={r.id} />
-                <span class="meta">
-                  <strong>{r.title}</strong>
-                  <span>{r.meta}</span>
-                </span>
-                <span class="right">
-                  {stars !== null && <Stars n={stars} />}
-                  {r.level > 0 && (
-                    <span class="dots" role="img" aria-label={`nível ${r.level}`}>
-                      {[1, 2, 3, 4, 5].map((n) => <i key={n} class={n <= r.level ? 'on' : ''} />)}
-                    </span>
-                  )}
-                </span>
-              </button>
-            );
-          })}
+          {rows.map((r) => <SongRow key={r.id} item={r.item} progress={progress[r.id]} onOpen={onOpen} />)}
         </div>
       ) : (
         <p class="note center">{shelf === 'imported' ? 'Nenhuma tab importada.' : 'Nenhuma música encontrada.'}</p>

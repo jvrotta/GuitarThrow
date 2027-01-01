@@ -65,6 +65,13 @@ export const FretGlyph = () => (
     <path d="M9 4v16M15 4v16" opacity=".45" />
   </Stroke>
 );
+export const PathGlyph = () => (
+  <Stroke>
+    <path d="M6 19h9a3.500 3.500 0 0 0 0-7H9a3.500 3.500 0 0 1 0-7h9" />
+    <circle cx="4" cy="19" r="1.600" />
+    <circle cx="20" cy="5" r="1.600" />
+  </Stroke>
+);
 export const CheckGlyph = () => (
   <Stroke w={3.2}>
     <path d="m5 12.5 4.5 4.5L19 7.5" />

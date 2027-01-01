@@ -1,6 +1,6 @@
 # Plano de melhoria do GuitarThrow (revisão de 2027-01-01)
 
-> Resultado da revisão completa do sistema. Estado: **Fases 1 a 6 implementadas** (falta conferir no iPhone); 7 a 9 aprovadas, em andamento.
+> Resultado da revisão completa do sistema. Estado: **Fases 1 a 7 implementadas** (falta conferir no iPhone); 8 e 9 aprovadas, em andamento.
 > Os achados da seção 2 são os da revisão, antes das correções.
 > Cada fase é um marco: termina testada, publicável e útil sozinha. O `ROADMAP.md` aponta a fase atual.
 
@@ -195,7 +195,7 @@ com o metrônomo em fones ou só visual.
 
 ### Fase 7 — Trilha até a primeira música dedilhada
 
-- [ ] Etapas 0 a 8 com guias curtos (3 a 5 frases e um desenho) e peças novas; primeiro uso em 3 passos.
+- [x] Etapas 0 a 8 com guias curtos (3 a 5 frases e um desenho) e peças novas; primeiro uso em 3 passos.
 
 ### Fase 8 — Acervo completo
 

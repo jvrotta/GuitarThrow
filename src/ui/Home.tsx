@@ -2,18 +2,23 @@ import { useEffect, useState } from 'preact/hooks';
 import type { Mode } from '../engine';
 import { catalog } from '../music';
 import { allProgress, lastPlayed, type LastPlayed, type SongProgress } from '../storage';
-import { Button, FretGlyph, ImportGlyph, MicGlyph, PlayGlyph, Stars, Tag, TunerGlyph } from './kit';
+import { Button, ImportGlyph, MicGlyph, PathGlyph, PlayGlyph, SpeakerGlyph, Stars, Tag, TunerGlyph } from './kit';
 import { Cover } from './menu/Cover';
 import { HeroArt } from './menu/HeroArt';
 import { Brand } from './menu/Nav';
 import { SHELVES } from './menu/shelves';
 import { nearestSpeed } from './speeds';
+import { useTrail } from './trail/useTrail';
 
 interface Props {
   /** Same mode and speed as last time. */
   onContinue: (id: string, mode: Mode, speed: number) => void;
   /** Open Músicas, optionally on one shelf. */
   onLibrary: (shelf?: string) => void;
+  onTrail: () => void;
+  onStage: (key: string) => void;
+  /** The app plays a song. */
+  onListen: (id: string) => void;
   onTuner: () => void;
   onCalibrate: () => void;
   onImport: () => void;
@@ -21,8 +26,8 @@ interface Props {
 
 const MODE_NAME: Record<Mode, string> = { wait: 'Espera', play: 'Play-along' };
 
-/** Início: hero with "Continuar" (or a first-time welcome), quick actions, shelves carousel. */
-export function Home({ onContinue, onLibrary, onTuner, onCalibrate, onImport }: Props) {
+/** Início: hero with "Continuar" (or the three first steps), quick actions, place on the trail, shelves carousel. */
+export function Home({ onContinue, onLibrary, onTrail, onStage, onListen, onTuner, onCalibrate, onImport }: Props) {
   const [last, setLast] = useState<LastPlayed | null>(null);
   const [progress, setProgress] = useState<Record<string, SongProgress>>({});
   useEffect(() => {
@@ -32,6 +37,8 @@ export function Home({ onContinue, onLibrary, onTuner, onCalibrate, onImport }: 
 
   const entry = last ? catalog.find((e) => e.id === last.id) : undefined;
   const shelf = entry ? SHELVES.find((s) => s.has(entry)) : undefined;
+  const trail = useTrail();
+  const now = trail?.stages[trail.current];
   const speed = nearestSpeed(last?.speed ?? 1);
   const best = last ? progress[last.id]?.[last.mode] : undefined;
 
@@ -62,13 +69,12 @@ export function Home({ onContinue, onLibrary, onTuner, onCalibrate, onImport }: 
           <div class="hero-text">
             <span class="eyebrow">Prática com o microfone</span>
             <h1>Toque junto com a tab</h1>
-            <p>O app escuta o violão e só avança quando você acerta.</p>
-            <div class="hero-actions">
-              <Button primary onClick={() => onLibrary()}>
-                <PlayGlyph />
-                Escolher música
-              </Button>
-            </div>
+            <p>O app escuta o violão e só avança quando você acerta. Comece por aqui:</p>
+            <ol class="first-steps">
+              <li><Button onClick={onTuner}><TunerGlyph />1. Afinar</Button></li>
+              <li><Button onClick={() => onListen('brilha-brilha-estrelinha')}><SpeakerGlyph />2. Ouvir um exemplo</Button></li>
+              <li><Button primary onClick={() => onStage('tab')}><PlayGlyph />3. Tocar a primeira peça</Button></li>
+            </ol>
           </div>
         )}
       </section>
@@ -86,11 +92,22 @@ export function Home({ onContinue, onLibrary, onTuner, onCalibrate, onImport }: 
           <ImportGlyph />
           Importar
         </button>
-        <button onClick={() => onLibrary('exercise')}>
-          <FretGlyph />
-          Exercícios
+        <button onClick={onTrail}>
+          <PathGlyph />
+          Trilha
         </button>
       </div>
+
+      {now && trail && (
+        <button class="card trail-card" onClick={() => onStage(now.stage.key)}>
+          <span class="eyebrow">Sua trilha · etapa {trail.current + 1} de {trail.stages.length}</span>
+          <strong>{now.stage.title}</strong>
+          <span>{now.stage.goal}</span>
+          <span class="bar" aria-hidden="true">
+            {trail.stages.map((s, i) => <i key={s.stage.key} class={s.complete ? 'done' : i === trail.current ? 'now' : ''} />)}
+          </span>
+        </button>
+      )}
 
       <div class="shelves">
         <div class="section">

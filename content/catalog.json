@@ -12,6 +12,30 @@
     "bars": 4
   },
   {
+    "id": "mao-direita-pima",
+    "kind": "exercise",
+    "level": 1,
+    "source": "Exercício original",
+    "title": "Mão direita: p, i, m, a",
+    "tempo": 60,
+    "skill": "fingerpicking",
+    "trains": "Dar uma corda para cada dedo: polegar nos graves, i, m, a nas agudas.",
+    "notes": 49,
+    "bars": 10
+  },
+  {
+    "id": "primeiras-notas",
+    "kind": "exercise",
+    "level": 1,
+    "source": "Exercício original",
+    "title": "Primeiras notas",
+    "tempo": 60,
+    "skill": "strings",
+    "trains": "As primeiras notas com os dedos da mão esquerda, alternando i e m.",
+    "notes": 43,
+    "bars": 13
+  },
+  {
     "id": "cromatico-1234",
     "kind": "exercise",
     "level": 1,
@@ -99,6 +123,55 @@
     "trains": "Montar Mi menor e Lá menor e trocar entre os dois.",
     "notes": 9,
     "bars": 7
+  },
+  {
+    "id": "dedilhado-mi-menor",
+    "kind": "chords",
+    "level": 1,
+    "source": "Exercício original",
+    "title": "Primeiro dedilhado: Mi menor",
+    "tempo": 60,
+    "skill": "fingerpicking",
+    "trains": "Dedilhar um acorde parado, com todas as notas soando juntas.",
+    "notes": 57,
+    "bars": 9
+  },
+  {
+    "id": "trocas-dedilhadas-em-am",
+    "kind": "chords",
+    "level": 1,
+    "source": "Exercício original",
+    "title": "Trocas dedilhadas: Em e Am",
+    "tempo": 60,
+    "skill": "fingerpicking",
+    "trains": "Trocar de acorde enquanto o polegar toca a corda solta.",
+    "notes": 73,
+    "bars": 12
+  },
+  {
+    "id": "trocas-dedilhadas-am-c",
+    "kind": "chords",
+    "level": 2,
+    "source": "Exercício original",
+    "title": "Trocas dedilhadas: Am e C",
+    "tempo": 60,
+    "skill": "fingerpicking",
+    "trains": "Mudar só um dedo entre Lá menor e Dó.",
+    "notes": 73,
+    "bars": 12
+  },
+  {
+    "id": "amazing-grace",
+    "kind": "song",
+    "level": 2,
+    "source": "Tradicional (New Britain, 1829, domínio público) — arranjo original",
+    "title": "Amazing Grace",
+    "tempo": 76,
+    "genre": "tradicional",
+    "skill": "fingerpicking",
+    "trains": "Cantar a melodia nas agudas enquanto o polegar faz o baixo.",
+    "notes": 51,
+    "bars": 17
   },
   {
     "id": "acordes-sol-do-re",

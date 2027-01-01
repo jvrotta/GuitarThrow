@@ -1,0 +1,44 @@
+/* Trail: list of stages, guide cards, and its card on Início. */
+.stages { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.stage-row { width: 100%; display: flex; align-items: center; gap: 12px; padding: 12px; border: 1px solid transparent; border-radius: var(--r-card); background: none; text-align: left; }
+.stage-row.now { border-color: var(--tint-edge); background: var(--tint); }
+.stage-row .num { flex: none; width: 36px; height: 36px; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--edge); background: var(--glass); font-weight: 800; }
+.stage-row.now .num { border-color: var(--accent); color: var(--accent); }
+.stage-row .num.done { border-color: var(--ok); color: var(--ok); }
+.stage-row .num svg { width: 16px; height: 16px; }
+.stage-row .meta { flex: 1; min-width: 0; display: grid; gap: 2px; }
+.stage-row strong { font-size: var(--t-strong); font-weight: 750; letter-spacing: -0.01em; }
+.stage-row .meta span, .stage-row small { font-size: 13px; line-height: 1.4; color: var(--muted); }
+.stage-row small { font-variant-numeric: tabular-nums; }
+
+.guide { display: grid; gap: 8px; }
+.guide h2 { font-size: var(--t-section); font-weight: 800; letter-spacing: -0.02em; }
+.guide p { font-size: 16px; line-height: 1.5; color: #d4d4d8; }
+.list.one { grid-template-columns: minmax(0, 1fr); margin: 0; }
+.list.one .song-row { padding: 8px 0; }
+.art { display: block; width: 100%; max-height: 200px; margin-bottom: 4px; }
+.a-line { stroke: var(--muted); stroke-opacity: 0.55; }
+.a-nut { stroke: var(--text); stroke-width: 4; }
+.a-accent { stroke: var(--accent); stroke-width: 3; }
+.a-white { stroke: var(--text); }
+.a-ok { stroke: var(--ok); stroke-width: 4; }
+.art text { font-weight: 700; fill: var(--muted); }
+.a-text { font-size: 12px; }
+.a-text.end { text-anchor: end; }
+.art .a-strong { font-size: 15px; font-weight: 800; fill: var(--accent); }
+.a-small { font-size: 12px; }
+.mid { text-anchor: middle; }
+.art .a-big { font-size: 22px; font-weight: 800; fill: var(--accent); text-anchor: middle; }
+.art .a-on { font-size: 12px; font-weight: 800; fill: var(--bg); text-anchor: middle; dominant-baseline: central; }
+
+.trail-card { display: grid; gap: 4px; text-align: left; }
+.trail-card strong { font-size: var(--t-section); font-weight: 800; letter-spacing: -0.02em; }
+.trail-card > span:not(.eyebrow):not(.bar) { color: var(--muted); font-size: 13px; line-height: 1.4; }
+.trail-card .bar { display: flex; gap: 4px; margin-top: 8px; }
+.trail-card .bar i { flex: 1; height: 4px; border-radius: 2px; background: #3f3f46; }
+.trail-card .bar .done { background: var(--ok); }
+.trail-card .bar .now { background: var(--accent); }
+.first-steps { display: grid; gap: 8px; margin: 8px 0 0; padding: 0; list-style: none; max-width: 340px; }
+.first-steps .btn { width: 100%; justify-content: flex-start; }
+.first-steps .btn:not(.primary) { background: rgba(20, 20, 22, 0.72); }
+@media (min-width: 1024px) and (min-height: 501px) { .trail-card { grid-column: 1 / -1; } }

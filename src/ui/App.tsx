@@ -9,6 +9,8 @@ import { Nav, type TabName } from './menu/Nav';
 import { Practice } from './practice/Practice';
 import { SettingsPage } from './SettingsPage';
 import { SongPage } from './SongPage';
+import { StagePage } from './trail/StagePage';
+import { Trail } from './trail/Trail';
 import { Tuner } from './Tuner';
 import { useNav } from './useNav';
 import { usePitch } from './usePitch';
@@ -20,12 +22,14 @@ type Screen =
   | { name: TabName }
   | { name: 'detail'; id: string }
   | { name: 'song'; id: string; mode: View; speed: number }
+  | { name: 'trail' }
+  | { name: 'stage'; key: string }
   | { name: 'calibrate' }
   | { name: 'import' };
 
 const HOME: Screen = { name: 'home' };
 /** Section lit in the side menu while an inner screen is open. */
-const SECTION: Record<string, TabName> = { detail: 'library', import: 'library', calibrate: 'settings' };
+const SECTION: Record<string, TabName> = { detail: 'library', trail: 'home', stage: 'home', import: 'library', calibrate: 'settings' };
 
 export function App() {
   // The mic session lives here so it can be started inside the very tap that opens a screen
@@ -79,6 +83,19 @@ export function App() {
         return <SongPage key={screen.id} id={screen.id} onBack={() => nav.back()} onPlay={(id, mode, speed) => listen({ name: 'song', id, mode, speed })} />;
       case 'song':
         return <Practice key={screen.id} id={screen.id} mode={screen.mode} speed={screen.speed} p={pitch} sound={sound} settings={settings} onSettings={changeSettings} onBack={() => nav.back()} />;
+      case 'trail':
+        return <Trail onBack={() => nav.back()} onStage={(key) => nav.push({ name: 'stage', key })} />;
+      case 'stage':
+        return (
+          <StagePage
+            key={screen.key}
+            stageKey={screen.key}
+            onBack={() => nav.back()}
+            onOpen={(id) => nav.push({ name: 'detail', id })}
+            onTuner={() => listen({ name: 'tuner' })}
+            onStage={(key) => nav.replace({ name: 'stage', key })}
+          />
+        );
       case 'import':
         return (
           <Import
@@ -108,6 +125,12 @@ export function App() {
               listen({ name: 'song', id, mode, speed });
             }}
             onLibrary={library}
+            onTrail={() => nav.push({ name: 'trail' })}
+            onStage={(key) => nav.push({ name: 'stage', key })}
+            onListen={(id) => {
+              nav.push({ name: 'detail', id });
+              listen({ name: 'song', id, mode: 'listen', speed: 0.8 });
+            }}
             onTuner={() => selectTab('tuner')}
             onCalibrate={() => listen({ name: 'calibrate' })}
             onImport={() => nav.push({ name: 'import' })}

@@ -3,7 +3,7 @@ import type { Song } from '../src/music';
 import { perform, playAlong } from './perform';
 
 export const shelves = Object.values(import.meta.glob<Song>('../content/build/*.json', { eager: true, import: 'default' })).filter(
-  (s) => s.kind === 'song',
+  (s) => s.kind === 'song' || s.events.some((e) => e.ring), // and every fingerpicked exercise
 );
 
 /**

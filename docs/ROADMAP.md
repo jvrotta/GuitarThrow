@@ -6,7 +6,7 @@
 
 0. **Plano de melhoria em `docs/PLAN.md`**: Fases 1 (base confiável), 2 (um só sistema visual, responsivo),
    3 (ver e ouvir o ritmo) e 4 (juiz de ritmo) prontas em código. A Fase 4 só fecha com as **3 gravações do violão** (abaixo).
-   Fases 5 (ajustes rápidos) e 6 (som de nylon, tela de prática) prontas. Próxima: **Fase 7 — trilha até a primeira música dedilhada** (plano aprovado: fases 7 a 9).
+   Fases 5 (ajustes rápidos), 6 (som de nylon, tela de prática) e 7 (trilha) prontas. Próxima: **Fase 8 — acervo completo** (plano aprovado: fases 8 e 9).
 1. **Teste completo no iPhone (usuário, com o violão)**, nesta ordem:
    - Menus novos: abas Início / Músicas / Afinador / Ajustes; filtros e busca em Músicas; tela da música (modo,
      velocidade, Tocar); "Continuar" no Início. Ver se o vidro (blur) e o desenho do braço ficam leves no iPhone.
@@ -25,6 +25,7 @@
      muda; Afinador → "Ouvir a 6ª corda" soa no volume certo com o microfone ligado?
    - Fase 6 (som e tela): Ouvir "Balada Limpa" e "Batida" — parece violão de nylon? As notas do acorde continuam soando?
      Letras p i m a legíveis? Opções → Letras grandes ajuda?
+   - Fase 7 (trilha): Início → Sua trilha. Os textos ajudam? Tocar "Mão direita", "Primeiro dedilhado" e "Amazing Grace" no Espera.
    - Ajustes → **Calibrar com o violão** (corda solta a cada clique) → Salvar.
    - Espera: "Cordas soltas", "Cromático", uma nota errada, ruídos (batida no corpo, palmas, fala).
    - Acordes: "Mi menor e Lá menor" (tocar um acorde incompleto de propósito → "Faltou …"), "Sol, Dó e Ré".
@@ -121,6 +122,7 @@
 
 ## Histórico (1 linha por tarefa, mais recente no topo)
 
+- 2027-01-01 — Fase 7 do plano: trilha de 11 etapas com guias curtos e desenhos (`src/ui/trail/`), 6 peças novas (mão direita, primeiras notas, 3 dedilhados, Amazing Grace), primeiros passos no Início.
 - 2027-01-01 — Fase 6 do plano: corda de nylon por soma de harmônicos, notas que continuam soando (`fingerstyle.ts`), mão direita p i m a, volume do violão, letras grandes, tab redesenhada só quando muda, capas com símbolo, "O que você treina aqui"; testes lentos divididos (46 → 24 s).
 - 2027-01-01 — Fase 5 do plano: Pular no Espera, mini-mapa protegido, velocidades de 10 em 10, nota de referência no Afinador, ajuda do microfone negado, aviso de versão nova, ordem de estudo, foco/Esc/leitor de tela, zoom liberado.
 - 2027-01-01 — Fase 4 do plano (sem violão): acordes e notas batidos de novo são reconhecidos pela quebra de fase dos harmônicos (`repeat.ts`, `restrike.ts`), palma/batida/clique recusados; nota comum ao acorde anterior e Mi grave do Em não contam mais como "faltou"; Play-along escolhe a batida igual mais próxima; "Batida" de 31 para ~48 de 49 (sintético); falta conferir com gravações reais.
