@@ -19,6 +19,8 @@ export interface LastPlayed {
   id: string;
   title: string;
   mode: PracticeMode;
+  /** Speed chosen last (absent in data saved before it existed). */
+  speed?: number;
   at: number;
 }
 
@@ -44,13 +46,16 @@ export async function recordRun(r: RunResult): Promise<{ best: Best; improved: b
     ? { accuracy: r.accuracy, stars: r.stars, speed: r.speed, plays: (old?.plays ?? 0) + 1, at }
     : { ...old, plays: old.plays + 1, at };
   await set(`progress:${r.id}`, { ...p, [r.mode]: best });
-  await set('last', { id: r.id, title: r.title, mode: r.mode, at } satisfies LastPlayed);
+  const last = await lastPlayed();
+  // Same song: keep the speed chosen on screen (r.speed is the slowest one of the run).
+  const speed = last?.id === r.id && last.speed !== undefined ? last.speed : r.speed;
+  await set('last', { id: r.id, title: r.title, mode: r.mode, speed, at } satisfies LastPlayed);
   return { best, improved };
 }
 
-/** Marks a song as the one to continue (called when it opens). */
-export async function touchSong(id: string, title: string, mode: PracticeMode): Promise<void> {
-  await set('last', { id, title, mode, at: Date.now() } satisfies LastPlayed);
+/** Marks a song as the one to continue (called when it opens, and when its mode or speed changes). */
+export async function touchSong(id: string, title: string, mode: PracticeMode, speed: number): Promise<void> {
+  await set('last', { id, title, mode, speed, at: Date.now() } satisfies LastPlayed);
 }
 
 export async function lastPlayed(): Promise<LastPlayed | undefined> {

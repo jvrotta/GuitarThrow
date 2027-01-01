@@ -44,9 +44,8 @@ export function useClock(active: boolean, running: boolean, ctx: AudioContext | 
         l.ev.onLap();
       }
       if (metro && l.settings.clickVolume > 0) {
-        const start = s.loop?.a ?? 0;
         const always = s.mode === 'play' && l.settings.metronome;
-        metro.schedule(s.position, s.spb, s.barBeats, l.settings.clickVolume, (b) => always || b < start);
+        metro.schedule(s, l.settings.clickVolume, (b) => always || b < s.start);
       }
       if (s.finished) l.ev.onFinish();
     };

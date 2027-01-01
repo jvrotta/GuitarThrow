@@ -14,10 +14,11 @@ export interface PitchSession {
 /** Hop between analyses, in samples (~10.7 ms at 48 kHz). */
 const HOP = 512;
 
-/** Mic → sliding-window pitch analysis → onFrame (~90 frames/s). Call from a user gesture. */
+/** Mic → sliding-window pitch analysis → onFrame (~90 frames/s). Call from a user gesture. `onLost`: see openMic. */
 export async function startPitchSession(
   onFrame: (f: PitchFrame) => void,
   opts: AnalyzerOptions = DEFAULT_ANALYZER,
+  onLost?: () => void,
 ): Promise<PitchSession> {
   let analyzer: FrameAnalyzer | null = null;
   let rec: { chunks: Float32Array[]; left: number; done: (wav: Uint8Array<ArrayBuffer>) => void } | null = null;
@@ -41,7 +42,7 @@ export async function startPitchSession(
     }
     const f = analyzer.push(chunk);
     if (f) onFrame(f);
-  }, HOP);
+  }, HOP, onLost);
   analyzer = new FrameAnalyzer(mic.ctx.sampleRate, opts);
 
   return {

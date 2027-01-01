@@ -1,4 +1,4 @@
-/** Stroke icons for the menus (24×24, currentColor). Practice/tuner icons stay in ../icons.tsx. */
+/** Stroke icons of the whole app (24×24, currentColor). */
 import type { ComponentChildren } from 'preact';
 
 const Stroke = ({ children, w = 2 }: { children: ComponentChildren; w?: number }) => (
@@ -90,4 +90,32 @@ export const PlayGlyph = () => (
   <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
     <path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z" />
   </svg>
+);
+export const PauseGlyph = () => (
+  <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
+    <rect x="5.5" y="4" width="4.6" height="16" rx="1.4" />
+    <rect x="13.9" y="4" width="4.6" height="16" rx="1.4" />
+  </svg>
+);
+export const OptionsGlyph = () => (
+  <Stroke>
+    <path d="M4 7h9M19 7h1M4 17h1M11 17h9" />
+    <circle cx="16" cy="7" r="2.6" />
+    <circle cx="8" cy="17" r="2.6" />
+  </Stroke>
+);
+export const CloseGlyph = () => (
+  <Stroke w={2.2}>
+    <path d="m6 6 12 12M18 6 6 18" />
+  </Stroke>
+);
+export const MinusGlyph = () => (
+  <Stroke w={2.2}>
+    <path d="M5 12h14" />
+  </Stroke>
+);
+export const ChartGlyph = () => (
+  <Stroke>
+    <path d="M4 20V10M10 20V4M16 20v-7M22 20H2" />
+  </Stroke>
 );

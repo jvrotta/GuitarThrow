@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { IN_TUNE_CENTS as IN_TUNE, readTuning, stringLabels, type TuningReading } from '../music';
 import { DebugPanel } from './DebugPanel';
-import { GaugeIcon } from './icons';
+import { ChartGlyph, IconButton, Pill, Screen, Sheet } from './kit';
+import { MicOverlay } from './practice/Overlays';
 import { Gauge } from './tuner/Gauge';
 import { Headstock } from './tuner/Headstock';
 import type { PitchState } from './usePitch';
@@ -46,61 +47,48 @@ export function Tuner({ p }: { p: PitchState }) {
   const target = shown?.string ?? locked;
 
   return (
-    <main class="tuner-screen tabbed">
-      <header class="bar">
-        <h1 class="screen-title">Afinador</h1>
-        <div class="bar-actions">
-          <button
-            class={`auto-chip ${locked === null ? 'on' : ''}`}
-            onClick={() => setLocked(null)}
-            aria-pressed={locked === null}
-          >
-            Auto
-          </button>
-          <button class={`icon-btn ${debug ? 'on' : ''}`} onClick={() => setDebug(!debug)} aria-label="Diagnóstico">
-            <GaugeIcon />
-          </button>
-        </div>
-      </header>
+    <Screen
+      title="Afinador"
+      wide
+      fill
+      actions={
+        <>
+          <Pill on={locked === null} label="Achar a corda sozinho" onClick={() => setLocked(null)}>Auto</Pill>
+          <IconButton label="Diagnóstico" on={debug} onClick={() => setDebug(!debug)}>
+            <ChartGlyph />
+          </IconButton>
+        </>
+      }
+    >
+      <div class="stage tuner">
+        <section class={`t-top ${live ? '' : 'faded'}`}>
+          <Gauge cents={shown?.cents ?? null} stale={!live} />
+          <div class={`big-note ${ok ? 'ok' : ''} ${target ? '' : 'idle'}`}>{target ? LABELS[target - 1] : '—'}</div>
+          <div class={`verdict ${shown ? (ok ? 'ok' : Math.abs(shown.cents) > 25 ? 'far' : 'near') : 'muted'}`}>
+            {verdict(shown, locked)}
+          </div>
+        </section>
 
-      <section class={`t-top ${live ? '' : 'faded'}`}>
-        <Gauge cents={shown?.cents ?? null} stale={!live} />
-        <div class={`big-note ${ok ? 'ok' : ''} ${target ? '' : 'idle'}`}>{target ? LABELS[target - 1] : '—'}</div>
-        <div class={`verdict ${shown ? (ok ? 'ok' : Math.abs(shown.cents) > 25 ? 'far' : 'near') : 'muted'}`}>
-          {verdict(shown, locked)}
-        </div>
-      </section>
+        <section class="t-head">
+          <Headstock
+            labels={LABELS}
+            active={shown?.string ?? null}
+            activeOk={ok}
+            locked={locked}
+            done={done}
+            onPick={(s) => setLocked(locked === s ? null : s)}
+          />
+        </section>
 
-      <section class="t-head">
-        <Headstock
-          labels={LABELS}
-          active={shown?.string ?? null}
-          activeOk={ok}
-          locked={locked}
-          done={done}
-          onPick={(s) => setLocked(locked === s ? null : s)}
-        />
-      </section>
-
-      {p.status !== 'running' && (
-        <button class="overlay" onClick={p.start} disabled={p.status === 'starting'}>
-          <strong>
-            {p.status === 'starting' ? 'Abrindo microfone…' : p.status === 'error' ? 'Tentar de novo' : 'Toque para ouvir'}
-          </strong>
-          {p.error && <span class="error">{p.error}</span>}
-        </button>
-      )}
+        {p.status !== 'running' && <MicOverlay p={p} text="Toque uma corda de cada vez, perto do celular." />}
+      </div>
 
       {debug && (
-        <div class="sheet">
-          <div class="sheet-head">
-            <strong>Diagnóstico</strong>
-            <button class="icon-btn" onClick={() => setDebug(false)} aria-label="Fechar">×</button>
-          </div>
+        <Sheet title="Diagnóstico" onClose={() => setDebug(false)}>
           <DebugPanel p={p} />
-        </div>
+        </Sheet>
       )}
-    </main>
+    </Screen>
   );
 }
 

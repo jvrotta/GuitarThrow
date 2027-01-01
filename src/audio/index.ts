@@ -2,6 +2,7 @@
  * audio — everything that touches the microphone.
  * startPitchSession: mic (AudioWorklet, echo/noise/gain processing off) → sliding 2048-sample
  * window → MPM pitch (pitchy) → PitchFrame {freq|null, clarity, db} ~90×/s; can record WAV samples.
+ * Opener (opener.ts): one session at a time; leaving while it opens closes it.
  * FrameAnalyzer is pure (no Web Audio) and is what tests exercise. NoteDetector (onset.ts): frames → NotePlayed,
  * one per attack (repeated notes need a new attack) or per clear legato pitch change.
  * WaitJudge (judge.ts): knows the expected note(s) → hit / wrong / heard from the spectrum of the sound that is
@@ -10,6 +11,7 @@
  * setTargets() takes several candidate events at once (Play-along).
  */
 export { startPitchSession, type PitchSession } from './session';
+export { Opener } from './opener';
 export { MicError, type MicInfo, type MicErrorKind } from './mic';
 export { FrameAnalyzer, MedianSmoother, DEFAULT_ANALYZER, rms, type PitchFrame, type AnalyzerOptions } from './analyzer';
 export { encodeWav, decodeWav } from './wav';

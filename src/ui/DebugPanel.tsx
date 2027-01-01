@@ -1,5 +1,6 @@
 import { useState } from 'preact/hooks';
 import { freqToMidi, midiToName } from '../music';
+import { Button } from './kit';
 import type { PitchState } from './usePitch';
 
 const RECORD_SECONDS = 5;
@@ -58,11 +59,11 @@ export function DebugPanel({ p }: { p: PitchState }) {
         <dt>Eco / ruído / ganho</dt>
         <dd>{i ? `${flag(i.echoCancellation)} / ${flag(i.noiseSuppression)} / ${flag(i.autoGainControl)}` : '–'}</dd>
       </dl>
-      <div class="debug-actions">
-        <button onClick={record} disabled={p.status !== 'running' || rec === 'recording'}>
+      <div class="actions">
+        <Button onClick={() => void record()} disabled={p.status !== 'running' || rec === 'recording'}>
           {rec === 'recording' ? 'Gravando…' : `Gravar ${RECORD_SECONDS} s`}
-        </button>
-        {rec === 'ready' && file && <button onClick={save}>Salvar {file.name}</button>}
+        </Button>
+        {rec === 'ready' && file && <Button onClick={() => void save()}>Salvar gravação</Button>}
       </div>
     </aside>
   );

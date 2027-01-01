@@ -12,6 +12,8 @@ export interface TabTheme {
   bad: string;
   /** Index = finger: 0 open string, 1 index, 2 middle, 3 ring, 4 little. Never green/red (those mean results). */
   fingers: string[];
+  /** The system asks for less motion: no pulses, no glow, no idle bouncing. */
+  calm: boolean;
 }
 
 export function readTheme(): TabTheme {
@@ -27,6 +29,7 @@ export function readTheme(): TabTheme {
     ok: v('--ok'),
     bad: v('--far'),
     fingers: [0, 1, 2, 3, 4].map((i) => v(`--finger-${i}`)),
+    calm: matchMedia('(prefers-reduced-motion: reduce)').matches,
   };
 }
 

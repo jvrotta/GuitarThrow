@@ -1,11 +1,10 @@
 import { useEffect, useState } from 'preact/hooks';
 import type { Mode } from '../engine';
-import { catalog, type Song } from '../music';
+import { catalog, tempoLabel, type Song } from '../music';
 import { allProgress, deleteImported, lastPlayed, type SongProgress } from '../storage';
+import { BackGlyph, Button, Card, CheckGlyph, IconButton, PlayGlyph, Screen, Segmented, Stars, Tag, TrashGlyph, WaitGlyph, WaveGlyph } from './kit';
 import { Cover, initials } from './menu/Cover';
-import { BackGlyph, CheckGlyph, PlayGlyph, TrashGlyph, WaitGlyph, WaveGlyph } from './menu/glyphs';
 import { bandOf, lookOf } from './menu/shelves';
-import { RoundBtn, Stars } from './menu/TabBar';
 import { openSong } from './openSong';
 
 interface Props {
@@ -14,7 +13,7 @@ interface Props {
   onPlay: (id: string, mode: Mode, speed: number) => void;
 }
 
-const SPEEDS = [0.5, 0.75, 1];
+const SPEEDS = [0.5, 0.75, 1].map((value) => ({ value, text: `${value * 100}%` }));
 const MODES: { mode: Mode; name: string; help: string; Icon: () => preact.JSX.Element }[] = [
   { mode: 'wait', name: 'Espera', help: 'Só avança quando você acerta', Icon: WaitGlyph },
   { mode: 'play', name: 'Play-along', help: 'No andamento, com metrônomo', Icon: WaveGlyph },
@@ -31,12 +30,14 @@ export function SongPage({ id, onBack, onPlay }: Props) {
     openSong(id)
       .then(setSong)
       .catch((e: unknown) => setError(e instanceof Error ? e.message : String(e)));
-    // Start on the mode last used for this song (else the one with a result).
+    // Start on the mode and speed last used for this song (else the mode with a result).
     void Promise.all([allProgress(), lastPlayed()]).then(([all, last]) => {
       const p = all[id] ?? {};
       setProgress(p);
-      if (last?.id === id) setMode(last.mode);
-      else if (p.play && !p.wait) setMode('play');
+      if (last?.id === id) {
+        setMode(last.mode);
+        setSpeed(last.speed ?? 1);
+      } else if (p.play && !p.wait) setMode('play');
     });
   }, [id]);
 
@@ -52,83 +53,76 @@ export function SongPage({ id, onBack, onPlay }: Props) {
 
   if (!song)
     return (
-      <main class="song-page">
-        <div class="d-top">
-          <RoundBtn label="Voltar" onClick={onBack}>
-            <BackGlyph />
-          </RoundBtn>
-        </div>
-        <p class="empty">{error || 'Carregando…'}</p>
-      </main>
+      <Screen title="Música" onBack={onBack}>
+        <p class="note">{error || 'Carregando…'}</p>
+      </Screen>
     );
 
   return (
-    <main class="song-page">
+    <main class="screen pushed song-page">
       <section class="d-hero">
         <Cover look={lookOf(song)} word={initials(song.title)} />
         <div class="d-top">
-          <RoundBtn label="Voltar" onClick={onBack}>
+          <IconButton label="Voltar" onClick={onBack}>
             <BackGlyph />
-          </RoundBtn>
+          </IconButton>
           {imported && (
-            <RoundBtn label="Apagar do aparelho" onClick={() => void remove()}>
+            <IconButton label="Apagar do aparelho" onClick={() => void remove()}>
               <TrashGlyph />
-            </RoundBtn>
+            </IconButton>
           )}
         </div>
         <div class="d-title">
-          <span class="pill sm on">{entry ? `Nível ${entry.level} · ${bandOf(entry.level)}` : 'Importada'}</span>
+          <span class="eyebrow">{entry ? `Nível ${entry.level} · ${bandOf(entry.level)}` : 'Importada'}</span>
           <h1>{song.title}</h1>
           <p>{song.source}</p>
         </div>
       </section>
 
-      <div class="facts">
-        <span class="pill sm">{song.tempo} bpm</span>
-        <span class="pill sm">{song.timeSig.join('/')}</span>
-        <span class="pill sm">{song.bars.length} compassos</span>
-        <span class="pill sm">{song.events.length} notas</span>
-        {song.events.some((e) => e.chord) && <span class="pill sm">Com cifra</span>}
-      </div>
+      <div class="d-body">
+        <div class="tags">
+          <Tag>{tempoLabel(song)}</Tag>
+          <Tag>{song.timeSig.join('/')}</Tag>
+          <Tag>{song.bars.length} compassos</Tag>
+          <Tag>{song.events.length} notas</Tag>
+          {song.events.some((e) => e.chord) && <Tag>Com cifra</Tag>}
+        </div>
 
-      <section class="glass card">
-        <h3 class="card-title">Escolha o modo</h3>
-        <div class="modes" role="radiogroup" aria-label="Modo">
-          {MODES.map(({ mode: m, name, help, Icon }) => (
-            <button key={m} class={`mode ${mode === m ? 'on' : ''}`} role="radio" aria-checked={mode === m} onClick={() => setMode(m)}>
-              <span class="ico"><Icon /></span>
-              {mode === m && <span class="check"><CheckGlyph /></span>}
-              <b>{name}</b>
-              <small>{help}</small>
-            </button>
-          ))}
-        </div>
-        <div class="speeds" role="group" aria-label="Velocidade">
-          {SPEEDS.map((v) => (
-            <button key={v} class={`pill ${speed === v ? 'on' : ''}`} onClick={() => setSpeed(v)}>
-              {Math.round(v * 100)}%
-            </button>
-          ))}
-        </div>
-        <div class="d-foot">
+        <Card class="choices">
+          <h2>Modo</h2>
+          <div class="modes" role="group" aria-label="Modo">
+            {MODES.map(({ mode: m, name, help, Icon }) => (
+              <button key={m} class={`mode ${mode === m ? 'on' : ''}`} aria-pressed={mode === m} onClick={() => setMode(m)}>
+                <span class="ico"><Icon /></span>
+                {mode === m && <span class="check"><CheckGlyph /></span>}
+                <b>{name}</b>
+                <small>{help}</small>
+              </button>
+            ))}
+          </div>
+          <h2>Velocidade</h2>
+          <Segmented label="Velocidade" value={speed} options={SPEEDS} onChange={setSpeed} />
+        </Card>
+        <p class="note">
+          {mode === 'wait'
+            ? 'O microfone escuta o violão. Afine antes de começar; a tab espera cada nota.'
+            : 'O microfone escuta o violão. Calibre em Ajustes para o tempo ser julgado com precisão.'}
+        </p>
+
+        <div class="play-bar">
           <div>
-            <div class="lbl">MELHOR</div>
+            <span class="eyebrow">Melhor</span>
             <div class="val">
               {best ? `${Math.round(best.accuracy * 100)}%` : '—'}
               {best && <Stars n={best.stars} />}
             </div>
           </div>
-          <button class="cta" onClick={() => onPlay(id, mode, speed)}>
+          <Button primary onClick={() => onPlay(id, mode, speed)}>
             <PlayGlyph />
             Tocar
-          </button>
+          </Button>
         </div>
-      </section>
-      <p class="fine">
-        {mode === 'wait'
-          ? 'O microfone escuta o violão. Afine antes de começar; a tab espera cada nota.'
-          : 'O microfone escuta o violão. Calibre em Ajustes para o tempo ser julgado com precisão.'}
-      </p>
+      </div>
     </main>
   );
 }

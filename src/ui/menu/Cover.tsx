@@ -14,7 +14,7 @@ interface Props {
 const hash = (s: string) => [...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) | 0, 7);
 
 /**
- * Typographic cover: a flat color per style with grain and oversized type cut by the edges (menu.css .cv-*).
+ * Typographic cover: a flat color per style with grain and oversized type cut by the edges (covers.css .cv-*).
  * Stands in for artwork; no images are shipped.
  */
 export function Cover({ look, word, label, seed, class: cls = '' }: Props) {

@@ -1,11 +1,23 @@
 import { useState } from 'preact/hooks';
 import { clearProgress, type Settings } from '../storage';
+import { Button, Group, IconButton, MinusGlyph, PlusGlyph, Row, Screen, Segmented } from './kit';
 
 interface Props {
   settings: Settings;
   onChange: (s: Settings) => void;
   onCalibrate: () => void;
 }
+
+const BARS = [
+  { value: 1, text: '1 compasso' },
+  { value: 2, text: '2 compassos' },
+] as const;
+const KEYS = [
+  ['Espaço', 'pausar e continuar'],
+  ['← →', 'compasso anterior e seguinte'],
+  ['L', 'marcar o início e o fim do trecho A–B'],
+  ['M', 'ligar e desligar o clique'],
+];
 
 /** Ajustes: mic latency (calibration or by hand), metronome, click volume, count-in, reset progress. */
 export function SettingsPage({ settings: s, onChange, onCalibrate }: Props) {
@@ -14,81 +26,57 @@ export function SettingsPage({ settings: s, onChange, onCalibrate }: Props) {
   const nudge = (ms: number) => set({ latencyMs: Math.max(-100, Math.min(400, s.latencyMs + ms)) });
 
   return (
-    <main class="page settings tabbed">
-      <header class="bar">
-        <h1 class="screen-title">Ajustes</h1>
-      </header>
-
-      <section class="set-group">
-        <h3>Microfone</h3>
-        <div class="set-row">
-          <span class="set-text">
-            <strong>Atraso do microfone</strong>
-            <span>{s.calibrated ? 'Medido na calibração.' : 'Ainda não calibrado.'} Usado no Play-along para julgar o tempo.</span>
-          </span>
+    <Screen title="Ajustes">
+      <Group title="Microfone">
+        <Row title="Atraso do microfone" hint={`${s.calibrated ? 'Medido na calibração.' : 'Ainda não calibrado.'} Usado no Play-along para julgar o tempo.`}>
           <span class="stepper">
-            <button class="chip" aria-label="Diminuir 10 ms" onClick={() => nudge(-10)}>−</button>
+            <IconButton label="Diminuir 10 ms" onClick={() => nudge(-10)}><MinusGlyph /></IconButton>
             <b>{s.latencyMs} ms</b>
-            <button class="chip" aria-label="Aumentar 10 ms" onClick={() => nudge(10)}>+</button>
+            <IconButton label="Aumentar 10 ms" onClick={() => nudge(10)}><PlusGlyph /></IconButton>
           </span>
-        </div>
-        <button class="btn primary wide" onClick={onCalibrate}>Calibrar com o violão</button>
-      </section>
+        </Row>
+        <Button primary wide onClick={onCalibrate}>Calibrar com o violão</Button>
+      </Group>
 
-      <section class="set-group">
-        <h3>Metrônomo</h3>
-        <label class="set-row">
-          <span class="set-text">
-            <strong>Clique durante a música</strong>
-            <span>No Play-along. A contagem inicial sempre tem clique.</span>
-          </span>
+      <Group title="Metrônomo">
+        <Row as="label" title="Clique durante a música" hint="No Play-along. A contagem inicial sempre tem clique.">
           <input type="checkbox" class="switch" checked={s.metronome} onChange={(e) => set({ metronome: e.currentTarget.checked })} />
-        </label>
-        <label class="set-row">
-          <span class="set-text">
-            <strong>Volume do clique</strong>
-            <span>{s.clickVolume === 0 ? 'Mudo' : `${Math.round(s.clickVolume * 100)}%`}</span>
-          </span>
-          <input
-            type="range"
-            min={0}
-            max={1}
-            step={0.1}
-            value={s.clickVolume}
-            onInput={(e) => set({ clickVolume: Number(e.currentTarget.value) })}
-          />
-        </label>
-        <div class="set-row">
-          <span class="set-text">
-            <strong>Contagem antes de começar</strong>
-            <span>Também antes de cada volta do trecho A–B.</span>
-          </span>
-          <span class="chips">
-            {([1, 2] as const).map((n) => (
-              <button key={n} class={`chip ${s.countInBars === n ? 'on' : ''}`} onClick={() => set({ countInBars: n })}>
-                {n} {n === 1 ? 'compasso' : 'compassos'}
-              </button>
-            ))}
-          </span>
-        </div>
-      </section>
+        </Row>
+        <Row as="label" title="Volume do clique" hint={s.clickVolume === 0 ? 'Mudo' : `${Math.round(s.clickVolume * 100)}%`}>
+          <input type="range" min={0} max={1} step={0.1} value={s.clickVolume} onInput={(e) => set({ clickVolume: Number(e.currentTarget.value) })} />
+        </Row>
+        <Row stack title="Contagem antes de começar" hint="Também ao pular, depois de uma pausa e a cada volta do trecho A–B no Play-along.">
+          <Segmented label="Contagem" value={s.countInBars} options={BARS} onChange={(countInBars) => set({ countInBars })} />
+        </Row>
+      </Group>
 
-      <section class="set-group">
-        <h3>Progresso</h3>
-        <button
-          class="btn wide"
+      <Group title="Progresso">
+        <Button
+          wide
           disabled={cleared}
-          onClick={async () => {
+          onClick={() => {
             if (!confirm('Apagar as estrelas e recordes de todas as músicas? Não dá para desfazer.')) return;
-            await clearProgress();
-            setCleared(true);
+            void clearProgress().then(() => setCleared(true));
           }}
         >
           {cleared ? 'Progresso apagado' : 'Apagar progresso'}
-        </button>
-      </section>
+        </Button>
+      </Group>
 
-      <p class="muted set-foot">Tudo fica só neste aparelho. versão {__BUILD_ID__}</p>
-    </main>
+      <div class="keys">
+        <Group title="Teclado, durante a prática">
+          <dl class="card">
+            {KEYS.map(([k, what]) => (
+              <div key={k}>
+                <dt>{k}</dt>
+                <dd>{what}</dd>
+              </div>
+            ))}
+          </dl>
+        </Group>
+      </div>
+
+      <p class="note center">Tudo fica só neste aparelho. Versão {__BUILD_ID__}</p>
+    </Screen>
   );
 }

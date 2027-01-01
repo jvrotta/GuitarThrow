@@ -1,8 +1,11 @@
 import type { Session } from '../../engine';
 import type { Song } from '../../music';
+import type { Settings } from '../../storage';
+import { IconButton, OptionsGlyph, PauseGlyph, Pill, PlayGlyph, Row, Segmented, Sheet } from '../kit';
 import { Minimap } from './Minimap';
 
-const SPEEDS = [0.5, 0.75, 1];
+const SPEEDS = [0.5, 0.75, 1].map((value) => ({ value, text: `${value * 100}%` }));
+const FINGERS = ['Indicador', 'Médio', 'Anelar', 'Mínimo'];
 
 /** A–B loop: off → A marked (waiting for B) → on. */
 export type LoopStep = 'off' | 'a' | 'on';
@@ -17,36 +20,65 @@ interface Props {
   onSeek: (beat: number) => void;
   onSpeed: (v: number) => void;
   onLoop: () => void;
+  onOptions: () => void;
 }
 
-const LOOP_LABEL: Record<LoopStep, string> = { off: 'A–B', a: 'Fim B', on: 'A–B ✕' };
+const LOOP_LABEL: Record<LoopStep, string> = { off: 'Repetir A–B', a: 'Marcar fim B', on: 'Sair do A–B' };
 const LOOP_HELP: Record<LoopStep, string> = {
   off: 'Repetir um trecho: marca o início no compasso atual',
   a: 'Marca o fim do trecho no compasso atual',
   on: 'Parar de repetir o trecho',
 };
 
-/** Bottom bar: pause, whole-song minimap, A–B loop, finger colors, speed. */
-export function Controls({ song, s, paused, speed, loopStep, onPause, onSeek, onSpeed, onLoop }: Props) {
+/** Bottom bar: pause, whole-song minimap, A–B loop, options; on a computer the speed is in the bar too. */
+export function Controls({ song, s, paused, speed, loopStep, onPause, onSeek, onSpeed, onLoop, onOptions }: Props) {
   return (
     <footer class="controls">
-      <button class="icon-btn" aria-label={paused ? 'Continuar' : 'Pausar'} onClick={onPause}>
-        {paused ? '▶' : '❚❚'}
-      </button>
-      <Minimap song={song} status={[...s.status]} getPos={() => s.position} loop={s.loop} onSeek={onSeek} />
-      <button class={`chip loop-btn ${loopStep !== 'off' ? 'on' : ''}`} aria-label={LOOP_HELP[loopStep]} title={LOOP_HELP[loopStep]} onClick={onLoop}>
-        {LOOP_LABEL[loopStep]}
-      </button>
-      <div class="legend" aria-label="Cores dos dedos">
-        {[1, 2, 3, 4].map((f) => <i key={f} style={{ background: `var(--finger-${f})` }}>{f}</i>)}
-      </div>
-      <div class="chips" role="group" aria-label="Velocidade">
-        {SPEEDS.map((v) => (
-          <button key={v} class={`chip ${v === speed ? 'on' : ''}`} onClick={() => onSpeed(v)}>
-            {Math.round(v * 100)}%
-          </button>
-        ))}
-      </div>
+      <IconButton label={paused ? 'Continuar' : 'Pausar'} onClick={onPause}>
+        {paused ? <PlayGlyph /> : <PauseGlyph />}
+      </IconButton>
+      <Minimap song={song} status={[...s.status]} getPos={() => Math.max(s.start, s.position)} loop={s.loop} onSeek={onSeek} />
+      <Pill on={loopStep !== 'off'} label={LOOP_HELP[loopStep]} onClick={onLoop}>{LOOP_LABEL[loopStep]}</Pill>
+      <span class="bar-speed">
+        <Segmented compact label="Velocidade" value={speed} options={SPEEDS} onChange={onSpeed} />
+      </span>
+      <IconButton label="Opções" onClick={onOptions}>
+        <OptionsGlyph />
+      </IconButton>
     </footer>
+  );
+}
+
+interface OptionsProps {
+  speed: number;
+  onSpeed: (v: number) => void;
+  settings: Settings;
+  onSettings: (s: Settings) => void;
+  onRestart: () => void;
+  onClose: () => void;
+}
+
+/** What is set now and then, out of the way of the tab. */
+export function Options({ speed, onSpeed, settings, onSettings, onRestart, onClose }: OptionsProps) {
+  return (
+    <Sheet title="Opções" onClose={onClose}>
+      <Row stack title="Velocidade">
+        <Segmented label="Velocidade" value={speed} options={SPEEDS} onChange={onSpeed} />
+      </Row>
+      <Row as="label" title="Clique durante a música" hint="No Play-along.">
+        <input type="checkbox" class="switch" checked={settings.metronome} onChange={(e) => onSettings({ ...settings, metronome: e.currentTarget.checked })} />
+      </Row>
+      <Row stack title="Cores dos dedos">
+        <span class="legend">
+          {FINGERS.map((name, k) => (
+            <span key={name}>
+              <i style={{ background: `var(--finger-${k + 1})` }}>{k + 1}</i>
+              {name}
+            </span>
+          ))}
+        </span>
+      </Row>
+      <button class="btn wide" onClick={onRestart}>Recomeçar a música</button>
+    </Sheet>
   );
 }

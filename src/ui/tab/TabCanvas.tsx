@@ -8,14 +8,17 @@ interface Props {
   /** Polled every animation frame. */
   getFrame: () => TabFrame;
   /** Drag to scrub: called with the new position in beats. */
-  onScrub?: (beat: number, phase: 'start' | 'move' | 'end') => void;
+  onScrub?: (beat: number, phase: 'move' | 'end') => void;
 }
+
+/** Movement (px) that turns a touch into a drag: a stray tap on the tab must not move the song. */
+const DRAG_PX = 8;
 
 /** HiDPI canvas that redraws the scrolling tab every frame. */
 export function TabCanvas({ song, getFrame, onScrub }: Props) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const size = useRef({ w: 0, h: 0 });
-  const drag = useRef<{ x: number; pos: number } | null>(null);
+  const drag = useRef<{ x: number; pos: number; moved: boolean } | null>(null);
   const frameFn = useRef(getFrame);
   frameFn.current = getFrame;
 
@@ -55,20 +58,24 @@ export function TabCanvas({ song, getFrame, onScrub }: Props) {
       onPointerDown={(e) => {
         if (!onScrub) return;
         (e.target as HTMLElement).setPointerCapture(e.pointerId);
-        drag.current = { x: e.clientX, pos: frameFn.current().pos };
-        onScrub(drag.current.pos, 'start');
+        drag.current = { x: e.clientX, pos: frameFn.current().pos, moved: false };
       }}
       onPointerMove={(e) => {
         const d = drag.current;
-        if (d && onScrub) onScrub(clampBeat(d.pos - (e.clientX - d.x) / ppb()), 'move');
+        if (!d || !onScrub) return;
+        if (!d.moved && Math.abs(e.clientX - d.x) < DRAG_PX) return;
+        d.moved = true;
+        onScrub(clampBeat(d.pos - (e.clientX - d.x) / ppb()), 'move');
       }}
       onPointerUp={(e) => {
         const d = drag.current;
         drag.current = null;
-        if (d && onScrub) onScrub(clampBeat(d.pos - (e.clientX - d.x) / ppb()), 'end');
+        if (d?.moved && onScrub) onScrub(clampBeat(d.pos - (e.clientX - d.x) / ppb()), 'end');
       }}
       onPointerCancel={() => {
+        const d = drag.current;
         drag.current = null;
+        if (d?.moved && onScrub) onScrub(clampBeat(frameFn.current().pos), 'end');
       }}
     />
   );

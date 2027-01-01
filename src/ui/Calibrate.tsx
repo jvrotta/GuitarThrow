@@ -1,11 +1,10 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { WaitJudge } from '../audio';
+import { Button, Screen } from './kit';
 import { ClockMap } from './practice/clock';
 import { Metronome } from './practice/metronome';
 import { MicOverlay } from './practice/Overlays';
 import type { PitchState } from './usePitch';
-import { BackGlyph } from './menu/glyphs';
-import { RoundBtn } from './menu/TabBar';
 
 const SPB = 60 / 90;
 const COUNT = 4;
@@ -84,51 +83,44 @@ export function Calibrate({ p, onBack, onSave }: { p: PitchState; onBack: () => 
 
   const running = phase.name === 'run';
   const counting = running && beat < 0;
+  const good = phase.name === 'done' && phase.n >= 5;
   return (
-    <main class="page calibrate">
-      <header class="bar">
-        <RoundBtn label="Voltar" class="solid" onClick={onBack}>
-          <BackGlyph />
-        </RoundBtn>
-        <h2>Calibrar o microfone</h2>
-        <span class="round-gap" />
-      </header>
+    <Screen title="Calibrar" onBack={onBack}>
+      <div class="stage calibrate">
+        <p class="cal-help">
+          Toque <b>qualquer corda solta</b> junto com cada clique, quando a bolinha acender. Primeiro vêm 4 cliques de contagem.
+          Assim o Play-along sabe quanto o microfone atrasa neste aparelho.
+        </p>
 
-      <p class="cal-help">
-        Toque <b>qualquer corda solta</b> junto com cada clique, quando a bolinha acender. Primeiro vêm 4 cliques de contagem.
-        Assim o Play-along sabe quanto o microfone atrasa neste aparelho.
-      </p>
+        <div class="cal-beats" aria-hidden="true">
+          {Array.from({ length: BEATS }, (_, k) => (
+            <i key={k} class={running && k === beat ? 'now' : running && k < beat ? 'past' : ''} />
+          ))}
+        </div>
+        <p class="cal-status">
+          {counting ? `Contagem… ${COUNT + beat + 1}` : running ? `${hits} de ${BEATS} notas ouvidas` : ' '}
+        </p>
 
-      <div class="cal-beats" aria-hidden="true">
-        {Array.from({ length: BEATS }, (_, k) => (
-          <i key={k} class={running && k === beat ? 'now' : running && k < beat ? 'past' : ''} />
-        ))}
+        {phase.name === 'done' &&
+          (good ? (
+            <div class="cal-result">
+              <strong>{phase.ms} ms</strong>
+              <span class="muted">
+                {phase.n} notas · variação {phase.spread} ms{phase.spread > 40 ? ' — irregular, vale repetir' : ''}
+              </span>
+            </div>
+          ) : (
+            <p class="error">Ouvi só {phase.n} notas. Afine o violão e toque mais perto do celular.</p>
+          ))}
+
+        <div class="actions">
+          {phase.name === 'done' && good && <Button primary onClick={() => onSave(phase.ms)}>Salvar</Button>}
+          <Button primary={!good} disabled={running || p.status !== 'running'} onClick={start}>
+            {phase.name === 'intro' ? 'Começar' : 'Repetir'}
+          </Button>
+        </div>
+        {p.status !== 'running' && <MicOverlay p={p} text="O app precisa ouvir o violão para medir o atraso." />}
       </div>
-      <p class="cal-status">
-        {counting ? `Contagem… ${COUNT + beat + 1}` : running ? `${hits} de ${BEATS} notas ouvidas` : ' '}
-      </p>
-
-      {phase.name === 'done' &&
-        (phase.n >= 5 ? (
-          <div class="cal-result">
-            <strong>{phase.ms} ms</strong>
-            <span class="muted">
-              {phase.n} notas · variação {phase.spread} ms{phase.spread > 40 ? ' — irregular, vale repetir' : ''}
-            </span>
-          </div>
-        ) : (
-          <p class="error">Ouvi só {phase.n} notas. Afine o violão e toque mais perto do celular.</p>
-        ))}
-
-      <div class="p-actions">
-        {phase.name === 'done' && phase.n >= 5 && (
-          <button class="btn primary" onClick={() => onSave(phase.ms)}>Salvar</button>
-        )}
-        <button class={`btn ${phase.name === 'done' && phase.n >= 5 ? '' : 'primary'}`} disabled={running || p.status !== 'running'} onClick={start}>
-          {phase.name === 'intro' ? 'Começar' : 'Repetir'}
-        </button>
-      </div>
-      {p.status !== 'running' && <MicOverlay p={p} />}
-    </main>
+    </Screen>
   );
 }

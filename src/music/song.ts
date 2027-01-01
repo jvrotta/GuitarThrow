@@ -43,6 +43,10 @@ export interface Song extends SongMeta {
   tuning: number[];
   /** Start beat of each bar. */
   bars: number[];
+  /** Tempo changes after the start, in order (most songs have none). */
+  tempos?: { beat: number; bpm: number }[];
+  /** Meter changes after the start, in order. */
+  meters?: { beat: number; timeSig: [number, number] }[];
   /** Total length in beats. */
   length: number;
   events: SongEvent[];

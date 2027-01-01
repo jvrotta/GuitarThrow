@@ -1,51 +1,28 @@
-/* Ajustes, Calibrar, Importar. Tokens come from styles.css; glass and pills from menu/menu.css. */
-
-.settings { padding: 18px 20px 0; gap: 22px; }
-.settings .bar { padding: 0; }
-.set-group { display: grid; gap: 8px; }
-.set-group h3 { margin: 4px 4px 2px; font-size: 11px; text-transform: uppercase; letter-spacing: 0.16em; font-weight: 700; color: var(--muted); }
-.set-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 16px 18px; border: 1px solid var(--edge); border-radius: 22px; background: var(--glass); }
-.set-text { flex: 1 1 150px; display: grid; gap: 3px; min-width: 0; }
-.set-text span { color: var(--muted); font-size: 0.85rem; }
-.set-row input[type='range'] { width: 40%; accent-color: var(--accent); }
-.set-row .chips { flex: 1 1 100%; }
-.set-row .chips .chip { flex: 1; }
+/* What only Ajustes, Importar, Calibrar and the diagnostics panel have. Everything else comes from kit/kit.css. */
 .stepper { display: flex; align-items: center; gap: 8px; flex: none; }
-.stepper b { min-width: 4.5em; text-align: center; font-variant-numeric: tabular-nums; }
-.switch {
-  -webkit-appearance: none; appearance: none; position: relative; flex: none; width: 51px; height: 31px; margin: 0;
-  border-radius: 16px; background: #3f3f46; transition: background 0.2s;
-}
-.switch::after {
-  content: ''; position: absolute; top: 2px; left: 2px; width: 27px; height: 27px; border-radius: 50%;
-  background: #fff; box-shadow: 0 2px 6px #0006; transition: transform 0.2s;
-}
-.switch:checked { background: var(--accent); }
-.switch:checked::after { transform: translateX(20px); }
-.btn.wide { width: 100%; }
-.btn:disabled { opacity: 0.5; }
-.set-foot { text-align: center; font-size: 0.75rem; }
-.small { margin: 0 4px; font-size: 0.82rem; }
+.stepper b { min-width: 4em; text-align: center; font-variant-numeric: tabular-nums; }
+.keys { display: none; }
+.keys dl { display: grid; gap: 12px; margin: 0; }
+.keys dl div { display: flex; gap: 16px; }
+.keys dt { width: 72px; font-weight: 700; }
+.keys dd { margin: 0; color: var(--muted); }
+@media (hover: hover) and (pointer: fine) { .keys { display: block; } }
+@media (max-width: 420px) { .stepper { gap: 4px; } .stepper b { min-width: 3.6em; } }
 
-.field {
-  width: 100%; padding: 12px 16px; border-radius: 16px; border: 1px solid var(--edge); background: var(--glass);
-  color: var(--text); font: inherit; font-size: 16px; /* 16px: iOS does not zoom in */
-}
-.field:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
-.field.num { width: 6em; text-align: center; }
-.tab-text { min-height: 180px; resize: vertical; font-family: ui-monospace, Menlo, monospace; font-size: 14px; white-space: pre; overflow-x: auto; }
-.file-btn { position: relative; display: grid; place-items: center; overflow: hidden; }
-.file-btn input { position: absolute; inset: 0; opacity: 0; }
+.tab-text { min-height: 180px; resize: vertical; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 14px; white-space: pre; overflow-x: auto; -webkit-user-select: text; user-select: text; }
 
-.calibrate { position: relative; align-items: center; text-align: center; }
-.cal-help { max-width: 30em; margin: 0; color: var(--muted); line-height: 1.45; }
+.calibrate { display: flex; flex-direction: column; align-items: center; gap: 16px; min-height: 260px; text-align: center; }
+.cal-help { max-width: 34em; color: var(--muted); line-height: 1.5; }
 .cal-help b { color: var(--text); }
-.cal-beats { display: flex; gap: 12px; margin-top: 12px; }
+.cal-beats { display: flex; gap: 12px; margin-top: 16px; }
 .cal-beats i { width: 26px; height: 26px; border-radius: 50%; background: var(--surface-2); transition: background 0.08s; }
 .cal-beats i.past { background: var(--line); }
 .cal-beats i.now { background: var(--accent); box-shadow: 0 0 16px var(--accent); }
-.cal-status { min-height: 1.4em; margin: 0; font-variant-numeric: tabular-nums; }
+.cal-status { min-height: 1.4em; font-variant-numeric: tabular-nums; }
 .cal-result { display: grid; gap: 4px; }
-.cal-result strong { font-size: 2.4rem; }
+.cal-result strong { font-size: 40px; }
 
-.record { color: var(--accent); font-weight: 700; }
+.debug { font-size: 13px; }
+.debug dl { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 4px 12px; margin: 0 0 12px; }
+.debug dt { color: var(--muted); }
+.debug dd { margin: 0 0 4px; font-variant-numeric: tabular-nums; }

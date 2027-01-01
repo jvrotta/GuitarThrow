@@ -17,7 +17,7 @@ export function drawBall(ctx: CanvasRenderingContext2D, song: Song, f: TabFrame,
 
   let y: number;
   if (f.waiting) {
-    y = land(to) - Math.abs(Math.sin((now / 1000) * Math.PI * 1.6)) * Math.min(g.gap * 0.6, land(to) - ballR);
+    y = land(to) - (t.calm ? 0 : 1) * Math.abs(Math.sin((now / 1000) * Math.PI * 1.6)) * Math.min(g.gap * 0.6, land(to) - ballR);
   } else {
     let b0 = from ? from.beat : Math.floor(f.pos);
     let b1 = to.beat;
@@ -34,7 +34,7 @@ export function drawBall(ctx: CanvasRenderingContext2D, song: Song, f: TabFrame,
   }
   ctx.save();
   ctx.shadowColor = t.text;
-  ctx.shadowBlur = 10;
+  ctx.shadowBlur = t.calm ? 0 : 10;
   ctx.fillStyle = t.text;
   ctx.beginPath();
   ctx.arc(g.cursorX, Math.max(ballR, y), ballR, 0, Math.PI * 2);

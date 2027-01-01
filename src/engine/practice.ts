@@ -46,7 +46,7 @@ export class WaitSession extends Session {
   }
 
   tick(dt: number): void {
-    const next = this.position + dt / this.spb;
+    const next = this.advance(dt);
     const t = this.targetEvent;
     this.position = t ? Math.min(next, Math.max(this.position, t.beat)) : Math.min(next, this.loop?.b ?? this.song.length);
     if (this.wrapLoop()) {
@@ -58,7 +58,7 @@ export class WaitSession extends Session {
   /** The judge heard the target. */
   hit(): PlayOutcome {
     const t = this.targetEvent;
-    if (!t || this.position < -this.countIn / 2) return { kind: 'ignored' }; // ignore noise early in the count-in
+    if (!t || this.position < this.start - this.countIn / 2) return { kind: 'ignored' }; // ignore noise early in the count-in
     const index = this.target;
     const firstTry = this.tries[index] === 0;
     this.judge(index, firstTry);
@@ -71,7 +71,7 @@ export class WaitSession extends Session {
   /** The judge heard another note (or an incomplete chord). Never advances. */
   wrong(): PlayOutcome {
     const t = this.targetEvent;
-    if (!t || this.position < -this.countIn / 2) return { kind: 'ignored' };
+    if (!t || this.position < this.start - this.countIn / 2) return { kind: 'ignored' };
     this.tries[this.target]!++;
     this.combo = 0;
     return { kind: 'wrong', index: this.target, expected: t.notes.map((n) => n.midi) };
@@ -81,7 +81,7 @@ export class WaitSession extends Session {
     super.seek(beat);
     this.target = this.firstAt(beat);
     this.tries.fill(0, this.target);
-    this.position = Math.min(beat, this.song.events[this.target]?.beat ?? this.song.length);
+    this.start = this.position = Math.min(beat, this.song.events[this.target]?.beat ?? this.song.length);
   }
 
   override restart(): void {

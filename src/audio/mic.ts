@@ -31,8 +31,9 @@ export class MicError extends Error {
 /**
  * Opens the microphone with all voice processing disabled and streams raw chunks.
  * Must be called from a user gesture (iOS only starts audio after a tap).
+ * `onLost`: the system took the mic away (phone call, headset unplugged); called at most once.
  */
-export async function openMic(onChunk: (chunk: Float32Array) => void, chunkSize = 512): Promise<MicSession> {
+export async function openMic(onChunk: (chunk: Float32Array) => void, chunkSize = 512, onLost: () => void = () => {}): Promise<MicSession> {
   if (!window.isSecureContext) throw new MicError('insecure', 'O microfone exige HTTPS.');
   if (!navigator.mediaDevices?.getUserMedia || typeof AudioWorkletNode === 'undefined') {
     throw new MicError('unsupported', 'Este navegador não permite capturar áudio.');
@@ -55,6 +56,19 @@ export async function openMic(onChunk: (chunk: Float32Array) => void, chunkSize 
     throw new MicError('unknown', String(e));
   }
 
+  const off = async () => {
+    stream.getTracks().forEach((t) => t.stop());
+    await ctx.close();
+  };
+  try {
+    return await capture(ctx, stream, onChunk, chunkSize, off, onLost);
+  } catch (e) {
+    await off(); // never leave the mic on behind an error
+    throw new MicError('unknown', `Não consegui iniciar a captura do som (${e instanceof Error ? e.message : String(e)}).`);
+  }
+}
+
+async function capture(ctx: AudioContext, stream: MediaStream, onChunk: (chunk: Float32Array) => void, chunkSize: number, off: () => Promise<void>, onLost: () => void): Promise<MicSession> {
   await ctx.audioWorklet.addModule(workletUrl);
   await ctx.resume();
 
@@ -77,14 +91,24 @@ export async function openMic(onChunk: (chunk: Float32Array) => void, chunkSize 
     deviceLabel: track?.label ?? '',
   };
 
+  let live = true;
+  const lost = () => {
+    if (!live) return;
+    live = false;
+    onLost();
+  };
+  track?.addEventListener('ended', lost);
+  // iOS reports a phone call as 'interrupted' (not in the DOM types).
+  ctx.addEventListener('statechange', () => (ctx.state as string) !== 'running' && lost());
+
   return {
     ctx,
     info,
     async stop() {
+      live = false;
       node.port.onmessage = null;
       source.disconnect();
-      stream.getTracks().forEach((t) => t.stop());
-      await ctx.close();
+      await off();
     },
   };
 }

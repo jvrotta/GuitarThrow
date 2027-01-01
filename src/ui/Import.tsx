@@ -1,8 +1,7 @@
 import { useState } from 'preact/hooks';
-import { IMPORT_ACCEPT, importFile, importText, type Song } from '../music';
+import { IMPORT_ACCEPT, importFile, importText, withTempo, type Song } from '../music';
 import { saveImported } from '../storage';
-import { BackGlyph } from './menu/glyphs';
-import { RoundBtn } from './menu/TabBar';
+import { Button, Group, Row, Screen } from './kit';
 
 const EXAMPLE = `e|-------0-------|
 B|-----1---1-----|
@@ -52,71 +51,49 @@ export function Import({ onBack, onOpen }: { onBack: () => void; onOpen: (id: st
   };
 
   return (
-    <main class="page import">
-      <header class="bar">
-        <RoundBtn label="Voltar" class="solid" onClick={song ? () => setSong(null) : onBack}>
-          <BackGlyph />
-        </RoundBtn>
-        <h2>Importar tab</h2>
-        <span class="round-gap" />
-      </header>
-
+    <Screen title="Importar" onBack={song ? () => setSong(null) : onBack}>
+      {error && <p class="error" role="alert">{error}</p>}
       {!song ? (
         <>
-          <section class="set-group">
-            <h3>Arquivo</h3>
-            <label class="btn wide file-btn">
+          <Group title="Arquivo">
+            <label class="btn wide">
               {busy ? 'Lendo…' : 'Escolher arquivo'}
               <input type="file" accept={IMPORT_ACCEPT} disabled={busy} onChange={(e) => void fromFile(e.currentTarget.files?.[0])} />
             </label>
-            <p class="muted small">Guitar Pro (.gp, .gp3, .gp4, .gp5, .gpx), MusicXML (.musicxml, .mxl, .xml) ou texto (.txt).</p>
-          </section>
+            <p class="note">Guitar Pro (.gp, .gp3, .gp4, .gp5, .gpx), MusicXML (.musicxml, .mxl, .xml) ou texto (.txt).</p>
+          </Group>
 
-          <section class="set-group">
-            <h3>Colar tab em texto</h3>
+          <Group title="Colar tab em texto">
             <input class="field" placeholder="Nome da música" value={title} onInput={(e) => setTitle(e.currentTarget.value)} />
-            <textarea
-              class="field tab-text"
-              placeholder={EXAMPLE}
-              spellcheck={false}
-              value={text}
-              onInput={(e) => setText(e.currentTarget.value)}
-            />
-            <p class="muted small">
+            <textarea class="field tab-text" aria-label="Tab em texto" placeholder={EXAMPLE} spellcheck={false} value={text} onInput={(e) => setText(e.currentTarget.value)} />
+            <p class="note">
               Seis linhas por bloco, Mi agudo em cima. Tab em texto não tem ritmo: cada coluna vira uma colcheia
               (espaços maiores viram notas mais longas).
             </p>
-            <button class="btn primary wide" disabled={!text.trim()} onClick={fromText}>Ler tab</button>
-          </section>
+            <Button primary wide disabled={!text.trim()} onClick={fromText}>Ler tab</Button>
+          </Group>
         </>
       ) : (
-        <section class="set-group">
-          <h3>Confira</h3>
+        <Group title="Confira">
           <input class="field" aria-label="Nome" value={song.title} onInput={(e) => setSong({ ...song, title: e.currentTarget.value })} />
-          <label class="set-row">
-            <span class="set-text">
-              <strong>Andamento</strong>
-              <span>
-                {song.events.length} notas · {song.bars.length} compassos
-                {song.events.some((e) => e.notes.length > 1) ? ' · com acordes' : ''}
-              </span>
-            </span>
+          <Row
+            as="label"
+            title="Andamento"
+            hint={`${song.events.length} notas · ${song.bars.length} compassos${song.events.some((e) => e.notes.length > 1) ? ' · com acordes' : ''}${song.tempos ? ' · o andamento muda durante a música' : ''}`}
+          >
             <input
               class="field num"
               type="number"
               min={30}
               max={240}
-              value={song.tempo}
-              onInput={(e) => setSong({ ...song, tempo: Math.max(30, Math.min(240, Number(e.currentTarget.value) || song.tempo)) })}
+              value={Math.round(song.tempo)}
+              onChange={(e) => setSong(withTempo(song, Math.max(30, Math.min(240, Number(e.currentTarget.value) || song.tempo))))}
             />
-          </label>
-          <div class="p-actions">
-            <button class="btn primary" onClick={() => void save(true)}>Salvar e praticar</button>
-            <button class="btn" onClick={() => void save(false)}>Salvar</button>
-          </div>
-        </section>
+          </Row>
+          <Button primary wide onClick={() => void save(true)}>Salvar e abrir</Button>
+          <Button wide onClick={() => void save(false)}>Só salvar</Button>
+        </Group>
       )}
-      {error && <p class="error">{error}</p>}
-    </main>
+    </Screen>
   );
 }

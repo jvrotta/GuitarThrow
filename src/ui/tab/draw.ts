@@ -3,7 +3,6 @@ import { LABEL_W, tabGeometry, type TabFrame, type TabGeometry, type TabTheme } 
 import { drawBall, drawChords, drawCountIn, drawLoop, drawPopups } from './overlay';
 
 const LABELS = ['Mi', 'Si', 'Sol', 'Ré', 'Lá', 'Mi'];
-const DARK_TEXT = '#0d0f14';
 
 /**
  * Draws the scrolling tab for one frame. Notes are pills: length = duration, number = fret,
@@ -40,7 +39,7 @@ function drawGrid(ctx: CanvasRenderingContext2D, song: Song, g: TabGeometry, t: 
     ctx.stroke();
   }
   ctx.globalAlpha = 1;
-  ctx.font = '600 11px -apple-system, system-ui, sans-serif';
+  ctx.font = '600 12px -apple-system, system-ui, sans-serif';
   ctx.textAlign = 'left';
   ctx.textBaseline = 'alphabetic';
   [...song.bars, song.length].forEach((b, i) => {
@@ -86,7 +85,7 @@ function drawNotes(ctx: CanvasRenderingContext2D, song: Song, f: TabFrame, g: Ta
   ctx.font = `800 ${Math.round(r * 1.15)}px -apple-system, system-ui, sans-serif`;
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
-  const pulse = 0.5 + 0.5 * Math.sin((now / 1000) * Math.PI * 3);
+  const pulse = t.calm ? 0 : 0.5 + 0.5 * Math.sin((now / 1000) * Math.PI * 3);
   const ev = song.events;
   for (let i = firstEventAfter(ev, from); i < ev.length && ev[i]!.beat < to; i++) {
     const e = ev[i]!;
@@ -111,7 +110,7 @@ function drawNotes(ctx: CanvasRenderingContext2D, song: Song, f: TabFrame, g: Ta
       if (isTarget) {
         ctx.save();
         ctx.shadowColor = t.text;
-        ctx.shadowBlur = 8 + pulse * 14;
+        ctx.shadowBlur = t.calm ? 0 : 8 + pulse * 14;
       }
       ctx.fillStyle = fill(n);
       ctx.beginPath();
@@ -123,7 +122,7 @@ function drawNotes(ctx: CanvasRenderingContext2D, song: Song, f: TabFrame, g: Ta
         ctx.stroke();
         ctx.restore();
       }
-      ctx.fillStyle = status === 'miss' ? t.text : DARK_TEXT;
+      ctx.fillStyle = status === 'miss' ? t.text : t.bg;
       ctx.fillText(String(n.fret), x0, y + 1);
     }
   }
@@ -133,7 +132,7 @@ function drawNotes(ctx: CanvasRenderingContext2D, song: Song, f: TabFrame, g: Ta
 function drawCursor(ctx: CanvasRenderingContext2D, g: TabGeometry, t: TabTheme) {
   ctx.save();
   ctx.shadowColor = t.accent;
-  ctx.shadowBlur = 12;
+  ctx.shadowBlur = t.calm ? 0 : 12;
   ctx.strokeStyle = t.accent;
   ctx.globalAlpha = 0.9;
   ctx.lineWidth = 3;

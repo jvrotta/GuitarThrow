@@ -4,9 +4,15 @@
 
 ## Próximo passo
 
+0. **Plano de melhoria em `docs/PLAN.md`**: Fases 1 (base confiável) e 2 (um só sistema visual, responsivo) prontas.
+   Próxima: **Fase 3 — ver e ouvir o ritmo**, após o ok do usuário.
 1. **Teste completo no iPhone (usuário, com o violão)**, nesta ordem:
    - Menus novos: abas Início / Músicas / Afinador / Ajustes; filtros e busca em Músicas; tela da música (modo,
      velocidade, Tocar); "Continuar" no Início. Ver se o vidro (blur) e o desenho do braço ficam leves no iPhone.
+   - Novo em 2027-01-01: gesto de voltar do iPhone em todas as telas; prática em pé e deitado (nada cortado, recorte da
+     câmera); folha "Opções"; receber uma ligação ou tirar o fone durante a prática → aviso e "Ligar microfone" →
+     Play-along recomeça com contagem; sair do Afinador logo ao abrir → o indicador de microfone do iPhone apaga.
+     O app instalado pode precisar ser removido e adicionado de novo para girar livremente (manifesto mudou).
    - Ajustes → **Calibrar com o violão** (corda solta a cada clique) → Salvar.
    - Espera: "Cordas soltas", "Cromático", uma nota errada, ruídos (batida no corpo, palmas, fala).
    - Acordes: "Mi menor e Lá menor" (tocar um acorde incompleto de propósito → "Faltou …"), "Sol, Dó e Ré".
@@ -81,10 +87,14 @@
 
 ## Problemas conhecidos
 
+- Da revisão de 2027-01-01 (`docs/PLAN.md` §2) continuam abertos os achados de ritmo e juiz (Fases 3 e 4) e, na
+  importação, escolha de faixa, segunda voz e afinação diferente (Fase 7).
+- Importação: repetições e casas 1/2 são desdobradas; saltos "D.C.", "D.S." e "Coda" ainda não. Testado com partituras
+  alphaTex; falta conferir com um .gp real.
+- Recordes salvos antes de 2027-01-01 podem ter sido obtidos pulando trechos; Ajustes → Apagar progresso limpa.
 - Atualização do PWA: quem já tinha o app aberto pode ver a versão antiga na 1ª abertura após o deploy;
   a nova aparece ao reabrir (conferir pelo número de versão no rodapé).
-- Ao voltar do segundo plano o microfone é desligado de propósito; o usuário toca "Toque para ouvir" de novo.
-- iOS ignora `orientation` do manifest: a tela da música mostra "Gire o celular" em retrato.
+- Ao voltar do segundo plano o microfone é desligado de propósito; o usuário toca "Ligar microfone" de novo.
 - `npm audit` acusa ReDoS em `picomatch`/`minimatch`/`glob` via vite/vitest/vite-plugin-pwa: só ferramentas de build,
   nada vai para o app publicado. Reavaliar ao atualizar dependências.
 - Juiz: nota grave ou power chord **batido de novo enquanto ainda soa** às vezes não é reconhecido (som novo pequeno;
@@ -99,6 +109,8 @@
 
 ## Histórico (1 linha por tarefa, mais recente no topo)
 
+- 2027-01-01 — Fases 1 e 2 do plano: recorde só com execução completa (menor velocidade), recontagem após pausa/pulo, microfone sem vazamento e com aviso de interrupção, notas ligadas/repetições/andamento/compasso na importação; kit único de peças, três layouts (celular, tablet, computador com menu lateral), prática refeita, voltar do sistema, teclado, reduzir movimento; 140 testes; 8 telas conferidas no navegador em 5 medidas.
+- 2027-01-01 — Revisão completa do sistema (telas em celular e computador, ritmo, juiz, importação, recordes) e plano de melhoria em 7 fases (`docs/PLAN.md`); nenhum código mudado.
 - 2026-12-06 — Menus refeitos (feedback: "cara de IA"): barra de abas, Início com herói desenhado e estantes, Músicas com busca/filtros/níveis, tela da música (modo, velocidade, Tocar), Ajustes em vidro; verificado no navegador em retrato e paisagem.
 - 2026-11-24 — Estante "Tradicionais e clássicas" (8 músicas completas de domínio público); teste de execução agora cobre toda música; corrigidos 2 bugs do teste (contagem fixa em 4 tempos, notas mudas após 60 s); 113 testes.
 - 2026-11-18 — Estante Metal (6 peças originais no estilo; Metallica é protegido — importar .gp) + 2 de rock; achado: Mi grave em semicolcheia curto demais para o juiz; 104 testes.

@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
-import { MedianSmoother, MicError, startPitchSession, type MicInfo, type PitchFrame, type PitchSession } from '../audio';
+import { MedianSmoother, MicError, Opener, startPitchSession, type MicInfo, type PitchFrame, type PitchSession } from '../audio';
 import { acquireWakeLock } from './wakeLock';
 
 export type MicStatus = 'idle' | 'starting' | 'running' | 'error';
@@ -26,7 +26,7 @@ export interface PitchState {
 /**
  * Owns a PitchSession for a screen. Audio frames arrive ~90×/s; the UI re-renders once per
  * animation frame with the latest values — only when `live` (the tuner); other screens use listen().
- * Stops when the app goes to background (iOS cuts the mic).
+ * Stops when the app goes to background (iOS cuts the mic) or when the system takes the mic (a call).
  */
 export function usePitch(live: boolean): PitchState {
   const [status, setStatus] = useState<MicStatus>('idle');
@@ -38,40 +38,48 @@ export function usePitch(live: boolean): PitchState {
     freq: null,
     fps: 0,
   });
-  const session = useRef<PitchSession | null>(null);
+  const mic = useRef(new Opener<PitchSession>()).current;
   const releaseLock = useRef<() => void>(() => {});
   const latest = useRef({ frame: null as PitchFrame | null, freq: null as number | null, count: 0 });
   const listeners = useRef(new Set<(f: PitchFrame) => void>());
 
   const stop = () => {
-    const s = session.current;
-    session.current = null;
+    mic.close();
     releaseLock.current();
-    if (s) void s.stop();
+    releaseLock.current = () => {};
     setStatus('idle');
     setCtx(null);
     setView({ frame: null, freq: null, fps: 0 });
   };
 
   const start = () => {
-    if (session.current) return;
+    if (mic.busy) return;
     setStatus('starting');
     setError('');
     const smoother = new MedianSmoother(5);
     // Called synchronously from the tap handler: iOS requires it for audio.
-    startPitchSession((f) => {
+    const onFrame = (f: PitchFrame) => {
       const l = latest.current;
       l.frame = f;
       l.freq = smoother.push(f.freq);
       l.count++;
       for (const fn of listeners.current) fn(f);
-    })
+    };
+    const onLost = () => {
+      stop();
+      setError('O microfone foi interrompido (ligação ou fone desconectado).');
+      setStatus('error');
+    };
+    mic
+      .open(() => startPitchSession(onFrame, undefined, onLost))
       .then(async (s) => {
-        session.current = s;
+        if (!s) return; // left before it opened
         setInfo(s.info);
         setCtx(s.ctx);
         setStatus('running');
-        releaseLock.current = await acquireWakeLock();
+        const release = await acquireWakeLock();
+        if (mic.current === s) releaseLock.current = release;
+        else release();
       })
       .catch((e: unknown) => {
         setError(e instanceof MicError ? e.message : `Erro ao abrir o microfone: ${String(e)}`);
@@ -121,6 +129,6 @@ export function usePitch(live: boolean): PitchState {
       listeners.current.add(fn);
       return () => listeners.current.delete(fn);
     },
-    record: (seconds) => session.current?.record(seconds) ?? Promise.reject(new Error('Microfone desligado.')),
+    record: (seconds) => mic.current?.record(seconds) ?? Promise.reject(new Error('Microfone desligado.')),
   };
 }

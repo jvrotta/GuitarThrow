@@ -1,3 +1,5 @@
+import type { Session } from '../../engine';
+
 /**
  * Metronome on the mic's AudioContext. Clicks are short band-passed noise bursts: no pitch, so the
  * note judge ignores them when the mic hears the speaker (same as a knock). Scheduled ~120 ms ahead.
@@ -30,18 +32,17 @@ export class Metronome {
   }
 
   /**
-   * Called every animation frame while the clock runs: `pos` = position in beats now, `spb` = seconds
-   * per beat. Schedules the whole beats about to come for which `audible(beat)` is true.
+   * Called every animation frame while the clock runs: schedules the beats about to come for which
+   * `audible(beat)` is true. Beats, accents and times follow the song's meter and tempo changes.
    */
-  schedule(pos: number, spb: number, barBeats: number, volume: number, audible: (beat: number) => boolean): void {
+  schedule(s: Session, volume: number, audible: (beat: number) => boolean): void {
     // First call, or the clock jumped (seek, loop, restart): start again from the next beat.
-    if (!(this.next >= pos - 0.05 && this.next <= pos + 1.05)) this.next = Math.ceil(pos - 0.05);
+    if (!(this.next >= s.position - 0.05 && this.next <= s.position + 1.05)) this.next = s.nextClick(s.position - 0.05);
     const out = (this.ctx as AudioContext & { outputLatency?: number }).outputLatency ?? 0;
-    while (this.next <= pos + 0.12 / spb) {
-      const b = this.next++;
-      if (!audible(b)) continue;
-      const accent = ((b % barBeats) + barBeats) % barBeats === 0;
-      this.click(this.ctx.currentTime + (b - pos) * spb - out, accent, volume);
+    for (let wait = s.until(this.next); wait <= 0.12; wait = s.until(this.next)) {
+      const b = this.next;
+      this.next = s.nextClick(b + 1e-3);
+      if (audible(b)) this.click(this.ctx.currentTime + wait - out, s.beatInBar(b) < 1e-3, volume);
     }
   }
 

@@ -3,7 +3,7 @@ import type { SongProgress } from '../../storage';
 
 /**
  * Library shelves (style genres first, then kinds) and level bands, shared by Início and Músicas.
- * `look` picks the typographic cover (menu.css .cv-*).
+ * `look` picks the typographic cover (covers.css .cv-*).
  */
 export type Look = 'rock' | 'metal' | 'tradicional' | 'exercise' | 'chords' | 'imported';
 

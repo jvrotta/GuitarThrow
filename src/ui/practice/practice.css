@@ -1,60 +1,50 @@
-/* Practice session (M3–M5). Tokens (incl. --finger-N) come from styles.css; tab/controls from pages.css. */
-
-.practice { height: 100dvh; display: grid; grid-template-rows: auto 1fr auto; padding: 4px 8px 8px; }
-
-.p-hud { gap: 8px; }
-.p-title { flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px; }
-.p-title h2 { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
-.mode-toggle { display: flex; gap: 4px; flex: none; }
-.mode-chip { flex: none; padding: 5px 10px; background: none; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); font-size: 0.75rem; }
-.mode-chip.on { border-color: var(--accent); color: var(--accent); background: #f5a5241a; }
-.stat { flex: none; color: var(--muted); font-size: 0.75rem; text-align: right; line-height: 1.1; }
-.stat b { display: block; color: var(--text); font-size: 1.05rem; font-variant-numeric: tabular-nums; }
-.heard { flex: none; color: var(--muted); font-size: 0.85rem; animation: fade-out 1.6s forwards; }
+/* Practice: header, tab, bottom bar. Messages have a line of their own, so nothing covers the chords. */
+.practice {
+  height: 100dvh; max-width: calc(var(--content) + 2 * var(--gutter)); margin: 0 auto; display: flex; flex-direction: column; gap: 12px;
+  padding: calc(12px + var(--top)) calc(var(--gutter) + var(--right)) calc(12px + var(--bottom)) calc(var(--gutter) + var(--left));
+}
+.hud { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.hud h1 { flex: 1; min-width: 0; font-size: var(--t-section); font-weight: 800; letter-spacing: -0.02em; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.stat { flex: none; min-width: 52px; color: var(--muted); font-size: var(--t-small); text-align: right; line-height: 1.2; }
+.stat b { display: block; color: var(--text); font-size: var(--t-strong); font-variant-numeric: tabular-nums; }
+.hud-line { flex: 1 0 100%; min-width: 0; min-height: 24px; display: flex; align-items: center; justify-content: space-between; gap: 12px; color: var(--muted); }
+.turn { visibility: hidden; }
+.heard { flex: none; animation: fade-out 1.6s forwards; }
 @keyframes fade-out { 0%, 60% { opacity: 1; } 100% { opacity: 0; } }
 
-.p-toast, .p-hint {
-  position: absolute; left: 50%; top: 2px; transform: translateX(-50%); z-index: 1; margin: 0; padding: 6px 14px; border-radius: 999px;
-  background: var(--surface); font-size: 0.85rem; white-space: nowrap; pointer-events: none;
-}
-.p-toast { color: var(--far); border: 1px solid #ff6b5b55; animation: pop-in 0.18s ease-out; }
-.p-hint { color: var(--muted); }
-@keyframes pop-in { from { transform: translate(-50%, 6px); opacity: 0; } }
+.tab-area { display: flex; align-items: center; }
+.tab-canvas { display: block; width: 100%; height: 100%; max-height: 420px; touch-action: none; }
+.sum-acc { font-size: 44px !important; line-height: 1; font-variant-numeric: tabular-nums; }
 
-.p-overlay {
-  position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center;
-  gap: 10px; padding: 16px; border: 0; border-radius: var(--radius); background: #0d0f14d9; backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px); text-align: center; color: var(--text);
-}
-.p-overlay > strong { font-size: 1.3rem; }
-.p-overlay .muted { max-width: 34em; font-size: 0.9rem; }
-.p-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 6px; }
-.btn { min-height: 48px; padding: 0 20px; border-radius: 999px; border: 1px solid var(--edge); background: var(--glass); font-weight: 600; }
-.btn.primary { border-color: var(--accent); background: var(--accent); color: var(--on-accent); font-weight: 800; }
-
-.summary .big { font-size: 2.6rem; line-height: 1; }
-.stars { display: flex; gap: 6px; font-size: 2.2rem; color: var(--line); }
-.stars .on { color: var(--accent); text-shadow: 0 0 18px #f5a52480; }
-
-.minimap { position: relative; flex: 1; min-width: 80px; height: 40px; border-radius: 10px; background: var(--surface); touch-action: none; overflow: hidden; }
+.controls { display: flex; align-items: center; gap: 12px; }
+.minimap { position: relative; flex: 1; min-width: 80px; height: var(--tap); border-radius: var(--r-item); background: var(--surface); touch-action: none; overflow: hidden; cursor: pointer; }
 .minimap svg { position: absolute; inset: 4px 0; width: 100%; height: calc(100% - 8px); pointer-events: none; }
-.minimap-head { position: absolute; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: var(--accent); box-shadow: 0 0 8px var(--accent); pointer-events: none; }
+.minimap-head { position: absolute; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: var(--accent); pointer-events: none; }
+.bar-speed { display: none; }
 
-.legend { display: flex; gap: 4px; flex: none; }
-.legend i {
-  width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-style: normal;
-  font-size: 0.72rem; font-weight: 800; color: #0d0f14;
-}
-.practice .chips { flex: none; }
+.legend { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.legend > span { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 13px; }
+.legend i { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-size: var(--t-small); font-weight: 800; color: var(--bg); }
 
-@media (orientation: portrait) {
-  .legend { display: none; }
-  .p-title h2 { display: none; }
+/* Phone standing: the song strip gets a line of its own; the title is on the page before. */
+@media (max-width: 699px) and (orientation: portrait) {
+  .hud h1, .stat.combo { display: none; }
+  .hud .seg { flex: 1; }
+  .hud .seg button { padding: 0 8px; }
+  .turn { visibility: visible; }
+  .controls { flex-wrap: wrap; justify-content: space-between; }
+  .minimap { order: -1; flex: 1 0 100%; }
 }
-.loop-btn { flex: none; white-space: nowrap; }
+/* Phone lying down: height is for the tab, so messages take the title's place in the header. */
 @media (orientation: landscape) and (max-height: 500px) {
-  .practice { padding: 0 8px 4px; }
-  .practice .bar { height: 42px; }
-  .practice .controls { padding-top: 2px; }
-  .practice .chip { min-height: 36px; padding: 6px 10px; }
+  .practice { max-width: none; gap: 8px; padding-top: calc(8px + var(--top)); padding-bottom: calc(8px + var(--bottom)); }
+  .hud { flex-wrap: nowrap; }
+  .hud h1 { display: none; }
+  .hud-line { order: 1; flex: 1 1 0; white-space: nowrap; overflow: hidden; }
+  .hud .seg { order: 2; }
+  .hud .stat { order: 3; }
+}
+@media (min-width: 1024px) and (min-height: 501px) {
+  .practice { padding: 24px var(--gutter); gap: 16px; }
+  .bar-speed { display: block; }
 }

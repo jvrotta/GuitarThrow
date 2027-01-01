@@ -3,6 +3,7 @@
 // MusicXML files (import.ts loads alphaTab lazily). Minimal structural types keep alphaTab out of the bundle.
 import { assignFingers } from './fingering.ts';
 import { placeNote } from './notes.ts';
+import { playOrder, type RepeatSigns } from './repeats.ts';
 import type { NoteRef, Song, SongEvent, SongMeta } from './song';
 
 const TICKS_PER_BEAT = 960;
@@ -26,10 +27,17 @@ interface AtStaff {
   isPercussion?: boolean;
   bars: { voices: { beats: AtBeat[] }[] }[];
 }
+interface AtMasterBar extends RepeatSigns {
+  start: number;
+  timeSignatureNumerator: number;
+  timeSignatureDenominator: number;
+  /** Tempo changes inside the bar; ratioPosition 0..1 of its full meter. */
+  tempoAutomations?: { value: number; ratioPosition: number }[];
+}
 interface AtScore {
   title: string;
   tempo: number;
-  masterBars: { start: number; timeSignatureNumerator: number; timeSignatureDenominator: number }[];
+  masterBars: AtMasterBar[];
   tracks: { name?: string; staves: AtStaff[] }[];
 }
 
@@ -42,14 +50,20 @@ export function scoreToSong(score: AtScore, meta: Omit<SongMeta, 'tempo' | 'titl
   const strings = staff.tuning.length;
   const tuning = strings === 6 ? [...staff.tuning].reverse() : [40, 45, 50, 55, 59, 64];
   const events: SongEvent[] = [];
+  const time = timeline(score);
 
-  staff.bars.forEach((bar, i) => {
+  for (const { index, beat: barBeat } of time.played) {
     // beat.playbackStart is relative to its bar.
-    const barStart = score.masterBars[i]?.start ?? 0;
-    for (const b of bar.voices[0]?.beats ?? []) {
-      // Tied notes continue a previous note: nothing new to play.
+    for (const b of staff.bars[index]?.voices[0]?.beats ?? []) {
+      const beat = barBeat + b.playbackStart / TICKS_PER_BEAT;
+      const dur = b.playbackDuration / TICKS_PER_BEAT;
+      // Tied notes continue a previous note: nothing new to play, the note just lasts longer.
       const played = b.notes.filter((n) => !n.isTieDestination);
-      if (played.length === 0) continue;
+      if (played.length === 0) {
+        const held = events[events.length - 1];
+        if (b.notes.length && held && Math.abs(held.beat + held.dur - beat) < 1e-3) held.dur += dur;
+        continue;
+      }
       const notes: NoteRef[] = played
         .map((n) => {
           // Scores without tablature (MusicXML from notation apps) have no string/fret: place the note.
@@ -60,25 +74,62 @@ export function scoreToSong(score: AtScore, meta: Omit<SongMeta, 'tempo' | 'titl
         .sort((a, c) => a.string - c.string);
       if (notes.length === 0) continue;
       const chord = b.chord?.name;
-      events.push({ beat: (barStart + b.playbackStart) / TICKS_PER_BEAT, dur: b.playbackDuration / TICKS_PER_BEAT, notes, ...(chord ? { chord } : {}) });
+      events.push({ beat, dur, notes, ...(chord ? { chord } : {}) });
     }
-  });
+  }
   events.sort((a, b) => a.beat - b.beat);
-  assignFingers(events, score.masterBars.map((m) => m.start / TICKS_PER_BEAT));
-
-  const mb = score.masterBars;
-  const first = mb[0];
-  const last = mb[mb.length - 1];
-  const barBeats = (m: AtScore['masterBars'][number]) => (m.timeSignatureNumerator * 4) / m.timeSignatureDenominator;
+  const bars = time.played.map((p) => p.beat);
+  assignFingers(events, bars);
 
   return {
     ...meta,
     title: meta.title ?? score.title,
-    tempo: meta.tempo ?? score.tempo,
-    timeSig: [first?.timeSignatureNumerator ?? 4, first?.timeSignatureDenominator ?? 4],
+    tempo: meta.tempo ?? time.tempo,
+    timeSig: time.timeSig,
     tuning,
-    bars: mb.map((m) => m.start / TICKS_PER_BEAT),
-    length: last ? last.start / TICKS_PER_BEAT + barBeats(last) : 0,
+    bars,
+    ...(time.tempos.length ? { tempos: time.tempos } : {}),
+    ...(time.meters.length ? { meters: time.meters } : {}),
+    length: time.length,
     events,
   };
+}
+
+/** The bars as played (repeats written out), with where each starts and the tempo/meter changes on the way. */
+function timeline(score: AtScore) {
+  const mb = score.masterBars;
+  const meter = (m: AtMasterBar | undefined): [number, number] => [m?.timeSignatureNumerator ?? 4, m?.timeSignatureDenominator ?? 4];
+  const full = (m: AtMasterBar) => (m.timeSignatureNumerator * 4) / m.timeSignatureDenominator;
+  const next = (i: number) => mb[i + 1];
+  // A pickup bar is shorter than its meter, so lengths come from the written starts.
+  const length = (i: number) => (next(i) ? (next(i)!.start - mb[i]!.start) / TICKS_PER_BEAT : full(mb[i]!));
+
+  // Tempo each written bar starts with, and its changes (beats from the bar start).
+  let bpm = score.tempo;
+  const written = mb.map((m) => {
+    const marks = (m.tempoAutomations ?? [])
+      .filter((a) => a.value > 0)
+      .map((a) => ({ at: a.ratioPosition * full(m), bpm: a.value }))
+      .sort((a, b) => a.at - b.at);
+    const list = marks[0]?.at === 0 ? marks : [{ at: 0, bpm }, ...marks];
+    bpm = list[list.length - 1]!.bpm;
+    return list;
+  });
+
+  const tempo = written[0]?.[0]!.bpm ?? score.tempo;
+  const timeSig = meter(mb[0]);
+  const tempos: { beat: number; bpm: number }[] = [];
+  const meters: { beat: number; timeSig: [number, number] }[] = [];
+  const played: { index: number; beat: number }[] = [];
+  let beat = 0;
+  let curBpm = tempo;
+  let curSig = timeSig;
+  for (const index of playOrder(mb)) {
+    played.push({ index, beat });
+    const sig = meter(mb[index]);
+    if (sig.join() !== curSig.join()) meters.push({ beat, timeSig: (curSig = sig) });
+    for (const t of written[index]!) if (t.bpm !== curBpm) tempos.push({ beat: beat + t.at, bpm: (curBpm = t.bpm) });
+    beat += length(index);
+  }
+  return { played, tempo, timeSig, tempos, meters, length: beat };
 }

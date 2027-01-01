@@ -63,7 +63,7 @@ export function useJudge(song: Song | null, p: PitchState, refs: Refs, latencyMs
       if (j.kind !== 'hit') return;
       const index = cands[j.group];
       if (index === undefined) return;
-      const beat = s.position - (refs.tickAt.current - clock.toPage(j.time, latencyMs)) / s.spb;
+      const beat = s.shift(s.position, clock.toPage(j.time, latencyMs) - refs.tickAt.current);
       const out = s.hit(index, beat);
       if (out.kind === 'hit') emit({ kind: 'popup', index, text: out.timing === 'perfect' ? 'Perfeito!' : 'Bom', tone: out.timing === 'perfect' ? 'ok' : 'accent' });
       else if (out.kind === 'off') emit({ kind: 'popup', index, text: out.offsetMs < 0 ? 'Adiantado' : 'Atrasado', tone: 'bad' });

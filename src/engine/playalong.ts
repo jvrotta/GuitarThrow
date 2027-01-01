@@ -29,27 +29,33 @@ export class PlayAlongSession extends Session {
   }
 
   get finished(): boolean {
-    return !this.loop && this.position >= this.song.length && this.status.every((s) => s !== 'pending');
+    return !this.loop && this.position >= this.song.length && this.firstPending() < 0;
+  }
+
+  /** First event not judged yet in this stretch (events jumped over stay out of it), or -1. */
+  private firstPending(): number {
+    return this.song.events.findIndex((e, i) => this.status[i] === 'pending' && e.beat >= this.start - 1e-6);
   }
 
   tick(dt: number): void {
-    this.position += dt / this.spb;
-    const late = (WINDOW.good + DECISION) / this.spb;
-    this.song.events.forEach((e, i) => {
-      if (this.status[i] === 'pending' && this.position - e.beat > late && (!this.loop || e.beat < this.loop.b)) this.judge(i, false);
-    });
+    this.position = this.advance(dt);
+    const overdue = this.shift(this.position, -(WINDOW.good + DECISION));
+    for (let i = this.firstAt(this.start); i < this.song.events.length; i++) {
+      const e = this.song.events[i]!;
+      if (e.beat >= overdue || (this.loop && e.beat >= this.loop.b)) break;
+      if (this.status[i] === 'pending') this.judge(i, false);
+    }
     if (this.wrapLoop()) this.timing.fill(null);
-    if (!this.loop) this.position = Math.min(this.position, this.song.length + late + 1);
+    if (!this.loop) this.position = Math.min(this.position, this.shift(this.song.length, WINDOW.good + DECISION) + 1);
   }
 
   /** Pending events the player may be playing around now (targets for the audio judge). */
   candidates(): number[] {
-    const before = (WINDOW.good + DECISION) / this.spb;
-    const after = WINDOW.good / this.spb;
+    const from = Math.max(this.start - 1e-6, this.shift(this.position, -(WINDOW.good + DECISION)));
+    const to = this.shift(this.position, WINDOW.good);
     const out: number[] = [];
     this.song.events.forEach((e, i) => {
-      const d = e.beat - this.position;
-      if (this.status[i] === 'pending' && d >= -before && d <= after) out.push(i);
+      if (this.status[i] === 'pending' && e.beat >= from && e.beat <= to) out.push(i);
     });
     return out;
   }
@@ -58,7 +64,7 @@ export class PlayAlongSession extends Session {
   hit(index: number, beat: number): TimedOutcome {
     const e = this.song.events[index];
     if (!e || this.status[index] !== 'pending') return { kind: 'ignored' };
-    const offset = (beat - e.beat) * this.spb;
+    const offset = (this.time(beat) - this.time(e.beat)) / this.speed;
     const offsetMs = Math.round(offset * 1000);
     if (Math.abs(offset) > WINDOW.good) return { kind: 'off', index, offsetMs };
     const timing: Timing = Math.abs(offset) <= WINDOW.perfect ? 'perfect' : 'good';
@@ -67,13 +73,24 @@ export class PlayAlongSession extends Session {
     return { kind: 'hit', index, timing, offsetMs };
   }
 
+  /** The clock never waits, so a jump counts in to the chosen beat. */
   override seek(beat: number): void {
     super.seek(beat);
+    this.position = this.start - this.countIn;
     this.timing.fill(null, this.firstAt(beat));
   }
 
   override restart(): void {
     super.restart();
     this.timing.fill(null);
+  }
+
+  /** Counts in again to the beat where it stopped (or to the first note still waiting for a verdict). */
+  override resume(): void {
+    if (!this.counting) {
+      const next = this.song.events[this.firstPending()]?.beat ?? this.position;
+      this.start = Math.max(this.start, Math.floor(Math.min(next, this.position)));
+    }
+    this.position = this.start - this.countIn;
   }
 }
