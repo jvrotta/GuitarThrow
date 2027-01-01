@@ -35,6 +35,8 @@ export abstract class Session {
   loop: Loop | null = null;
   /** Times the loop wrapped (the UI clears its popups then). */
   laps = 0;
+  /** Accuracy of the turn of the loop that just ended. */
+  lapAccuracy = 1;
   /** Times the clock was moved (seek, restart, recount): sounds scheduled ahead are stale then. */
   jumps = 0;
   /** Played from the first note with no jump or loop: only these runs are records. */
@@ -209,6 +211,8 @@ export abstract class Session {
   protected wrapLoop(): boolean {
     const l = this.loop;
     if (!l || this.position < l.b) return false;
+    const turn = this.status.slice(this.firstAt(l.a), this.firstAt(l.b)).filter((x) => x !== 'pending');
+    this.lapAccuracy = turn.length ? turn.filter((x) => x === 'hit').length / turn.length : 0;
     this.resetFrom(this.firstAt(l.a), this.firstAt(l.b));
     const over = this.position - l.b; // keep the time already past B
     this.start = l.a;

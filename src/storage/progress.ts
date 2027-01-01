@@ -34,7 +34,7 @@ export interface RunResult {
 }
 
 /** A run counts as better with more stars, then a higher speed, then a higher accuracy. */
-const better = (r: RunResult, b: Best) =>
+export const better = (r: Pick<Best, 'stars' | 'speed' | 'accuracy'>, b: Best) =>
   r.stars !== b.stars ? r.stars > b.stars : r.speed !== b.speed ? r.speed > b.speed : r.accuracy > b.accuracy;
 
 export async function recordRun(r: RunResult): Promise<{ best: Best; improved: boolean }> {
@@ -71,7 +71,7 @@ export async function allProgress(): Promise<Record<string, SongProgress>> {
 }
 
 export async function clearProgress(): Promise<void> {
-  for (const k of await keys('progress:')) await del(k);
+  for (const k of [...(await keys('progress:')), ...(await keys('day:'))]) await del(k);
   await del('last');
   await del('guides');
 }

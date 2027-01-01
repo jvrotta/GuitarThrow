@@ -1,5 +1,5 @@
-import { PlayAlongSession, starsFor, type Session, type View } from '../../engine';
-import { Button, MicGlyph, Overlay, PlayGlyph, Stars } from '../kit';
+import { hardBars, PlayAlongSession, starsFor, type HardBar, type Session, type View } from '../../engine';
+import { Button, MicGlyph, Overlay, Pill, PlayGlyph, Stars } from '../kit';
 import { stepSpeed } from '../speeds';
 import type { PitchState } from '../usePitch';
 
@@ -75,6 +75,8 @@ interface SummaryProps {
   /** Saved best: null while saving, or when the run was not a full one; `improved` = this run is the new best. */
   record: { improved: boolean; first: boolean } | null;
   onRepeat: () => void;
+  /** Practice one bar alone. */
+  onTrain: (b: HardBar) => void;
   onSpeed: (v: number) => void;
   onBack: () => void;
 }
@@ -82,12 +84,13 @@ interface SummaryProps {
 const MODE_NAME: Record<View, string> = { listen: 'Ouvir', wait: 'Espera', play: 'Play-along' };
 
 /** End of song: precision, stars, best streak (Play-along: Perfeito/Bom/errou); repeat, change speed or leave. */
-export function Summary({ session, speed, record, onRepeat, onSpeed, onBack }: SummaryProps) {
+export function Summary({ session, speed, record, onRepeat, onTrain, onSpeed, onBack }: SummaryProps) {
   const acc = session.accuracy;
   const slower = stepSpeed(speed, -1);
   const faster = stepSpeed(speed, 1);
   const t = session instanceof PlayAlongSession ? session.timing : null;
   const count = (k: string) => t?.filter((x) => x === k).length ?? 0;
+  const hard = hardBars(session);
   const misses = session.status.filter((x) => x === 'miss').length;
   return (
     <Overlay label="Resumo">
@@ -100,6 +103,14 @@ export function Summary({ session, speed, record, onRepeat, onSpeed, onBack }: S
         {' · '}
         {MODE_NAME[session.mode]} a {Math.round(session.runSpeed * 100)}%
       </span>
+      {hard.length > 0 && (
+        <div class="hard">
+          <span class="eyebrow">Treinar o mais difícil</span>
+          <div class="actions">
+            {hard.map((b) => <Pill key={b.number} label={`Repetir o compasso ${b.number}, devagar`} onClick={() => onTrain(b)}>Compasso {b.number}</Pill>)}
+          </div>
+        </div>
+      )}
       <div class="actions">
         <Button primary onClick={onRepeat}>Repetir</Button>
         {slower !== null && <Button onClick={() => onSpeed(slower)}>Mais lento</Button>}

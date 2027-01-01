@@ -52,6 +52,9 @@ export function Controls({ song, s, paused, speed, loopStep, onSkip, onPause, on
 }
 
 interface OptionsProps {
+  /** Progressive training of the A–B loop. */
+  training: boolean;
+  onTraining: (on: boolean) => void;
   speed: number;
   onSpeed: (v: number) => void;
   settings: Settings;
@@ -61,11 +64,14 @@ interface OptionsProps {
 }
 
 /** What is set now and then, out of the way of the tab. */
-export function Options({ speed, onSpeed, settings, onSettings, onRestart, onClose }: OptionsProps) {
+export function Options({ training, onTraining, speed, onSpeed, settings, onSettings, onRestart, onClose }: OptionsProps) {
   return (
     <Sheet title="Opções" onClose={onClose}>
       <Row stack title="Velocidade">
         <Segmented dense label="Velocidade" value={speed} options={SPEEDS} onChange={onSpeed} />
+      </Row>
+      <Row as="label" title="Treino progressivo" hint="No trecho A–B: duas voltas limpas sobem a velocidade, duas ruins baixam.">
+        <input type="checkbox" class="switch" checked={training} onChange={(e) => onTraining(e.currentTarget.checked)} />
       </Row>
       <Row as="label" title="Clique durante a música" hint="No Ouvir e no Play-along.">
         <input type="checkbox" class="switch" checked={settings.metronome} onChange={(e) => onSettings({ ...settings, metronome: e.currentTarget.checked })} />

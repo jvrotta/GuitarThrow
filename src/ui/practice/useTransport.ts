@@ -44,7 +44,16 @@ export function useTransport(song: Song | null, s: Session | null, moved: () => 
     }
   };
 
+  /** Repeats [a, b) from now on. */
+  const setRegion = (a: number, b: number) => {
+    if (!s) return;
+    s.setLoop({ a, b });
+    s.restart();
+    setLoopStep('on');
+    moved();
+  };
+
   /** Start of the bar being played. */
   const bar = () => (s && song ? barStart(here()) : 0);
-  return { loopStep, seek, jumpBar, tapLoop, bar };
+  return { loopStep, seek, jumpBar, tapLoop, setRegion, bar };
 }

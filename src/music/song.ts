@@ -76,6 +76,8 @@ export interface Song extends SongMeta {
 
 /** Catalog row: what the library lists without loading the song. */
 export interface CatalogEntry extends SongMeta {
+  /** Chord names used, in order of appearance. */
+  chords?: string[];
   notes: number;
   bars: number;
 }

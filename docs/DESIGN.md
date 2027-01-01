@@ -105,6 +105,10 @@ Cada marco é pequeno, testável no celular e útil sozinho. O afinador vem prim
 
 - **(2027-01-01) Som do Ouvir: corda de nylon por soma de harmônicos**, no lugar de Karplus–Strong (soava metálico). Gravações só se não convencer no iPhone: custam download e direitos.
 
+- **(2027-01-01) Treino progressivo: duas voltas ≥ 90 % sobem um passo, duas < 60 % descem**; uma volta só pode ser sorte.
+- **(2027-01-01) Cópia de segurança em arquivo, sem sincronização**: restaurar junta com o que há no aparelho (fica o melhor resultado, o dia mais longo); o atraso do microfone nunca é restaurado, porque é do aparelho.
+- **(2027-01-01) Tempo de prática conta só Espera e Play-along**, e no Espera para depois de 20 s sem acerto.
+
 ### Dependências e motivo
 
 | Pacote | Motivo |

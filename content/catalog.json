@@ -9,7 +9,8 @@
     "skill": "strings",
     "trains": "Achar cada corda sem olhar e tocar com um som limpo.",
     "notes": 13,
-    "bars": 4
+    "bars": 4,
+    "chords": []
   },
   {
     "id": "mao-direita-pima",
@@ -21,7 +22,8 @@
     "skill": "fingerpicking",
     "trains": "Dar uma corda para cada dedo: polegar nos graves, i, m, a nas agudas.",
     "notes": 49,
-    "bars": 10
+    "bars": 10,
+    "chords": []
   },
   {
     "id": "primeiras-notas",
@@ -33,7 +35,8 @@
     "skill": "strings",
     "trains": "As primeiras notas com os dedos da mão esquerda, alternando i e m.",
     "notes": 43,
-    "bars": 13
+    "bars": 13,
+    "chords": []
   },
   {
     "id": "cromatico-1234",
@@ -45,7 +48,8 @@
     "skill": "scale",
     "trains": "Um dedo por casa: força e independência da mão esquerda.",
     "notes": 24,
-    "bars": 6
+    "bars": 6,
+    "chords": []
   },
   {
     "id": "brilha-brilha-estrelinha",
@@ -58,7 +62,12 @@
     "skill": "melody",
     "trains": "Sua primeira melodia completa, com notas repetidas.",
     "notes": 42,
-    "bars": 12
+    "bars": 12,
+    "chords": [
+      "G",
+      "C",
+      "D"
+    ]
   },
   {
     "id": "marcha-soldado",
@@ -71,7 +80,11 @@
     "skill": "melody",
     "trains": "Colcheias em pares, no passo da marcha.",
     "notes": 50,
-    "bars": 9
+    "bars": 9,
+    "chords": [
+      "G",
+      "D7"
+    ]
   },
   {
     "id": "cai-cai-balao",
@@ -84,7 +97,12 @@
     "skill": "melody",
     "trains": "Nota pontuada: longa, curta, longa.",
     "notes": 30,
-    "bars": 9
+    "bars": 9,
+    "chords": [
+      "G",
+      "C",
+      "D7"
+    ]
   },
   {
     "id": "ode-a-alegria",
@@ -97,7 +115,13 @@
     "skill": "melody",
     "trains": "Notas vizinhas em sequência, sem pressa e sem buracos.",
     "notes": 62,
-    "bars": 16
+    "bars": 16,
+    "chords": [
+      "C",
+      "G",
+      "Am",
+      "D7"
+    ]
   },
   {
     "id": "when-the-saints",
@@ -110,7 +134,13 @@
     "skill": "melody",
     "trains": "Entrar depois do tempo 1 e segurar as notas longas.",
     "notes": 32,
-    "bars": 16
+    "bars": 16,
+    "chords": [
+      "C",
+      "G7",
+      "C7",
+      "F"
+    ]
   },
   {
     "id": "parabens-pra-voce",
@@ -123,7 +153,14 @@
     "skill": "melody",
     "trains": "Ritmo de três tempos numa melodia que você já conhece.",
     "notes": 25,
-    "bars": 9
+    "bars": 9,
+    "chords": [
+      "C",
+      "G",
+      "C7",
+      "F",
+      "G7"
+    ]
   },
   {
     "id": "jingle-bells",
@@ -136,7 +173,14 @@
     "skill": "melody",
     "trains": "Notas repetidas com a mesma força, numa música mais longa.",
     "notes": 97,
-    "bars": 32
+    "bars": 32,
+    "chords": [
+      "C",
+      "F",
+      "G",
+      "G7",
+      "D7"
+    ]
   },
   {
     "id": "acordes-em-am",
@@ -148,7 +192,11 @@
     "skill": "chords",
     "trains": "Montar Mi menor e Lá menor e trocar entre os dois.",
     "notes": 9,
-    "bars": 7
+    "bars": 7,
+    "chords": [
+      "Em",
+      "Am"
+    ]
   },
   {
     "id": "dedilhado-mi-menor",
@@ -160,7 +208,10 @@
     "skill": "fingerpicking",
     "trains": "Dedilhar um acorde parado, com todas as notas soando juntas.",
     "notes": 57,
-    "bars": 9
+    "bars": 9,
+    "chords": [
+      "Em"
+    ]
   },
   {
     "id": "trocas-dedilhadas-em-am",
@@ -172,7 +223,11 @@
     "skill": "fingerpicking",
     "trains": "Trocar de acorde enquanto o polegar toca a corda solta.",
     "notes": 73,
-    "bars": 12
+    "bars": 12,
+    "chords": [
+      "Em",
+      "Am"
+    ]
   },
   {
     "id": "trocas-dedilhadas-am-c",
@@ -184,7 +239,12 @@
     "skill": "fingerpicking",
     "trains": "Mudar só um dedo entre Lá menor e Dó.",
     "notes": 73,
-    "bars": 12
+    "bars": 12,
+    "chords": [
+      "Am",
+      "C",
+      "Em"
+    ]
   },
   {
     "id": "amazing-grace",
@@ -197,7 +257,13 @@
     "skill": "fingerpicking",
     "trains": "Cantar a melodia nas agudas enquanto o polegar faz o baixo.",
     "notes": 51,
-    "bars": 17
+    "bars": 17,
+    "chords": [
+      "C",
+      "F7M",
+      "G",
+      "Am"
+    ]
   },
   {
     "id": "ciranda-cirandinha",
@@ -210,7 +276,12 @@
     "skill": "fingerpicking",
     "trains": "Melodia em colcheias com um baixo por compasso.",
     "notes": 66,
-    "bars": 18
+    "bars": 18,
+    "chords": [
+      "C",
+      "G7",
+      "F"
+    ]
   },
   {
     "id": "brilha-dedilhada",
@@ -223,7 +294,12 @@
     "skill": "fingerpicking",
     "trains": "Somar o baixo a uma melodia que você já toca.",
     "notes": 46,
-    "bars": 12
+    "bars": 12,
+    "chords": [
+      "G",
+      "C",
+      "D"
+    ]
   },
   {
     "id": "chuva-fina",
@@ -236,7 +312,14 @@
     "skill": "fingerpicking",
     "trains": "Uma nota que canta por compasso, em cima do dedilhado.",
     "notes": 125,
-    "bars": 17
+    "bars": 17,
+    "chords": [
+      "Em",
+      "Am",
+      "C",
+      "G",
+      "D"
+    ]
   },
   {
     "id": "carulli-valsa-1",
@@ -249,7 +332,8 @@
     "skill": "fingerpicking",
     "trains": "Baixo e duas notas juntas, em três tempos.",
     "notes": 176,
-    "bars": 64
+    "bars": 64,
+    "chords": []
   },
   {
     "id": "riff-na-janela",
@@ -262,7 +346,8 @@
     "skill": "riff",
     "trains": "Um riff grave com cordas soltas, uma nota por tempo.",
     "notes": 51,
-    "bars": 17
+    "bars": 17,
+    "chords": []
   },
   {
     "id": "rock-primeiro-riff",
@@ -275,7 +360,8 @@
     "skill": "riff",
     "trains": "Repetir uma frase curta sempre no tempo.",
     "notes": 30,
-    "bars": 8
+    "bars": 8,
+    "chords": []
   },
   {
     "id": "rock-power-chords-mi-la-re",
@@ -288,7 +374,12 @@
     "skill": "riff",
     "trains": "Tocar duas cordas juntas sem esbarrar nas outras.",
     "notes": 17,
-    "bars": 7
+    "bars": 7,
+    "chords": [
+      "E5",
+      "A5",
+      "D5"
+    ]
   },
   {
     "id": "batida-seminimas",
@@ -300,7 +391,11 @@
     "skill": "strum",
     "trains": "Descer a mão em todos os tempos, sempre igual.",
     "notes": 33,
-    "bars": 9
+    "bars": 9,
+    "chords": [
+      "Em",
+      "Am"
+    ]
   },
   {
     "id": "trocas-am-e",
@@ -312,7 +407,11 @@
     "skill": "fingerpicking",
     "trains": "O mesmo desenho, uma corda acima.",
     "notes": 73,
-    "bars": 12
+    "bars": 12,
+    "chords": [
+      "Am",
+      "E"
+    ]
   },
   {
     "id": "trocas-g-d7",
@@ -324,7 +423,11 @@
     "skill": "fingerpicking",
     "trains": "A troca das canções em Sol.",
     "notes": 73,
-    "bars": 12
+    "bars": 12,
+    "chords": [
+      "G",
+      "D7"
+    ]
   },
   {
     "id": "acordes-sol-do-re",
@@ -336,7 +439,12 @@
     "skill": "chords",
     "trains": "Montar Sol, Dó e Ré, os acordes de milhares de canções.",
     "notes": 8,
-    "bars": 6
+    "bars": 6,
+    "chords": [
+      "G",
+      "C",
+      "D"
+    ]
   },
   {
     "id": "batida-baixo-cima",
@@ -348,7 +456,13 @@
     "skill": "strum",
     "trains": "A mão que sobe também toca, mais leve.",
     "notes": 73,
-    "bars": 11
+    "bars": 11,
+    "chords": [
+      "G",
+      "C",
+      "D",
+      "D7"
+    ]
   },
   {
     "id": "atirei-o-pau",
@@ -361,7 +475,12 @@
     "skill": "fingerpicking",
     "trains": "Baixo no tempo 1 e melodia que salta entre as cordas.",
     "notes": 127,
-    "bars": 33
+    "bars": 33,
+    "chords": [
+      "G",
+      "D7",
+      "C"
+    ]
   },
   {
     "id": "peixe-vivo",
@@ -374,7 +493,12 @@
     "skill": "fingerpicking",
     "trains": "Alternar Sol e Ré com sétima sem interromper a melodia.",
     "notes": 89,
-    "bars": 22
+    "bars": 22,
+    "chords": [
+      "D7",
+      "G",
+      "C"
+    ]
   },
   {
     "id": "saints-dedilhada",
@@ -387,7 +511,12 @@
     "skill": "fingerpicking",
     "trains": "Manter o dedilhado andando enquanto a melodia segura notas longas.",
     "notes": 63,
-    "bars": 16
+    "bars": 16,
+    "chords": [
+      "C",
+      "G7",
+      "F"
+    ]
   },
   {
     "id": "trocas-dm-a7",
@@ -399,7 +528,11 @@
     "skill": "fingerpicking",
     "trains": "Ré menor e sua dominante.",
     "notes": 73,
-    "bars": 12
+    "bars": 12,
+    "chords": [
+      "Dm",
+      "A7"
+    ]
   },
   {
     "id": "trocas-a-e7",
@@ -411,7 +544,11 @@
     "skill": "fingerpicking",
     "trains": "Três dedos na mesma casa, depois só dois.",
     "notes": 73,
-    "bars": 12
+    "bars": 12,
+    "chords": [
+      "A",
+      "E7"
+    ]
   },
   {
     "id": "escala-do-maior",
@@ -423,7 +560,8 @@
     "skill": "scale",
     "trains": "As sete notas da escala na primeira posição.",
     "notes": 15,
-    "bars": 4
+    "bars": 4,
+    "chords": []
   },
   {
     "id": "noite-feliz",
@@ -436,7 +574,12 @@
     "skill": "melody",
     "trains": "Melodia lenta em três tempos, com notas bem ligadas.",
     "notes": 46,
-    "bars": 23
+    "bars": 23,
+    "chords": [
+      "C",
+      "G7",
+      "F"
+    ]
   },
   {
     "id": "metal-peso-na-sexta",
@@ -449,7 +592,8 @@
     "skill": "riff",
     "trains": "Notas graves abafadas com a palma da mão direita.",
     "notes": 43,
-    "bars": 8
+    "bars": 8,
+    "chords": []
   },
   {
     "id": "batida-popular",
@@ -461,7 +605,11 @@
     "skill": "strum",
     "trains": "A batida mais usada em canções, sem parar a mão.",
     "notes": 49,
-    "bars": 9
+    "bars": 9,
+    "chords": [
+      "Em",
+      "Am"
+    ]
   },
   {
     "id": "batida-valsa",
@@ -473,7 +621,15 @@
     "skill": "strum",
     "trains": "Três tempos: forte no 1, leve no 2 e no 3.",
     "notes": 81,
-    "bars": 17
+    "bars": 17,
+    "chords": [
+      "C",
+      "G7",
+      "Am",
+      "D7",
+      "F",
+      "Dm"
+    ]
   },
   {
     "id": "riff-do-trilho",
@@ -486,7 +642,8 @@
     "skill": "riff",
     "trains": "A mesma frase em duas cordas, em colcheias.",
     "notes": 83,
-    "bars": 17
+    "bars": 17,
+    "chords": []
   },
   {
     "id": "rock-garagem",
@@ -499,7 +656,14 @@
     "skill": "riff",
     "trains": "Mudar a mesma forma de lugar no braço.",
     "notes": 44,
-    "bars": 8
+    "bars": 8,
+    "chords": [
+      "G5",
+      "A5",
+      "D5",
+      "C5",
+      "E5"
+    ]
   },
   {
     "id": "rock-boogie-de-la",
@@ -512,7 +676,13 @@
     "skill": "riff",
     "trains": "O balanço do blues em doze compassos.",
     "notes": 97,
-    "bars": 13
+    "bars": 13,
+    "chords": [
+      "A",
+      "D",
+      "E",
+      "A5"
+    ]
   },
   {
     "id": "blues-doze-compassos",
@@ -525,7 +695,8 @@
     "skill": "riff",
     "trains": "A forma de blues que está por trás de muito rock.",
     "notes": 97,
-    "bars": 25
+    "bars": 25,
+    "chords": []
   },
   {
     "id": "metal-galope",
@@ -538,7 +709,13 @@
     "skill": "riff",
     "trains": "Notas curtas em grupos de três, com a palma apoiada.",
     "notes": 49,
-    "bars": 7
+    "bars": 7,
+    "chords": [
+      "E5",
+      "G5",
+      "A5",
+      "Bb5"
+    ]
   },
   {
     "id": "trocas-c-f",
@@ -550,7 +727,11 @@
     "skill": "fingerpicking",
     "trains": "O Fá de quatro cordas, sem pestana inteira.",
     "notes": 73,
-    "bars": 12
+    "bars": 12,
+    "chords": [
+      "C",
+      "F"
+    ]
   },
   {
     "id": "trocas-em-b7",
@@ -562,7 +743,11 @@
     "skill": "fingerpicking",
     "trains": "O dedo 2 fica no lugar enquanto os outros chegam.",
     "notes": 73,
-    "bars": 12
+    "bars": 12,
+    "chords": [
+      "Em",
+      "B7"
+    ]
   },
   {
     "id": "carcassi-preludio-1",
@@ -575,7 +760,8 @@
     "skill": "fingerpicking",
     "trains": "Arpejo simples que passeia por seis acordes.",
     "notes": 57,
-    "bars": 8
+    "bars": 8,
+    "chords": []
   },
   {
     "id": "carulli-valsa-4",
@@ -588,7 +774,8 @@
     "skill": "fingerpicking",
     "trains": "Arpejo de três notas com mudanças de posição curtas.",
     "notes": 220,
-    "bars": 80
+    "bars": 80,
+    "chords": []
   },
   {
     "id": "parabens-dedilhada",
@@ -601,7 +788,13 @@
     "skill": "fingerpicking",
     "trains": "Tocar a festa inteira sozinho: baixo, acorde e canto.",
     "notes": 29,
-    "bars": 9
+    "bars": 9,
+    "chords": [
+      "C",
+      "G",
+      "F",
+      "G7"
+    ]
   },
   {
     "id": "cravo-e-rosa",
@@ -614,7 +807,12 @@
     "skill": "fingerpicking",
     "trains": "Valsa em Sol: baixo no 1 e melodia nos três tempos.",
     "notes": 96,
-    "bars": 18
+    "bars": 18,
+    "chords": [
+      "G",
+      "D7",
+      "C"
+    ]
   },
   {
     "id": "se-essa-rua",
@@ -627,7 +825,13 @@
     "skill": "fingerpicking",
     "trains": "Cantar uma melodia triste em cima de Em, Am e B7.",
     "notes": 121,
-    "bars": 33
+    "bars": 33,
+    "chords": [
+      "Em",
+      "Am",
+      "B7",
+      "E7"
+    ]
   },
   {
     "id": "casa-do-sol-nascente",
@@ -640,7 +844,15 @@
     "skill": "fingerpicking",
     "trains": "Cinco acordes em arpejo de seis notas, sem parar.",
     "notes": 193,
-    "bars": 33
+    "bars": 33,
+    "chords": [
+      "Am",
+      "C",
+      "D",
+      "F",
+      "E",
+      "E7"
+    ]
   },
   {
     "id": "valsa-da-varanda",
@@ -653,7 +865,15 @@
     "skill": "fingerpicking",
     "trains": "Melodia com saltos sobre baixo de valsa.",
     "notes": 185,
-    "bars": 33
+    "bars": 33,
+    "chords": [
+      "Am",
+      "Dm",
+      "E7",
+      "C",
+      "G",
+      "F"
+    ]
   },
   {
     "id": "mar-calmo",
@@ -666,7 +886,16 @@
     "skill": "fingerpicking",
     "trains": "Balanço de seis colcheias, como uma onda.",
     "notes": 181,
-    "bars": 33
+    "bars": 33,
+    "chords": [
+      "C",
+      "Am",
+      "F",
+      "G",
+      "Dm",
+      "G7",
+      "Em"
+    ]
   },
   {
     "id": "noite-feliz-dedilhada",
@@ -679,7 +908,12 @@
     "skill": "fingerpicking",
     "trains": "Valsa lenta em colcheias, com as notas se misturando.",
     "notes": 92,
-    "bars": 23
+    "bars": 23,
+    "chords": [
+      "C",
+      "G7",
+      "F"
+    ]
   },
   {
     "id": "ode-dedilhada",
@@ -692,7 +926,13 @@
     "skill": "fingerpicking",
     "trains": "Trocar de acorde no meio do compasso sem quebrar a melodia.",
     "notes": 69,
-    "bars": 16
+    "bars": 16,
+    "chords": [
+      "C",
+      "G",
+      "Am",
+      "D7"
+    ]
   },
   {
     "id": "scarborough-fair",
@@ -705,7 +945,13 @@
     "skill": "fingerpicking",
     "trains": "Melodia antiga sobre arpejo de seis notas.",
     "notes": 205,
-    "bars": 39
+    "bars": 39,
+    "chords": [
+      "Am",
+      "G",
+      "C",
+      "D"
+    ]
   },
   {
     "id": "jingle-bells-dedilhada",
@@ -718,7 +964,14 @@
     "skill": "fingerpicking",
     "trains": "Baixo firme no 1 durante uma música longa.",
     "notes": 130,
-    "bars": 32
+    "bars": 32,
+    "chords": [
+      "C",
+      "F",
+      "G",
+      "G7",
+      "D7"
+    ]
   },
   {
     "id": "greensleeves",
@@ -731,7 +984,14 @@
     "skill": "melody",
     "trains": "Melodia longa em três tempos, com um Sol sustenido.",
     "notes": 70,
-    "bars": 31
+    "bars": 31,
+    "chords": [
+      "Am",
+      "C",
+      "G",
+      "Em",
+      "E"
+    ]
   },
   {
     "id": "acordes-ritmo-am-c-g-d",
@@ -743,7 +1003,13 @@
     "skill": "strum",
     "trains": "Trocar quatro acordes sem perder o ritmo.",
     "notes": 17,
-    "bars": 5
+    "bars": 5,
+    "chords": [
+      "Am",
+      "C",
+      "G",
+      "D"
+    ]
   },
   {
     "id": "batida-baiao",
@@ -755,7 +1021,12 @@
     "skill": "strum",
     "trains": "O ritmo de sanfona: longo, longo, curto.",
     "notes": 49,
-    "bars": 17
+    "bars": 17,
+    "chords": [
+      "A",
+      "D",
+      "E7"
+    ]
   },
   {
     "id": "saints-acompanhamento",
@@ -768,7 +1039,12 @@
     "skill": "strum",
     "trains": "Acompanhar uma música inteira com a batida popular.",
     "notes": 193,
-    "bars": 33
+    "bars": 33,
+    "chords": [
+      "C",
+      "G7",
+      "F"
+    ]
   },
   {
     "id": "riff-baixo-e-acorde",
@@ -781,7 +1057,8 @@
     "skill": "riff",
     "trains": "O polegar faz o riff; os outros dedos respondem com o acorde.",
     "notes": 129,
-    "bars": 17
+    "bars": 17,
+    "chords": []
   },
   {
     "id": "rock-estrada",
@@ -794,7 +1071,13 @@
     "skill": "riff",
     "trains": "Juntar riff e acordes na mesma música.",
     "notes": 41,
-    "bars": 8
+    "bars": 8,
+    "chords": [
+      "C5",
+      "D5",
+      "G5",
+      "A5"
+    ]
   },
   {
     "id": "rock-hino-de-arena",
@@ -807,7 +1090,14 @@
     "skill": "riff",
     "trains": "Acordes de rock com pausas bem marcadas.",
     "notes": 30,
-    "bars": 8
+    "bars": 8,
+    "chords": [
+      "D5",
+      "G5",
+      "A5",
+      "B5",
+      "C5"
+    ]
   },
   {
     "id": "rock-pentatonica-em-la",
@@ -820,7 +1110,8 @@
     "skill": "scale",
     "trains": "A escala dos solos de rock e de blues.",
     "notes": 44,
-    "bars": 8
+    "bars": 8,
+    "chords": []
   },
   {
     "id": "metal-balada-limpa",
@@ -833,7 +1124,14 @@
     "skill": "fingerpicking",
     "trains": "Dedilhar cinco acordes deixando as notas soarem.",
     "notes": 57,
-    "bars": 8
+    "bars": 8,
+    "chords": [
+      "Em",
+      "C",
+      "D",
+      "Am",
+      "B7"
+    ]
   },
   {
     "id": "metal-tritono",
@@ -846,7 +1144,15 @@
     "skill": "riff",
     "trains": "Saltos pequenos entre notas graves e tensas.",
     "notes": 37,
-    "bars": 7
+    "bars": 7,
+    "chords": [
+      "E5",
+      "Bb5",
+      "A5",
+      "G5",
+      "F5",
+      "B5"
+    ]
   },
   {
     "id": "canon-pachelbel",
@@ -859,7 +1165,14 @@
     "skill": "fingerpicking",
     "trains": "Oito acordes que se repetem enquanto a melodia muda.",
     "notes": 113,
-    "bars": 21
+    "bars": 21,
+    "chords": [
+      "C",
+      "G",
+      "Am",
+      "Em",
+      "F"
+    ]
   },
   {
     "id": "estrada-de-terra",
@@ -872,7 +1185,16 @@
     "skill": "fingerpicking",
     "trains": "O polegar alterna entre dois baixos enquanto a melodia antecipa o tempo.",
     "notes": 251,
-    "bars": 33
+    "bars": 33,
+    "chords": [
+      "C",
+      "Am",
+      "F",
+      "G",
+      "Em",
+      "Dm",
+      "G7"
+    ]
   },
   {
     "id": "noturno-em-mi",
@@ -885,7 +1207,15 @@
     "skill": "fingerpicking",
     "trains": "Melodia com notas pontuadas que respira sobre o arpejo.",
     "notes": 247,
-    "bars": 33
+    "bars": 33,
+    "chords": [
+      "Em",
+      "Am",
+      "D",
+      "G",
+      "C",
+      "B7"
+    ]
   },
   {
     "id": "fur-elise",
@@ -898,7 +1228,8 @@
     "skill": "fingerpicking",
     "trains": "Semicolcheias leves passando do agudo ao baixo.",
     "notes": 283,
-    "bars": 49
+    "bars": 49,
+    "chords": []
   },
   {
     "id": "giuliani-op50-1",
@@ -911,7 +1242,8 @@
     "skill": "fingerpicking",
     "trains": "Duas vozes: o canto em cima, o polegar respondendo embaixo.",
     "notes": 123,
-    "bars": 32
+    "bars": 32,
+    "chords": []
   },
   {
     "id": "carcassi-preludio-4",
@@ -924,7 +1256,8 @@
     "skill": "fingerpicking",
     "trains": "Arpejo p i m a i m sobre um baixo que não muda.",
     "notes": 92,
-    "bars": 8
+    "bars": 8,
+    "chords": []
   },
   {
     "id": "carcassi-preludio-2",
@@ -937,7 +1270,8 @@
     "skill": "fingerpicking",
     "trains": "Semicolcheias com o indicador repetindo no meio.",
     "notes": 121,
-    "bars": 8
+    "bars": 8,
+    "chords": []
   },
   {
     "id": "carcassi-preludio-3",
@@ -950,7 +1284,8 @@
     "skill": "fingerpicking",
     "trains": "Baixos que caminham debaixo de uma corda solta.",
     "notes": 97,
-    "bars": 7
+    "bars": 7,
+    "chords": []
   },
   {
     "id": "greensleeves-dedilhada",
@@ -963,7 +1298,14 @@
     "skill": "fingerpicking",
     "trains": "Arpejo contínuo de Lá menor a Mi debaixo da melodia.",
     "notes": 161,
-    "bars": 31
+    "bars": 31,
+    "chords": [
+      "Am",
+      "C",
+      "G",
+      "Em",
+      "E"
+    ]
   },
   {
     "id": "rock-arpejo-eletrico",
@@ -976,7 +1318,14 @@
     "skill": "fingerpicking",
     "trains": "Dedilhar com uma pestana no meio do caminho.",
     "notes": 57,
-    "bars": 8
+    "bars": 8,
+    "chords": [
+      "Am",
+      "F",
+      "C",
+      "G",
+      "E"
+    ]
   },
   {
     "id": "minueto-em-sol",
@@ -989,7 +1338,14 @@
     "skill": "melody",
     "trains": "Uma peça clássica inteira, com duas partes.",
     "notes": 126,
-    "bars": 32
+    "bars": 32,
+    "chords": [
+      "G",
+      "C",
+      "D",
+      "Em",
+      "A7"
+    ]
   },
   {
     "id": "solo-na-estrada-grave",
@@ -1002,7 +1358,8 @@
     "skill": "solo",
     "trains": "O mesmo solo uma oitava abaixo, longe da caixa do violão.",
     "notes": 53,
-    "bars": 9
+    "bars": 9,
+    "chords": []
   },
   {
     "id": "metal-motor-thrash",
@@ -1015,7 +1372,14 @@
     "skill": "riff",
     "trains": "Nota grave repetida depressa, sem endurecer a mão.",
     "notes": 43,
-    "bars": 7
+    "bars": 7,
+    "chords": [
+      "E5",
+      "G5",
+      "Bb5",
+      "A5",
+      "F5"
+    ]
   },
   {
     "id": "carcassi-preludio-7",
@@ -1028,7 +1392,8 @@
     "skill": "fingerpicking",
     "trains": "O indicador alterna com m e a, como um trinado.",
     "notes": 91,
-    "bars": 8
+    "bars": 8,
+    "chords": []
   },
   {
     "id": "carcassi-preludio-5",
@@ -1041,7 +1406,8 @@
     "skill": "fingerpicking",
     "trains": "Trocas rápidas de posição dentro do arpejo.",
     "notes": 121,
-    "bars": 8
+    "bars": 8,
+    "chords": []
   },
   {
     "id": "estudo-de-arpejo",
@@ -1054,7 +1420,15 @@
     "skill": "fingerpicking",
     "trains": "Dezesseis notas iguais por compasso com a mão relaxada.",
     "notes": 257,
-    "bars": 17
+    "bars": 17,
+    "chords": [
+      "Em",
+      "Am",
+      "D",
+      "G",
+      "C",
+      "B7"
+    ]
   },
   {
     "id": "metal-solo-harmonico",
@@ -1067,7 +1441,10 @@
     "skill": "solo",
     "trains": "Um solo melódico que sobe pelo braço.",
     "notes": 71,
-    "bars": 7
+    "bars": 7,
+    "chords": [
+      "E5"
+    ]
   },
   {
     "id": "rock-solo-na-estrada",
@@ -1080,6 +1457,9 @@
     "skill": "solo",
     "trains": "Frases de solo ligadas por mudanças de posição.",
     "notes": 53,
-    "bars": 9
+    "bars": 9,
+    "chords": [
+      "A5"
+    ]
   }
 ]

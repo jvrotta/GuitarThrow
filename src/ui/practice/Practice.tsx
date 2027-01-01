@@ -16,7 +16,9 @@ import { useClock } from './useClock';
 import { useFeedback } from './useFeedback';
 import { useJudge } from './useJudge';
 import { useKeys } from './useKeys';
+import { usePlayed } from './usePlayed';
 import { useStuck } from './useStuck';
+import { useTraining } from './useTraining';
 import { useTransport } from './useTransport';
 
 const FINGERS = ['indicador', 'médio', 'anelar', 'mínimo'];
@@ -59,7 +61,8 @@ export function Practice({ id, mode: initialMode, speed: initialSpeed, p, sound,
   const left = useRef(0);
   const refs = { session, idle, tickAt };
   const bump = () => setVersion((v) => v + 1);
-  const { toast, heard, popups, show } = useFeedback(song, bump);
+  const onPlayed = usePlayed(id);
+  const { toast, heard, popups, show, cheer } = useFeedback(song, bump);
 
   const make = (m: View, sg: Song) => {
     const x = m === 'listen' ? new ListenSession(sg) : m === 'wait' ? new WaitSession(sg, settings.countInBars) : new PlayAlongSession(sg, settings.countInBars);
@@ -85,7 +88,11 @@ export function Practice({ id, mode: initialMode, speed: initialSpeed, p, sound,
   live.current = ready;
   useClock(!!song, ready, hearing ? sound.ctx : p.ctx, refs, settings, hearing ? song : null, {
     onFinish: () => setFinished(true),
-    onLap: () => (popups.current = []),
+    onLap: () => {
+      popups.current = [];
+      training.lap();
+    },
+    onPlayed,
   });
 
   useJudge(song, p, refs, settings.latencyMs, show);
@@ -112,7 +119,8 @@ export function Practice({ id, mode: initialMode, speed: initialSpeed, p, sound,
     setRecord(null);
     bump();
   };
-  const { loopStep, seek, jumpBar, tapLoop, bar } = useTransport(song, s, reset);
+  const { loopStep, seek, jumpBar, tapLoop, setRegion, bar } = useTransport(song, s, reset);
+  const training = useTraining(session, speed, setSpeed, setRegion, cheer);
   const resume = () => {
     s?.resume();
     setPaused(false);
@@ -185,7 +193,7 @@ export function Practice({ id, mode: initialMode, speed: initialSpeed, p, sound,
   const hand = target && target.notes.length === 1 ? RIGHT[target.notes[0]!.rh ?? ''] : undefined;
   const tip = mode === 'play' && !settings.calibrated && s?.counting ? 'Dica: calibre o microfone em Ajustes' : '';
   const text = hearing ? song?.events.some((e) => e.notes[0]!.rh) ? 'p polegar · i indicador · m médio · a anelar' : '↓ a mão desce · ↑ a mão sobe' : stuck ? 'Confira a afinação ou pule esta nota' : [hint, hand].filter(Boolean).join(' · ') || tip;
-  const line = toast && !hearing ? { ...toast, bad: true } : text ? { text } : null;
+  const line = toast && !hearing ? { text: toast.text, bad: !toast.good } : text ? { text } : null;
 
   useKeys(ready && !finished && !options, {
     onPause: () => (paused ? resume() : setPaused(true)),
@@ -222,7 +230,7 @@ export function Practice({ id, mode: initialMode, speed: initialSpeed, p, sound,
         {hearing && ready && finished && <ListenEnd onAgain={restart} onPractice={() => switchMode('wait')} />}
         {!hearing && ready && paused && !finished && <PausedOverlay onResume={resume} onRestart={restart} />}
         {!hearing && finished && s && (
-          <Summary session={s} speed={speed} record={record} onRepeat={restart} onSpeed={(v) => { changeSpeed(v); restart(); }} onBack={onBack} />
+          <Summary session={s} speed={speed} record={record} onRepeat={restart} onTrain={training.train} onSpeed={(v) => { changeSpeed(v); restart(); }} onBack={onBack} />
         )}
       </div>
 
@@ -232,7 +240,7 @@ export function Practice({ id, mode: initialMode, speed: initialSpeed, p, sound,
           onPause={() => (paused ? resume() : setPaused(true))} onSeek={seek} onSpeed={changeSpeed} onLoop={tapLoop} onOptions={() => setOptions(true)}
         />
       )}
-      {options && <Options speed={speed} onSpeed={changeSpeed} settings={settings} onSettings={onSettings} onRestart={restart} onClose={resume} />}
+      {options && <Options training={training.on} onTraining={training.set} speed={speed} onSpeed={changeSpeed} settings={settings} onSettings={onSettings} onRestart={restart} onClose={resume} />}
     </main>
   );
 }

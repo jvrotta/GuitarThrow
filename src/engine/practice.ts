@@ -9,6 +9,8 @@ export type PlayOutcome =
 /** Wrong tries, or seconds holding, before the app offers to skip a note. */
 const STUCK_TRIES = 3;
 const STUCK_SECONDS = 8;
+/** Seconds holding after which nobody seems to be playing. */
+const AWAY_SECONDS = 20;
 
 /**
  * Wait mode: the target is the first pending event; the clock runs at the song tempo but stops on the
@@ -61,6 +63,11 @@ export class WaitSession extends Session {
   /** Trying for a while without getting through: time to offer skip(). */
   get stuck(): boolean {
     return this.waiting && (this.tries[this.target]! >= STUCK_TRIES || this.held >= STUCK_SECONDS);
+  }
+
+  /** Nobody has played for a while: this time is not practice. */
+  get away(): boolean {
+    return this.held >= AWAY_SECONDS;
   }
 
   tick(dt: number): void {

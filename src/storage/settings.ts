@@ -15,11 +15,14 @@ export interface Settings {
   guitarVolume: number;
   /** Bigger notes, numbers and letters on the tab. */
   bigText: boolean;
+  /** Standalone metronome: beats per minute and per bar. */
+  toolBpm: number;
+  toolBeats: number;
   /** Count-in length before the song (and each loop pass). */
   countInBars: 1 | 2;
 }
 
-export const DEFAULT_SETTINGS: Settings = { latencyMs: 0, calibrated: false, metronome: true, subdivision: 1, clickVolume: 0.6, guitarVolume: 0.8, bigText: false, countInBars: 1 };
+export const DEFAULT_SETTINGS: Settings = { latencyMs: 0, calibrated: false, metronome: true, subdivision: 1, clickVolume: 0.6, guitarVolume: 0.8, bigText: false, countInBars: 1, toolBpm: 80, toolBeats: 4 };
 
 export async function loadSettings(): Promise<Settings> {
   return { ...DEFAULT_SETTINGS, ...((await get<Partial<Settings>>('settings')) ?? {}) };

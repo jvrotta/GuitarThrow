@@ -5,7 +5,7 @@ import type { Feedback } from './useJudge';
 
 /** What the judge says, on screen: texts floating from the notes, the message line, the note heard. */
 export function useFeedback(song: Song | null, onChanged: () => void) {
-  const [toast, setToast] = useState<{ text: string; id: number } | null>(null);
+  const [toast, setToast] = useState<{ text: string; id: number; good?: boolean } | null>(null);
   const [heard, setHeard] = useState<{ name: string; id: number } | null>(null);
   const popups = useRef<Popup[]>([]);
   const theme = useMemo(readTheme, []);
@@ -28,5 +28,8 @@ export function useFeedback(song: Song | null, onChanged: () => void) {
     if (f.tone !== 'bad') setToast(null);
   };
 
-  return { toast, heard, popups, show };
+  /** Good news on the message line. */
+  const cheer = (text: string) => setToast({ text, id: performance.now(), good: true });
+
+  return { toast, heard, popups, show, cheer };
 }

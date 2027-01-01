@@ -8,7 +8,7 @@ em dois modos: **Espera** (só avança ao acertar) e **Play-along** (no andament
 
 ## Estado atual
 
-Marco atual: **Fases 1 a 8 do `docs/PLAN.md` prontas em código; aguardando o teste completo no iPhone e 3 gravações do violão para fechar a Fase 4**. Plano completo aprovado; próxima: Fase 9 (evolução e ferramentas). No ar: https://jvrotta.github.io/GuitarThrow/
+Marco atual: **Fases 1 a 9 do `docs/PLAN.md` prontas em código (plano completo); aguardando o teste completo no iPhone e 3 gravações do violão para fechar a Fase 4**. No ar: https://jvrotta.github.io/GuitarThrow/
 
 ## Mapa — "preciso de X → abro Y"
 
@@ -25,6 +25,8 @@ Marco atual: **Fases 1 a 8 do `docs/PLAN.md` prontas em código; aguardando o te
 | Modelo da música, nota↔MIDI↔corda/traste, importadores (texto, GP/MusicXML) | `src/music/index.ts` (`texttab.ts`, `import.ts`, `alphatab.ts`, `repeats.ts`, `tempo.ts`) |
 | Ritmo: sentido da batida, contagem, pulso do compasso, desenhos de acorde | `src/music/rhythm.ts`; na tela: `src/ui/tab/lane.ts`, `src/ui/practice/ChordPanel.tsx` |
 | Trilha: etapas e textos dos guias, desenhos, telas | `src/ui/trail/` (`stages.ts` = conteúdo; `Art.tsx`; `Trail.tsx`, `StagePage.tsx`) |
+| Metrônomo, Acordes, Evolução, cópia de segurança (telas) | `src/ui/tools/`; acordes: `src/music/chordbook.ts` |
+| Compassos difíceis e treino progressivo | `src/engine/training.ts`, `src/ui/practice/useTraining.ts` |
 | Mão direita (p i m a) e quanto cada nota soa | `src/music/fingerstyle.ts` |
 | Ouvir (o app toca): sessão, som de violão, agendamento, saída sem microfone | `src/engine/listen.ts`, `src/audio/guitar.ts` + `pluck.ts` + `output.ts`, `src/ui/practice/playback.ts`, `src/ui/useSound.ts` |
 | Relógio, sessão de prática (Espera/Play-along), pontuação, loop | `src/engine/index.ts` (`session.ts`, `practice.ts`, `playalong.ts`) |
@@ -35,7 +37,7 @@ Marco atual: **Fases 1 a 8 do `docs/PLAN.md` prontas em código; aguardando o te
 | Telas Ajustes, Calibrar, Importar | `src/ui/SettingsPage.tsx`, `src/ui/Calibrate.tsx`, `src/ui/Import.tsx` (estilos: `src/ui/forms.css`) |
 | Desenho da tab (canvas, geometria, cores, bolinha) | `src/ui/tab/geometry.ts`, `score.ts`, `draw.ts`, `lane.ts`, `overlay.ts`, `TabCanvas.tsx` |
 | Tela de prática (topo, controles + Opções, mini-mapa, resumo; microfone→juiz, relógio+metrônomo, teclado) | `src/ui/practice/` (`Practice.tsx`, `Hud.tsx`, `Controls.tsx`, `useJudge.ts`, `useFeedback.ts`, `useClock.ts`, `useTransport.ts`, `useKeys.ts`) |
-| Persistência (IndexedDB: ajustes, progresso, importadas) | `src/storage/index.ts` |
+| Persistência (IndexedDB: ajustes, progresso, importadas, dias, cópia em arquivo) | `src/storage/index.ts` (`history.ts`, `backup.ts`) |
 | Entrada do app e ordem dos estilos | `src/main.tsx` |
 | Afinador: cabeça do violão (SVG) e medidor | `src/ui/tuner/Headstock.tsx`, `src/ui/tuner/Gauge.tsx` |
 | Scripts: conteúdo (alphaTex → JSON + catálogo), ícones | `scripts/build-content.mjs`, `scripts/gen-icons.mjs` |

@@ -1,0 +1,40 @@
+/* Metrônomo, Acordes, Evolução and the backup block of Ajustes. */
+.metro { display: grid; gap: 20px; padding: 20px 16px; }
+.metro-beats { display: flex; justify-content: center; gap: 12px; }
+.metro-beats i { width: 22px; height: 22px; border-radius: 50%; background: #3f3f46; }
+.metro-beats .first { box-shadow: 0 0 0 2px var(--bg), 0 0 0 3px var(--muted); }
+.metro-beats .on { background: var(--accent); }
+.metro-bpm { display: flex; align-items: center; justify-content: space-between; }
+.metro-bpm span { display: grid; text-align: center; }
+.metro-bpm strong { font-size: 72px; line-height: 1; font-weight: 900; letter-spacing: -0.05em; font-variant-numeric: tabular-nums; }
+.metro-bpm small { color: var(--muted); }
+.metro input[type='range'] { width: 100%; }
+.metro-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+.chord-names { display: flex; flex-wrap: wrap; gap: 8px; }
+.chord-names .pill { min-width: 56px; justify-content: center; }
+.chord-big { grid-template-columns: minmax(0, 190px) minmax(0, 1fr); align-items: center; gap: 16px; padding: 16px; }
+.chord-big svg { max-width: none; }
+.chord-big svg .finger { display: inline; }
+.chord-big .chord-info svg { width: 20px; flex: none; }
+.chord-info { display: grid; gap: 8px; justify-items: start; color: var(--muted); }
+.chord-info b { font-size: 40px; }
+
+.stats .lvl { cursor: default; }
+.week ol { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; height: 148px; margin: 12px 0; padding: 0; list-style: none; }
+.week li { display: grid; grid-template-rows: 16px minmax(0, 1fr) 18px; gap: 4px; justify-items: center; font-size: 12px; color: var(--muted); }
+.week i { align-self: end; width: 100%; max-width: 32px; min-height: 3px; border-radius: 6px; background: var(--accent); }
+.week i.none { background: #3f3f46; }
+.week small { font-size: 12px; font-weight: 700; color: var(--text); }
+.by-shelf { display: grid; gap: 12px; }
+.by-shelf > div { display: grid; grid-template-columns: 96px minmax(0, 1fr) 44px; align-items: center; gap: 12px; }
+.by-shelf small { text-align: right; color: var(--muted); font-variant-numeric: tabular-nums; }
+.track { height: 6px; border-radius: 3px; background: #3f3f46; overflow: hidden; }
+.track i { display: block; height: 100%; background: var(--ok); }
+
+.backup { display: grid; gap: 12px; }
+.backup p { color: var(--muted); line-height: 1.45; }
+.backup p:empty { display: none; }
+.hard { display: grid; gap: 8px; justify-items: center; }
+.day-card { display: flex; align-items: center; justify-content: space-between; gap: 12px; text-align: left; }
+.day-card span { color: var(--muted); font-size: 13px; }

@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'preact/hooks';
 import { Guitar } from '../../audio';
-import type { Session } from '../../engine';
+import { WaitSession, type Session } from '../../engine';
 import type { Song } from '../../music';
 import type { Settings } from '../../storage';
 import { SmoothClock } from './clock';
@@ -17,6 +17,8 @@ interface Events {
   onFinish: () => void;
   /** The loop wrapped back to A. */
   onLap: () => void;
+  /** Seconds of the player practicing. */
+  onPlayed: (seconds: number) => void;
 }
 
 /**
@@ -61,6 +63,7 @@ export function useClock(active: boolean, running: boolean, ctx: AudioContext | 
         s.tick(audio.step(ctx.currentTime, dt));
       } else s.tick(dt);
       refs.tickAt.current = now / 1000;
+      if (!play && !(s instanceof WaitSession && s.away)) l.ev.onPlayed(dt);
       if (s.laps !== laps) {
         laps = s.laps;
         l.ev.onLap();

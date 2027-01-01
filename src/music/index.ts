@@ -6,6 +6,7 @@
  * tempo.ts: TempoMap (beats ↔ seconds with tempo changes), meterAt, withTempo, tempoLabel.
  * rhythm.ts: how a meter is counted and felt, hand direction per event, count marks, chord shapes.
  * fingerstyle.ts: right-hand fingers (p i m a) and how long notes ring.
+ * chordbook.ts: the open chords, for the Acordes screen.
  * describe.ts: an event in words (screen readers).
  * import.ts: user file (Guitar Pro / MusicXML via lazily loaded alphaTab, or .txt) → Song. notes.ts / tuning.ts: note math.
  */
@@ -25,6 +26,7 @@ export {
 } from './notes';
 export { meterAt, TempoMap, tempoLabel, withTempo } from './tempo';
 export { chordShapes, clickStep, meterOf, rhythmOf, sameNotes, type ChordShape, type Meter, type Rhythm, type Subdivision } from './rhythm';
+export { CHORD_BOOK, type BookChord } from './chordbook';
 export { describeEvent } from './describe';
 export { rightHandOf, soundUntil, type RightHand } from './fingerstyle';
 export { parseTextTab } from './texttab';

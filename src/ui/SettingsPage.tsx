@@ -1,11 +1,14 @@
 import { useState } from 'preact/hooks';
 import { clearProgress, type Settings } from '../storage';
 import { Button, Group, IconButton, MinusGlyph, PlusGlyph, Row, Screen, Segmented } from './kit';
+import { Backup } from './tools/Backup';
 
 interface Props {
   settings: Settings;
   onChange: (s: Settings) => void;
   onCalibrate: () => void;
+  /** A backup changed what is stored. */
+  onRestored: () => void;
 }
 
 const BARS = [
@@ -26,7 +29,7 @@ const KEYS = [
 ];
 
 /** Ajustes: mic latency (calibration or by hand), metronome, click volume, count-in, reset progress. */
-export function SettingsPage({ settings: s, onChange, onCalibrate }: Props) {
+export function SettingsPage({ settings: s, onChange, onCalibrate, onRestored }: Props) {
   const [cleared, setCleared] = useState(false);
   const set = (patch: Partial<Settings>) => onChange({ ...s, ...patch });
   const nudge = (ms: number) => set({ latencyMs: Math.max(-100, Math.min(400, s.latencyMs + ms)) });
@@ -68,12 +71,14 @@ export function SettingsPage({ settings: s, onChange, onCalibrate }: Props) {
         </Row>
       </Group>
 
+      <Backup onRestored={onRestored} />
+
       <Group title="Progresso">
         <Button
           wide
           disabled={cleared}
           onClick={() => {
-            if (!confirm('Apagar as estrelas e recordes de todas as músicas? Não dá para desfazer.')) return;
+            if (!confirm('Apagar as estrelas, os recordes e o histórico de prática? Não dá para desfazer.')) return;
             void clearProgress().then(() => setCleared(true));
           }}
         >

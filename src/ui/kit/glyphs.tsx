@@ -65,6 +65,12 @@ export const FretGlyph = () => (
     <path d="M9 4v16M15 4v16" opacity=".45" />
   </Stroke>
 );
+export const MetronomeGlyph = () => (
+  <Stroke>
+    <path d="M9 4h6l4 16H5z" />
+    <path d="M7 14h10M12 14l5-8" />
+  </Stroke>
+);
 export const PathGlyph = () => (
   <Stroke>
     <path d="M6 19h9a3.500 3.500 0 0 0 0-7H9a3.500 3.500 0 0 1 0-7h9" />

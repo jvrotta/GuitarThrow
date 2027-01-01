@@ -7,6 +7,7 @@
  * playalong.ts: PlayAlongSession — clock runs; hits within ±80 ms (Perfeito) / ±160 ms (Bom) of the attack, else miss.
  * listen.ts: ListenSession — the app plays (Ouvir): the clock runs, nothing is judged.
  */
+export { hardBars, Trainer, type HardBar } from './training';
 export { Transport } from './transport';
 export { Session, starsFor, type EventStatus, type Mode, type View, type Loop } from './session';
 export { WaitSession, type PlayOutcome } from './practice';

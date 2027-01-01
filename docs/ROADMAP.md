@@ -6,7 +6,7 @@
 
 0. **Plano de melhoria em `docs/PLAN.md`**: Fases 1 (base confiável), 2 (um só sistema visual, responsivo),
    3 (ver e ouvir o ritmo) e 4 (juiz de ritmo) prontas em código. A Fase 4 só fecha com as **3 gravações do violão** (abaixo).
-   Fases 5 a 8 prontas (ajustes, som de nylon, trilha, acervo). Próxima: **Fase 9 — evolução e ferramentas**.
+   Fases 5 a 9 prontas (ajustes, som de nylon, trilha, acervo, evolução e ferramentas). O plano está completo em código: **próximo = teste no iPhone**.
 1. **Teste completo no iPhone (usuário, com o violão)**, nesta ordem:
    - Menus novos: abas Início / Músicas / Afinador / Ajustes; filtros e busca em Músicas; tela da música (modo,
      velocidade, Tocar); "Continuar" no Início. Ver se o vidro (blur) e o desenho do braço ficam leves no iPhone.
@@ -28,6 +28,9 @@
    - Fase 7 (trilha): Início → Sua trilha. Os textos ajudam? Tocar "Mão direita", "Primeiro dedilhado" e "Amazing Grace" no Espera.
    - Fase 8 (acervo): Ouvir 2 ou 3 peças de cada estante nova (Dedilhado, Cantigas, Clássicas). Alguma nota soa errada?
      As melodias vieram de fontes livres e os arranjos foram conferidos só por teste, não de ouvido.
+   - Fase 9 (evolução): no fim de uma música com erros, tocar em "Compasso N" → repete só ele, mais devagar, e sobe após duas
+     voltas limpas. Início → Metrônomo (firme? alto o bastante?), Acordes (Ouvir), Evolução (minutos do dia batem?).
+     Ajustes → Salvar cópia → guardar em Arquivos → Restaurar a partir dele. Abrir o app em modo avião.
    - Ajustes → **Calibrar com o violão** (corda solta a cada clique) → Salvar.
    - Espera: "Cordas soltas", "Cromático", uma nota errada, ruídos (batida no corpo, palmas, fala).
    - Acordes: "Mi menor e Lá menor" (tocar um acorde incompleto de propósito → "Faltou …"), "Sol, Dó e Ré".
@@ -124,6 +127,7 @@
 
 ## Histórico (1 linha por tarefa, mais recente no topo)
 
+- 2027-01-01 — Fase 9 do plano: compassos mais difíceis no resumo com treino progressivo (`src/engine/training.ts`), telas Metrônomo, Acordes e Evolução e cópia de segurança (`src/ui/tools/`), tempo de prática por dia (`src/storage/history.ts`). Calibrar e Importar saíram dos atalhos do Início (estão em Ajustes e Músicas).
 - 2027-01-01 — Fase 8 do plano: de 36 para 85 peças (18 → 63 min; 40 min de dedilhado): cantigas, clássicas de Carcassi, Carulli e Giuliani, versões dedilhadas, originais, batidas, riffs e blues; estantes Dedilhado, Cantigas e Clássicas; teste de que tudo cabe na mão (`tests/hands.test.ts`).
 - 2027-01-01 — Fase 7 do plano: trilha de 11 etapas com guias curtos e desenhos (`src/ui/trail/`), 6 peças novas (mão direita, primeiras notas, 3 dedilhados, Amazing Grace), primeiros passos no Início.
 - 2027-01-01 — Fase 6 do plano: corda de nylon por soma de harmônicos, notas que continuam soando (`fingerstyle.ts`), mão direita p i m a, volume do violão, letras grandes, tab redesenhada só quando muda, capas com símbolo, "O que você treina aqui"; testes lentos divididos (46 → 24 s).
