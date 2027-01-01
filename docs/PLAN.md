@@ -164,7 +164,7 @@ uma fase previsível, e a corda tocada de novo recomeça em outra. Ver DESIGN §
       (sintéticos, dois modelos de corda). Acima disso, só com gravações reais.
 - [x] **O sentido da batida é mostrado, não julgado.** No teste, o som da batida para baixo e para cima se sobrepõe; dar
       nota para isso seria chute. O app diz isso com clareza.
-- [ ] Preciso do violão: 3 gravações de 5 s no iPhone (acorde em colcheias, power chord abafado, Lá grave repetido).
+- [ ] Opcional, adiado pelo usuário em 2027-01-01 (não bloqueia a fase): gravações de 5 s no iPhone (acorde em colcheias, power chord abafado, Lá grave repetido).
 
 **Risco:** o violão real pode se comportar diferente do sintético. Plano B: nas repetições julgar só o tempo do ataque,
 com o metrônomo em fones ou só visual.
@@ -223,4 +223,4 @@ Para depois: outras afinações, escolha de faixa na importação. Descartado: s
 |---|---|
 | Começar pelas Fases 1 e 2 juntas? | Sim: as duas mexem nas mesmas telas, e o resto se apoia nelas |
 | Sincronização: GitHub privado ou Dropbox? | GitHub privado; só é necessária na Fase 7 |
-| Gravações do violão no iPhone | Necessárias antes de fechar a Fase 4 |
+| Gravações do violão no iPhone | Adiadas pelo usuário; a Fase 4 fica fechada sem elas |

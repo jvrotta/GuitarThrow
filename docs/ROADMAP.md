@@ -19,7 +19,7 @@
      trocar Ouvir → Espera → Ouvir (o microfone liga e desliga, sem travar o som). Divisão do clique em colcheia.
    - Fase 4 (juiz de ritmo): "Batida: baixo, baixo-cima…" em Espera e Play-along a 50 % e 100 % — cada batida conta uma vez?
      As ↑ são ouvidas? Bater palma ou no corpo do violão com o acorde soando: a tab **não** pode andar.
-     **3 gravações de 5 s** (Afinador → Diagnóstico → Gravar 5 s) para conferir o juiz com o som real:
+     Opcional, quando der: **gravações de 5 s** (Afinador → Diagnóstico → Gravar 5 s) para conferir o juiz com o som real:
      (1) um Em em colcheias ↓↑; (2) um E5 abafado em colcheias; (3) um Lá grave solto repetido.
    - Afinador (corda nova na 1ª): tocar na 1ª corda no desenho e subir devagar; "Muito aguda" nunca pode virar "aperte".
      Gravação guiada: Afinador → Diagnóstico → escolher 1 a 4 → Ouvir o exemplo → Gravar 5 s, seguindo as marcas.
