@@ -115,7 +115,11 @@
 - Ao voltar do segundo plano o microfone é desligado de propósito; o usuário toca "Ligar microfone" de novo.
 - `npm audit` acusa ReDoS em `picomatch`/`minimatch`/`glob` via vite/vitest/vite-plugin-pwa: só ferramentas de build,
   nada vai para o app publicado. Reavaliar ao atualizar dependências.
-- Juiz de ritmo (Fase 4) só foi medido com **áudio sintético**; falta o violão real (3 gravações). Limites medidos:
+- Juiz com **violão real** (2027-01-01; 120 trechos de 30 s do GuitarSet, 6 músicos, músicas livres, Play-along; cordas e microfone
+  diferentes dos do usuário). Toques ouvidos: notas separadas (≥ 0,3 s) 90 %; acordes separados 80 %; notas a cada 0,15–0,3 s 73 %;
+  acordes nesse ritmo 63 %; mais rápido que isso 43 %. Alvo um semitom errado aceito em 1 a 3 % (5 % nos mais rápidos).
+  Causas que sobram: toque suave sem ataque claro e notas do acorde encobertas. Não aceitar acorde sem conferir a afinação: errados vão a 20 %.
+- Juiz de ritmo (Fase 4), batidas repetidas: medido com **áudio sintético**. Limites medidos:
   batida ↑ muito fraca sobre um acorde forte pode passar sem ser ouvida (no modelo de corda mais difícil, ~90 % a 120 bpm);
   a mesma nota a cada 150 ms (semicolcheia a 100 bpm) é ouvida cerca de metade das vezes; a 190 ms, 94 % ou mais.
 - Juiz: se a **primeira** batida de um acorde novo não é aceita, as repetições dele também tendem a falhar até uma entrar.
@@ -129,6 +133,7 @@
 
 ## Histórico (1 linha por tarefa, mais recente no topo)
 
+- 2027-01-01 — Juiz medido pela primeira vez com violão real (GuitarSet, baixado só para o teste e apagado): ouve um pouco mais ataques suaves (5,5 dB / 7 dB) e aceita a nota do acorde cuja série inteira está no lugar. Acordes de 0,15–0,3 s: 60 → 63 %; separados: 78 → 80 %.
 - 2027-01-01 — Afinador: corrigidos dois erros que impediam afinar a 1ª corda (a conta dava a volta e mandava apertar uma corda aguda demais; no Auto, a corda frouxa era tomada pela vizinha) e o ponteiro que atrasava em tela lenta. Diagnóstico: gravação guiada com exemplo para ouvir e marcas para acompanhar (`src/ui/tuner/takes.ts`).
 - 2027-01-01 — Fase 9 do plano: compassos mais difíceis no resumo com treino progressivo (`src/engine/training.ts`), telas Metrônomo, Acordes e Evolução e cópia de segurança (`src/ui/tools/`), tempo de prática por dia (`src/storage/history.ts`). Calibrar e Importar saíram dos atalhos do Início (estão em Ajustes e Músicas).
 - 2027-01-01 — Fase 8 do plano: de 36 para 85 peças (18 → 63 min; 40 min de dedilhado): cantigas, clássicas de Carcassi, Carulli e Giuliani, versões dedilhadas, originais, batidas, riffs e blues; estantes Dedilhado, Cantigas e Clássicas; teste de que tudo cabe na mão (`tests/hands.test.ts`).

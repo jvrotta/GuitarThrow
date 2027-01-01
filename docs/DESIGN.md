@@ -111,6 +111,8 @@ Cada marco é pequeno, testável no celular e útil sozinho. O afinador vem prim
 
 - **(2027-01-01) Afinador só dobra a oitava de cima (± 150 cents)**: dobrar qualquer distância fazia uma corda 6 semitons aguda parecer grave e o app mandava apertar. Longe da nota no Auto, pede para escolher a corda.
 
+- **(2027-01-01) Limiares do juiz escolhidos com violão real**: GuitarSet (Xi, Bittner, Pauwels, Ye, Bello, 2018; CC BY 4.0, zenodo.org/records/3371780), usado só para medir, sem áudio no repositório. Ataque a 5,5 dB (agudos 7 dB); a 5 dB, palma com eco passa por batida.
+
 ### Dependências e motivo
 
 | Pacote | Motivo |

@@ -113,7 +113,8 @@ export class ChordTracker {
       const checkable = g.filter((m) => own.has(m));
       const heard = checkable.filter((m) => {
         const e = ev[m - lo];
-        return !!e && sounds(m, own.get(m)!, e.mask) && Math.abs(e.cents) <= o.maxCents;
+        // The average pitch is pulled by neighbour notes; a whole series in its place (mask) is proof enough.
+        return !!e && sounds(m, own.get(m)!, e.mask) && (Math.abs(e.cents) <= o.maxCents || wholeSeries(m, e.mask));
       });
       const present = heard.some((m) => !ringing.includes(m)) ? checkable.filter((m) => heard.includes(m) || ringing.includes(m)) : heard;
       const need = checkable.length <= 3 ? checkable.length : checkable.length - 1;

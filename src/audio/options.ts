@@ -38,5 +38,8 @@ export const DEFAULT_JUDGE: JudgeOptions = {
   coverage: 0.5,
 };
 
-/** Plucks rise within a few ms: a short lookback ignores slow swells such as speech syllables. */
-export const JUDGE_ONSET: OnsetOptions = { ...DEFAULT_ONSET, lookback: 3, riseDb: 6 };
+/**
+ * Plucks rise within a few ms: a short lookback ignores slow swells such as speech syllables. Thresholds chosen on real
+ * guitar (GuitarSet); 5 dB already hears an echoed clap as a strum.
+ */
+export const JUDGE_ONSET: OnsetOptions = { ...DEFAULT_ONSET, lookback: 3, riseDb: 5.5, hfRiseDb: 7 };
