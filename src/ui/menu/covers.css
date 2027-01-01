@@ -32,3 +32,12 @@
 .cv-tradicional { color: #1c1917; }
 .cv-exercise { color: #7fd1b0; }
 .cv-chords { color: #b4a6ff; }
+.cv-picking { background: linear-gradient(160deg, #a4572a, #57280f); color: #ffe0c2; }
+.cv-picking .big { color: #ffd9b3; font-size: 64px; letter-spacing: -0.04em; left: 10px; top: 14px; }
+.cv-picking .lab { color: #ffe9d6; }
+.cv-brasil { background: #f2b632; color: #14453a; }
+.cv-brasil .big { color: #14453a; }
+.cv-brasil .lab { color: #14453a; }
+.cv-classico { background: #20304a; color: #d9c48f; }
+.cv-classico .big { color: #d9c48f; font-family: Georgia, 'Times New Roman', serif; font-weight: 400; }
+.cv-classico .lab { color: #efe3c2; }

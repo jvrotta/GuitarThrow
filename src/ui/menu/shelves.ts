@@ -5,7 +5,7 @@ import type { SongProgress } from '../../storage';
  * Library shelves (style genres first, then kinds) and level bands, shared by Início and Músicas.
  * `look` picks the typographic cover (covers.css .cv-*).
  */
-export type Look = 'rock' | 'metal' | 'tradicional' | 'exercise' | 'chords' | 'imported';
+export type Look = 'picking' | 'classico' | 'brasil' | 'rock' | 'metal' | 'tradicional' | 'exercise' | 'chords' | 'imported';
 
 export interface Shelf {
   key: string;
@@ -19,6 +19,9 @@ export interface Shelf {
 }
 
 export const SHELVES: Shelf[] = [
+  { key: 'dedilhado', title: 'Dedilhado', blurb: 'Corda por corda', word: 'pima', look: 'picking', has: (e) => e.skill === 'fingerpicking' },
+  { key: 'brasil', title: 'Cantigas', blurb: 'Roda e quintal', word: 'Roda', look: 'brasil', has: (e) => e.genre === 'brasil' },
+  { key: 'classico', title: 'Clássicas', blurb: 'Carcassi, Carulli, Giuliani', word: 'Op.', look: 'classico', has: (e) => e.genre === 'classico' },
   { key: 'rock', title: 'Rock', blurb: 'Riffs e power chords', word: 'ROCK', look: 'rock', has: (e) => e.genre === 'rock' },
   { key: 'tradicional', title: 'Tradicionais', blurb: 'Canções completas', word: 'Trad.', look: 'tradicional', has: (e) => e.genre === 'tradicional' },
   { key: 'metal', title: 'Metal', blurb: 'Galope, trítono, solo', word: 'METAL', look: 'metal', has: (e) => e.genre === 'metal' },
@@ -37,7 +40,8 @@ export const bandOf = (level: number) => BANDS.find((b) => b.has(level))?.title 
 
 export function lookOf(e: CatalogEntry | Song): Look {
   if (e.kind === 'imported' || e.id.startsWith('imp-')) return 'imported';
-  return SHELVES.find((s) => s.has(e as CatalogEntry))?.look ?? 'tradicional';
+  const style = SHELVES.find((s) => s.key === e.genre && s.key !== 'dedilhado');
+  return (style ?? SHELVES.find((s) => s.has(e as CatalogEntry)))?.look ?? 'tradicional';
 }
 
 /** Best stars across both modes (null = never finished). */

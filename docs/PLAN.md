@@ -1,6 +1,6 @@
 # Plano de melhoria do GuitarThrow (revisão de 2027-01-01)
 
-> Resultado da revisão completa do sistema. Estado: **Fases 1 a 7 implementadas** (falta conferir no iPhone); 8 e 9 aprovadas, em andamento.
+> Resultado da revisão completa do sistema. Estado: **Fases 1 a 8 implementadas** (falta conferir no iPhone); 9 aprovadas, em andamento.
 > Os achados da seção 2 são os da revisão, antes das correções.
 > Cada fase é um marco: termina testada, publicável e útil sozinha. O `ROADMAP.md` aponta a fase atual.
 
@@ -199,7 +199,7 @@ com o metrônomo em fones ou só visual.
 
 ### Fase 8 — Acervo completo
 
-- [ ] Etapas 9 (riff) e 10 (batida); de 14 para mais de 40 minutos, metade dedilhado; clássicas fáceis, cantigas, acordes
+- [x] Etapas 9 (riff) e 10 (batida); de 14 para mais de 40 minutos, metade dedilhado; clássicas fáceis, cantigas, acordes
       que faltam, blues; acompanhamento das tradicionais. Só originais ou domínio público, com a origem conferida.
 
 ### Fase 9 — Evolução e ferramentas

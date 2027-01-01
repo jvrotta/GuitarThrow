@@ -67,7 +67,7 @@ export const STAGES: Stage[] = [
     cards: [
       { title: 'Conte em voz alta', art: 'count', text: 'Os números embaixo da tab são a contagem: 1, 2, 3, 4. O "e" fica no meio de dois tempos. Toque primeiro em Ouvir e conte junto. Depois passe para o Espera, que só anda quando você acerta, e deixe o Play-along para o fim.' },
     ],
-    songs: ['brilha-brilha-estrelinha', 'ode-a-alegria', 'when-the-saints', 'parabens-pra-voce', 'jingle-bells'],
+    songs: ['brilha-brilha-estrelinha', 'marcha-soldado', 'cai-cai-balao', 'ode-a-alegria', 'when-the-saints', 'parabens-pra-voce', 'jingle-bells'],
   },
   {
     key: 'chords',
@@ -106,13 +106,22 @@ export const STAGES: Stage[] = [
     songs: ['amazing-grace'],
   },
   {
+    key: 'more-picking',
+    title: 'Mais músicas dedilhadas',
+    goal: 'Quatro peças inteiras no repertório.',
+    cards: [
+      { title: 'Como estudar uma peça', art: 'voices', text: 'Toque Ouvir e acompanhe com os olhos. Depois marque quatro compassos com Repetir A–B e toque no Espera a 60%. Junte os trechos só quando cada um sair sem parar. Cinco minutos por dia rendem mais do que uma hora no domingo.' },
+    ],
+    songs: ['ciranda-cirandinha', 'brilha-dedilhada', 'chuva-fina', 'carulli-valsa-1'],
+  },
+  {
     key: 'riff',
     title: 'Primeiro riff',
     goal: 'Repetir uma frase de rock sempre no tempo.',
     cards: [
       { title: 'Curto e igual', art: 'riff', text: 'Um riff é uma frase curta que se repete. O segredo é sair igual todas as vezes, com o mesmo peso e no mesmo tempo. No nylon, toque com o polegar ou com a unha do indicador. Onde a tab diz P.M., encoste o lado da mão direita nas cordas para abafar.' },
     ],
-    songs: ['rock-primeiro-riff', 'rock-power-chords-mi-la-re'],
+    songs: ['riff-na-janela', 'rock-primeiro-riff', 'rock-power-chords-mi-la-re', 'blues-doze-compassos'],
   },
   {
     key: 'strum',
@@ -121,7 +130,7 @@ export const STAGES: Stage[] = [
     cards: [
       { title: 'A mão não para', art: 'strum', text: 'A mão desce nos tempos e sobe entre eles, como um pêndulo, mesmo quando não toca nas cordas. Para baixo, passe por todas as cordas do acorde. Para cima, pegue só as mais finas. Mexa o pulso, não o braço todo.' },
     ],
-    songs: ['acordes-sol-do-re', 'batida-popular', 'acordes-ritmo-am-c-g-d'],
+    songs: ['batida-seminimas', 'acordes-sol-do-re', 'batida-baixo-cima', 'batida-popular', 'acordes-ritmo-am-c-g-d'],
   },
 ];
 

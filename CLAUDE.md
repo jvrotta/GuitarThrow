@@ -8,7 +8,7 @@ em dois modos: **Espera** (só avança ao acertar) e **Play-along** (no andament
 
 ## Estado atual
 
-Marco atual: **Fases 1 a 7 do `docs/PLAN.md` prontas em código; aguardando o teste completo no iPhone e 3 gravações do violão para fechar a Fase 4**. Plano completo aprovado; próxima: Fase 8 (acervo completo). No ar: https://jvrotta.github.io/GuitarThrow/
+Marco atual: **Fases 1 a 8 do `docs/PLAN.md` prontas em código; aguardando o teste completo no iPhone e 3 gravações do violão para fechar a Fase 4**. Plano completo aprovado; próxima: Fase 9 (evolução e ferramentas). No ar: https://jvrotta.github.io/GuitarThrow/
 
 ## Mapa — "preciso de X → abro Y"
 

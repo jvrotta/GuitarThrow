@@ -71,3 +71,11 @@ harmônica); músicas de bandas (Metallica etc.) são protegidas — o usuário 
 **Tradicionais e clássicas** (`@genre tradicional`): melodias de domínio público **completas** (toda a canção,
 estrofe e refrão; as repetições do original não são escritas), com a cifra acima da tab, em primeira posição sempre
 que possível (oitava abaixo do canto, se preciso). Parabéns: só a melodia (a letra em português ainda é protegida).
+
+## Origem das peças (conferida em 2027-01-01)
+
+- Só obra original ou em domínio público. Cada arquivo diz a origem em `@source`, que aparece no app.
+- Carcassi (método op. 59): notas da edição **CC0** do Mutopia Project. Carulli (op. 241 nº 1 e 4) e Giuliani (op. 50 nº 1):
+  edições **CC BY 4.0** do Mutopia Project. O crédito em `@source` é obrigatório: não remover.
+- Cantigas, Scarborough Fair, Amazing Grace, House of the Rising Sun: melodias tradicionais; os arranjos são deste projeto.
+- Estantes por `@genre`: `brasil`, `classico`, `tradicional`, `rock`, `metal`; a estante Dedilhado junta tudo que tem `@skill fingerpicking`.

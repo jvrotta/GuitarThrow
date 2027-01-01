@@ -1,3 +1,3 @@
 import { playableSuite } from './playable';
 
-playableSuite(2, 3);
+playableSuite(2, 6);
