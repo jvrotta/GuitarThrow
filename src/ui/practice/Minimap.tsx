@@ -18,11 +18,13 @@ export function Minimap({ song, status, getPos, loop, onSeek }: Props) {
   const box = useRef<HTMLDivElement>(null);
   const head = useRef<HTMLDivElement>(null);
   const dragging = useRef(false);
+  const live = useRef(getPos); // changing the mode changes the session it reads
+  live.current = getPos;
 
   useEffect(() => {
     let raf = 0;
     const loop = () => {
-      const pct = Math.max(0, Math.min(1, getPos() / song.length)) * 100;
+      const pct = Math.max(0, Math.min(1, live.current() / song.length)) * 100;
       if (head.current) head.current.style.left = `${pct}%`;
       raf = requestAnimationFrame(loop);
     };

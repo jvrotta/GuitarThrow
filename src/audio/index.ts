@@ -9,11 +9,16 @@
  * new since each attack (fft.ts + harmonic.ts: prominent aligned partials, steady pitch), so ringing strings,
  * claps, knocks and speech do not count. Chords (chord.ts): every chord note must show partials of its own.
  * setTargets() takes several candidate events at once (Play-along).
+ * guitar.ts: Guitar — the app's own guitar sound (Ouvir), synthesized (pluck.ts: Karplus–Strong), one voice per string.
+ * output.ts: openOutput / closeOutput — sound without the microphone.
  */
 export { startPitchSession, type PitchSession } from './session';
 export { Opener } from './opener';
 export { MicError, type MicInfo, type MicErrorKind } from './mic';
 export { FrameAnalyzer, MedianSmoother, DEFAULT_ANALYZER, rms, type PitchFrame, type AnalyzerOptions } from './analyzer';
+export { Guitar, type Strike } from './guitar';
+export { closeOutput, openOutput } from './output';
+export { renderPluck } from './pluck';
 export { encodeWav, decodeWav } from './wav';
 export { NoteDetector, DEFAULT_ONSET, type NotePlayed, type OnsetOptions } from './onset';
 export { WaitJudge, DEFAULT_JUDGE, JUDGE_ONSET, type Judgement, type JudgeOptions, type TargetGroups } from './judge';

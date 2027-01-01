@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'preact/hooks';
-import type { Mode } from '../engine';
+import type { View } from '../engine';
 import { DEFAULT_SETTINGS, loadSettings, saveSettings, type Settings } from '../storage';
 import { Calibrate } from './Calibrate';
 import { Home } from './Home';
@@ -12,12 +12,13 @@ import { SongPage } from './SongPage';
 import { Tuner } from './Tuner';
 import { useNav } from './useNav';
 import { usePitch } from './usePitch';
+import { useSound } from './useSound';
 
 /** Main screens (navigation) and the ones opened from them. Plain data: kept in the browser history. */
 type Screen =
   | { name: TabName }
   | { name: 'detail'; id: string }
-  | { name: 'song'; id: string; mode: Mode; speed: number }
+  | { name: 'song'; id: string; mode: View; speed: number }
   | { name: 'calibrate' }
   | { name: 'import' };
 
@@ -29,9 +30,13 @@ export function App() {
   // The mic session lives here so it can be started inside the very tap that opens a screen
   // (iOS only allows audio to start from a user gesture) — no extra "activate" step.
   const [settings, setSettings] = useState<Settings>(DEFAULT_SETTINGS);
-  const nav = useNav<Screen>(HOME, () => pitch.stop());
+  const nav = useNav<Screen>(HOME, () => {
+    pitch.stop();
+    sound.stop();
+  });
   const { screen } = nav;
   const pitch = usePitch(screen.name === 'tuner');
+  const sound = useSound();
 
   useEffect(() => {
     void loadSettings().then(setSettings);
@@ -41,10 +46,11 @@ export function App() {
     void saveSettings(s);
   };
 
-  /** Opens a screen that listens: the mic starts inside this tap. */
+  /** Opens a screen that listens (or, in Ouvir, plays): the mic or the sound starts inside this tap. */
   const listen = (s: Screen) => {
     nav.push(s);
-    pitch.start();
+    if (s.name === 'song' && s.mode === 'listen') sound.start();
+    else pitch.start();
   };
   const selectTab = (t: TabName) => {
     if (t === screen.name) return;
@@ -70,7 +76,7 @@ export function App() {
       case 'detail':
         return <SongPage key={screen.id} id={screen.id} onBack={() => nav.back()} onPlay={(id, mode, speed) => listen({ name: 'song', id, mode, speed })} />;
       case 'song':
-        return <Practice key={screen.id} id={screen.id} mode={screen.mode} speed={screen.speed} p={pitch} settings={settings} onSettings={changeSettings} onBack={() => nav.back()} />;
+        return <Practice key={screen.id} id={screen.id} mode={screen.mode} speed={screen.speed} p={pitch} sound={sound} settings={settings} onSettings={changeSettings} onBack={() => nav.back()} />;
       case 'import':
         return (
           <Import

@@ -34,7 +34,7 @@ export class PlayAlongSession extends Session {
 
   /** First event not judged yet in this stretch (events jumped over stay out of it), or -1. */
   private firstPending(): number {
-    return this.song.events.findIndex((e, i) => this.status[i] === 'pending' && e.beat >= this.start - 1e-6);
+    return this.song.events.findIndex((e, i) => this.status[i] === 'pending' && this.judged(i) && e.beat >= this.start - 1e-6);
   }
 
   tick(dt: number): void {
@@ -43,7 +43,7 @@ export class PlayAlongSession extends Session {
     for (let i = this.firstAt(this.start); i < this.song.events.length; i++) {
       const e = this.song.events[i]!;
       if (e.beat >= overdue || (this.loop && e.beat >= this.loop.b)) break;
-      if (this.status[i] === 'pending') this.judge(i, false);
+      if (this.status[i] === 'pending' && this.judged(i)) this.judge(i, false);
     }
     if (this.wrapLoop()) this.timing.fill(null);
     if (!this.loop) this.position = Math.min(this.position, this.shift(this.song.length, WINDOW.good + DECISION) + 1);
@@ -55,7 +55,7 @@ export class PlayAlongSession extends Session {
     const to = this.shift(this.position, WINDOW.good);
     const out: number[] = [];
     this.song.events.forEach((e, i) => {
-      if (this.status[i] === 'pending' && e.beat >= from && e.beat <= to) out.push(i);
+      if (this.status[i] === 'pending' && this.judged(i) && e.beat >= from && e.beat <= to) out.push(i);
     });
     return out;
   }
@@ -87,6 +87,7 @@ export class PlayAlongSession extends Session {
 
   /** Counts in again to the beat where it stopped (or to the first note still waiting for a verdict). */
   override resume(): void {
+    this.jumps++;
     if (!this.counting) {
       const next = this.song.events[this.firstPending()]?.beat ?? this.position;
       this.start = Math.max(this.start, Math.floor(Math.min(next, this.position)));

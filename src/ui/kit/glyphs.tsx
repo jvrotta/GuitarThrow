@@ -97,6 +97,12 @@ export const PauseGlyph = () => (
     <rect x="13.9" y="4" width="4.6" height="16" rx="1.4" />
   </svg>
 );
+export const SpeakerGlyph = () => (
+  <Stroke>
+    <path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" />
+    <path d="M15.5 9a4.2 4.2 0 0 1 0 6M18.3 6.2a8.2 8.2 0 0 1 0 11.6" />
+  </Stroke>
+);
 export const OptionsGlyph = () => (
   <Stroke>
     <path d="M4 7h9M19 7h1M4 17h1M11 17h9" />

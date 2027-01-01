@@ -8,7 +8,7 @@ em dois modos: **Espera** (só avança ao acertar) e **Play-along** (no andament
 
 ## Estado atual
 
-Marco atual: **Fases 1 (base confiável) e 2 (um só sistema visual) do `docs/PLAN.md` prontas; M4–M6 prontos sem violão; aguardando o teste completo no iPhone**. Próxima: Fase 3 (ver e ouvir o ritmo), após o ok do usuário. No ar: https://jvrotta.github.io/GuitarThrow/
+Marco atual: **Fases 1 (base confiável), 2 (um só sistema visual) e 3 (ver e ouvir o ritmo) do `docs/PLAN.md` prontas; M4–M6 prontos sem violão; aguardando o teste completo no iPhone**. Próxima: Fase 4 (juiz de ritmo), após o ok do usuário e com 3 gravações do violão. No ar: https://jvrotta.github.io/GuitarThrow/
 
 ## Mapa — "preciso de X → abro Y"
 
@@ -22,14 +22,16 @@ Marco atual: **Fases 1 (base confiável) e 2 (um só sistema visual) do `docs/PL
 | Fonte de uma música / JSON gerado | `content/songs/<id>.tex` / `content/build/<id>.json` |
 | Microfone, pitch, ataque, juiz (notas e acordes, espectral) | `src/audio/index.ts` (juiz: `judge.ts`, `harmonic.ts`, `chord.ts`; worklet: `public/capture.worklet.js`) |
 | Modelo da música, nota↔MIDI↔corda/traste, importadores (texto, GP/MusicXML) | `src/music/index.ts` (`texttab.ts`, `import.ts`, `alphatab.ts`, `repeats.ts`, `tempo.ts`) |
+| Ritmo: sentido da batida, contagem, pulso do compasso, desenhos de acorde | `src/music/rhythm.ts`; na tela: `src/ui/tab/lane.ts`, `src/ui/practice/ChordPanel.tsx` |
+| Ouvir (o app toca): sessão, som de violão, agendamento, saída sem microfone | `src/engine/listen.ts`, `src/audio/guitar.ts` + `pluck.ts` + `output.ts`, `src/ui/practice/playback.ts`, `src/ui/useSound.ts` |
 | Relógio, sessão de prática (Espera/Play-along), pontuação, loop | `src/engine/index.ts` (`session.ts`, `practice.ts`, `playalong.ts`) |
 | Telas e componentes | `src/ui/index.ts` |
 | **Peças de interface** (tela, cabeçalho, botões, opções, cartões, folha, aviso, ícones): toda tela usa só estas | `src/ui/kit/index.ts` (estilos `kit.css`; medidas e cores em `src/ui/styles.css`) |
 | Navegação: barra/trilho/menu lateral; pilha de telas e botão voltar | `src/ui/menu/Nav.tsx` + `nav.css`; `src/ui/useNav.ts`, `src/ui/App.tsx` |
 | Início, Músicas e tela da música: capas, herói desenhado, estantes/níveis | `src/ui/Home.tsx`, `Library.tsx`, `SongPage.tsx`; `src/ui/menu/` (`Cover.tsx`, `HeroArt.tsx`, `shelves.ts`; estilos `covers.css`, `screens.css`) |
 | Telas Ajustes, Calibrar, Importar | `src/ui/SettingsPage.tsx`, `src/ui/Calibrate.tsx`, `src/ui/Import.tsx` (estilos: `src/ui/forms.css`) |
-| Desenho da tab (canvas, geometria, cores, bolinha) | `src/ui/tab/geometry.ts`, `draw.ts`, `overlay.ts`, `TabCanvas.tsx` |
-| Tela de prática (topo, controles + Opções, mini-mapa, resumo; microfone→juiz, relógio+metrônomo, teclado) | `src/ui/practice/` (`Practice.tsx`, `Hud.tsx`, `Controls.tsx`, `useJudge.ts`, `useFeedback.ts`, `useClock.ts`, `useKeys.ts`) |
+| Desenho da tab (canvas, geometria, cores, bolinha) | `src/ui/tab/geometry.ts`, `score.ts`, `draw.ts`, `lane.ts`, `overlay.ts`, `TabCanvas.tsx` |
+| Tela de prática (topo, controles + Opções, mini-mapa, resumo; microfone→juiz, relógio+metrônomo, teclado) | `src/ui/practice/` (`Practice.tsx`, `Hud.tsx`, `Controls.tsx`, `useJudge.ts`, `useFeedback.ts`, `useClock.ts`, `useTransport.ts`, `useKeys.ts`) |
 | Persistência (IndexedDB: ajustes, progresso, importadas) | `src/storage/index.ts` |
 | Entrada do app e ordem dos estilos | `src/main.tsx` |
 | Afinador: cabeça do violão (SVG) e medidor | `src/ui/tuner/Headstock.tsx`, `src/ui/tuner/Gauge.tsx` |

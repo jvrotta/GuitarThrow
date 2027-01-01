@@ -35,7 +35,7 @@ export function Calibrate({ p, onBack, onSave }: { p: PitchState; onBack: () => 
     const metro = new Metronome(ctx);
     const out = (ctx as AudioContext & { outputLatency?: number }).outputLatency ?? 0;
     const lead = 0.4;
-    for (let k = 0; k < COUNT + BEATS; k++) metro.click(ctx.currentTime + lead + k * SPB - out, k % 4 === 0, 0.8);
+    for (let k = 0; k < COUNT + BEATS; k++) metro.click(ctx.currentTime + lead + k * SPB - out, k % 4 === 0 ? 0 : 1, 0.8);
     offsets.current = [];
     setHits(0);
     setPhase({ name: 'run', t0: performance.now() / 1000 + lead + COUNT * SPB });

@@ -20,6 +20,13 @@ export class WaitSession extends Session {
   constructor(song: ConstructorParameters<typeof Session>[0], countInBars = 1) {
     super(song, countInBars);
     this.tries = song.events.map(() => 0);
+    this.target = this.playable(0);
+  }
+
+  /** First event from `index` on that can be judged: muted hits pass by with the clock. */
+  private playable(index: number): number {
+    while (index < this.song.events.length && !this.judged(index)) index++;
+    return index;
   }
 
   /** Last event of the run (the loop end, or the song end). */
@@ -50,7 +57,7 @@ export class WaitSession extends Session {
     const t = this.targetEvent;
     this.position = t ? Math.min(next, Math.max(this.position, t.beat)) : Math.min(next, this.loop?.b ?? this.song.length);
     if (this.wrapLoop()) {
-      this.target = this.firstAt(this.loop!.a);
+      this.target = this.playable(this.firstAt(this.loop!.a));
       this.tries.fill(0, this.target, this.end);
     }
   }
@@ -62,7 +69,7 @@ export class WaitSession extends Session {
     const index = this.target;
     const firstTry = this.tries[index] === 0;
     this.judge(index, firstTry);
-    this.target++;
+    this.target = this.playable(index + 1);
     // Played ahead of the cursor: the cursor jumps to the note, so it follows a player faster than the tempo.
     this.position = Math.max(this.position, t.beat);
     return { kind: 'hit', index, firstTry };
@@ -79,7 +86,7 @@ export class WaitSession extends Session {
 
   override seek(beat: number): void {
     super.seek(beat);
-    this.target = this.firstAt(beat);
+    this.target = this.playable(this.firstAt(beat));
     this.tries.fill(0, this.target);
     this.start = this.position = Math.min(beat, this.song.events[this.target]?.beat ?? this.song.length);
   }
@@ -87,6 +94,6 @@ export class WaitSession extends Session {
   override restart(): void {
     super.restart();
     this.tries.fill(0);
-    this.target = this.firstAt(this.loop?.a ?? 0);
+    this.target = this.playable(this.firstAt(this.loop?.a ?? 0));
   }
 }

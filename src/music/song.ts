@@ -9,6 +9,9 @@ export interface NoteRef {
   finger?: number;
 }
 
+/** Movement of the picking hand: down = from the low E towards the floor. */
+export type Stroke = 'down' | 'up';
+
 export interface SongEvent {
   /** Start, in quarter-note beats from the beginning. */
   beat: number;
@@ -18,6 +21,13 @@ export interface SongEvent {
   notes: NoteRef[];
   /** Chord name shown over the tab ("Em", "G"), when the source names it. */
   chord?: string;
+  /** Written in the source; when absent, rhythmOf() deduces it from the beat. */
+  stroke?: Stroke;
+  accent?: boolean;
+  /** Palm mute: short and dark. */
+  palm?: boolean;
+  /** Muted strings, no pitch ("x"): shown and played back, never judged. */
+  dead?: boolean;
 }
 
 /** Library groups: built-in exercises, chord exercises and songs; `imported` = the user's own files. */

@@ -1,46 +1,51 @@
-import { useEffect, useRef, useState } from 'preact/hooks';
-import { PlayAlongSession, starsFor, WaitSession, type Mode, type Session } from '../../engine';
-import type { Song } from '../../music';
+import { useCallback, useEffect, useRef, useState } from 'preact/hooks';
+import { ListenSession, PlayAlongSession, starsFor, WaitSession, type Session, type View } from '../../engine';
+import { firstEventAfter, type Song } from '../../music';
 import { recordRun, touchSong, type Settings } from '../../storage';
 import { openSong } from '../openSong';
 import { TabCanvas } from '../tab/TabCanvas';
+import type { TabFrame } from '../tab/geometry';
 import type { PitchState } from '../usePitch';
-import { Controls, Options, type LoopStep } from './Controls';
+import type { SoundState } from '../useSound';
+import { ChordPanel } from './ChordPanel';
+import { LEAD } from './clock';
+import { Controls, Options } from './Controls';
 import { Hud } from './Hud';
-import { MicOverlay, PausedOverlay, Summary } from './Overlays';
+import { ListenEnd, MicOverlay, PausedOverlay, SoundOverlay, Summary } from './Overlays';
 import { useClock } from './useClock';
 import { useFeedback } from './useFeedback';
 import { useJudge } from './useJudge';
 import { useKeys } from './useKeys';
+import { useTransport } from './useTransport';
 
 const FINGERS = ['indicador', 'médio', 'anelar', 'mínimo'];
 
 interface Props {
   id: string;
-  mode: Mode;
+  mode: View;
   /** Starting speed (0.5..1), chosen on the song page. */
   speed: number;
   p: PitchState;
+  sound: SoundState;
   settings: Settings;
   onSettings: (s: Settings) => void;
   onBack: () => void;
 }
 
 /**
- * Practice screen. Espera: the tab holds on each note until the mic hears it right. Play-along: the tab
+ * Practice screen. Ouvir: the app plays, mic off. Espera: the tab holds on each note until the mic hears it right. Play-along: the tab
  * runs at tempo; each note is judged on time (Perfeito / Bom). Count-in and metronome clicks, speed,
  * A–B loop, chord names; the result of each run from start to end is saved (best per song and mode).
  */
-export function Practice({ id, mode: initialMode, speed: initialSpeed, p, settings, onSettings, onBack }: Props) {
+export function Practice({ id, mode: initialMode, speed: initialSpeed, p, sound, settings, onSettings, onBack }: Props) {
   const [song, setSong] = useState<Song | null>(null);
   const [error, setError] = useState('');
   const [, setVersion] = useState(0);
-  const [mode, setMode] = useState<Mode>(initialMode);
+  const [mode, setMode] = useState<View>(initialMode);
   const [paused, setPaused] = useState(false);
   const [options, setOptions] = useState(false);
   const [finished, setFinished] = useState(false);
   const [speed, setSpeed] = useState(initialSpeed);
-  const [loopStep, setLoopStep] = useState<LoopStep>('off');
   const [record, setRecord] = useState<{ improved: boolean; first: boolean } | null>(null);
   const session = useRef<Session | null>(null);
   const idle = useRef(false);
@@ -48,13 +53,14 @@ export function Practice({ id, mode: initialMode, speed: initialSpeed, p, settin
   const scrub = useRef<number | null>(null);
   idle.current = paused || options || finished || scrub.current !== null;
   const tickAt = useRef(0);
-  const loopA = useRef(0);
+  /** Bar the player was at before Ouvir. */
+  const left = useRef(0);
   const refs = { session, idle, tickAt };
   const bump = () => setVersion((v) => v + 1);
   const { toast, heard, popups, show } = useFeedback(song, bump);
 
-  const make = (m: Mode, sg: Song) => {
-    const x = m === 'wait' ? new WaitSession(sg, settings.countInBars) : new PlayAlongSession(sg, settings.countInBars);
+  const make = (m: View, sg: Song) => {
+    const x = m === 'listen' ? new ListenSession(sg) : m === 'wait' ? new WaitSession(sg, settings.countInBars) : new PlayAlongSession(sg, settings.countInBars);
     x.speed = speed;
     x.setLoop(session.current?.loop ?? null);
     if (x.loop) x.restart();
@@ -66,12 +72,14 @@ export function Practice({ id, mode: initialMode, speed: initialSpeed, p, settin
       .then((sg) => {
         session.current = make(mode, sg);
         setSong(sg);
-        void touchSong(id, sg.title, mode, speed);
+        if (mode !== 'listen') void touchSong(id, sg.title, mode, speed);
       })
       .catch((e: unknown) => setError(e instanceof Error ? e.message : String(e)));
   }, [id]);
 
-  useClock(!!song, p.status === 'running', p.ctx, refs, settings, {
+  const hearing = mode === 'listen';
+  const ready = hearing ? !!sound.ctx : p.status === 'running';
+  useClock(!!song, ready, hearing ? sound.ctx : p.ctx, refs, settings, hearing ? song : null, {
     onFinish: () => setFinished(true),
     onLap: () => (popups.current = []),
   });
@@ -86,7 +94,7 @@ export function Practice({ id, mode: initialMode, speed: initialSpeed, p, settin
   // A run from start to end: save it (best per song and mode), at the slowest speed it used.
   useEffect(() => {
     const s = session.current;
-    if (!finished || !s || !song || !s.full) return;
+    if (!finished || !s || !song || !s.full || s.mode === 'listen') return;
     const accuracy = s.accuracy;
     void recordRun({ id, title: song.title, mode: s.mode, accuracy, stars: starsFor(accuracy), speed: s.runSpeed }).then((r) =>
       setRecord({ improved: r.improved, first: r.best.plays === 1 }),
@@ -100,20 +108,7 @@ export function Practice({ id, mode: initialMode, speed: initialSpeed, p, settin
     setRecord(null);
     bump();
   };
-  const barStart = (b: number) => song?.bars.filter((x) => x <= b + 1e-6).pop() ?? 0;
-  const barEnd = (b: number) => song?.bars.find((x) => x > b + 1e-6) ?? song?.length ?? 0;
-  /** Play-along counts in, so it always goes to the start of a bar. */
-  const seek = (beat: number) => {
-    s?.seek(mode === 'play' ? barStart(Math.min(beat, song!.length - 0.01)) : beat);
-    reset();
-  };
-  const jumpBar = (dir: -1 | 1) => {
-    if (!s || !song) return;
-    const pos = Math.max(s.start, s.position);
-    const here = barStart(pos);
-    if (dir > 0) return void (barEnd(pos) < song.length && seek(barEnd(pos)));
-    seek(pos - here > 1 ? here : barStart(Math.max(0, here - 0.01)));
-  };
+  const { loopStep, seek, jumpBar, tapLoop, bar } = useTransport(song, s, reset);
   const resume = () => {
     s?.resume();
     setPaused(false);
@@ -128,41 +123,58 @@ export function Practice({ id, mode: initialMode, speed: initialSpeed, p, settin
   const changeSpeed = (v: number) => {
     if (s) s.speed = v;
     setSpeed(v);
-    if (song) void touchSong(id, song.title, mode, v);
+    if (song && mode !== 'listen') void touchSong(id, song.title, mode, v);
   };
-  const switchMode = (m: Mode) => {
-    if (!song || m === mode) return;
-    session.current = make(m, song);
+  /** Called inside the tap: the mic and the sound can only start there. Going to Ouvir and back keeps the place. */
+  const switchMode = (m: View) => {
+    if (!song || !s || m === mode) return;
+    const at = finished ? 0 : bar();
+    if (m === 'listen') {
+      left.current = at;
+      p.stop();
+      sound.start();
+    } else if (hearing) {
+      sound.stop();
+      p.start();
+    }
+    const next = (session.current = make(m, song));
+    const from = m === 'listen' ? at : hearing ? left.current : 0;
+    if (from > 0 && !next.loop) next.seek(from);
     setMode(m);
-    void touchSong(id, song.title, m, speed);
+    if (m !== 'listen') void touchSong(id, song.title, m, speed);
+    setPaused(false);
     reset();
   };
-  const tapLoop = () => {
-    if (!s || !song) return;
-    const pos = Math.max(s.start, s.position);
-    if (loopStep === 'off') {
-      loopA.current = barStart(pos);
-      setLoopStep('a');
-    } else if (loopStep === 'a') {
-      s.setLoop({ a: loopA.current, b: Math.max(barEnd(pos), barEnd(loopA.current)) });
-      s.restart();
-      setLoopStep('on');
-      reset();
-    } else {
-      s.setLoop(null);
-      setLoopStep('off');
+
+  /** What the canvas and the chord panel show now; in Ouvir, what is coming out of the speaker. */
+  const getFrame = useCallback((): TabFrame => {
+    const x = session.current!;
+    const status = x.status;
+    if (x instanceof ListenSession) {
+      const out = sound.ctx as (AudioContext & { outputLatency?: number }) | null;
+      const pos = scrub.current ?? Math.max(x.start, x.shift(x.position, -LEAD - (out?.outputLatency ?? 0)));
+      const i = firstEventAfter(x.song.events, pos);
+      return { pos, status, loop: x.loop, target: (x.song.events[i]?.beat ?? Infinity) <= pos ? i : undefined };
     }
-    bump();
-  };
+    return {
+      pos: scrub.current ?? x.position,
+      target: x instanceof WaitSession ? x.target : (x as PlayAlongSession).candidates()[0],
+      waiting: x instanceof WaitSession && x.waiting,
+      status,
+      countIn: scrub.current === null ? x.countNumber : undefined,
+      popups: popups.current,
+      loop: x.loop,
+    };
+  }, [sound.ctx]);
 
   const target = s instanceof WaitSession ? s.targetEvent : undefined;
   const finger = target?.notes[0]?.finger;
   const hint = !target ? '' : target.chord ? `Acorde ${target.chord}` : target.notes.length === 1 && finger ? `Dedo ${finger} · ${FINGERS[finger - 1]}` : '';
   const tip = mode === 'play' && !settings.calibrated && s?.counting ? 'Dica: calibre o microfone em Ajustes' : '';
-  const line = toast ? { ...toast, bad: true } : hint || tip ? { text: hint || tip } : null;
-  const listening = p.status === 'running';
+  const text = hearing ? '↓ a mão desce · ↑ a mão sobe' : hint || tip;
+  const line = toast && !hearing ? { ...toast, bad: true } : text ? { text } : null;
 
-  useKeys(listening && !finished && !options, {
+  useKeys(ready && !finished && !options, {
     onPause: () => (paused ? resume() : setPaused(true)),
     onBar: jumpBar,
     onLoop: tapLoop,
@@ -176,27 +188,24 @@ export function Practice({ id, mode: initialMode, speed: initialSpeed, p, settin
       <div class="stage tab-area">
         {error && <p class="error">{error}</p>}
         {song && s && (
-          <TabCanvas
-            song={song}
-            getFrame={() => ({
-              pos: scrub.current ?? s.position,
-              target: s instanceof WaitSession ? s.target : (s as PlayAlongSession).candidates()[0],
-              waiting: s instanceof WaitSession && s.waiting,
-              status: s.status,
-              countIn: s.counting && scrub.current === null ? Math.floor(s.beatInBar(s.position)) + 1 : undefined,
-              popups: popups.current,
-              loop: s.loop,
-            })}
-            onScrub={(beat, phase) => {
-              scrub.current = phase === 'move' ? beat : null;
-              idle.current = true; // until the next render, which the seek below causes
-              if (phase === 'end') seek(beat);
-            }}
-          />
+          <>
+            <ChordPanel song={song} getFrame={getFrame} />
+            <TabCanvas
+              song={song}
+              getFrame={getFrame}
+              onScrub={(beat, phase) => {
+                scrub.current = phase === 'move' ? beat : null;
+                idle.current = true; // until the next render, which the seek below causes
+                if (phase === 'end') seek(beat);
+              }}
+            />
+          </>
         )}
-        {!listening && <MicOverlay p={p} text="O app escuta o violão: no modo Espera só avança quando você acerta; no Play-along, toque no tempo." />}
-        {listening && paused && !finished && <PausedOverlay onResume={resume} onRestart={restart} />}
-        {finished && s && (
+        {!hearing && !ready && <MicOverlay p={p} text="O app escuta o violão: no modo Espera só avança quando você acerta; no Play-along, toque no tempo." />}
+        {hearing && !ready && <SoundOverlay onStart={sound.start} />}
+        {hearing && ready && finished && <ListenEnd onAgain={restart} onPractice={() => switchMode('wait')} />}
+        {!hearing && ready && paused && !finished && <PausedOverlay onResume={resume} onRestart={restart} />}
+        {!hearing && finished && s && (
           <Summary session={s} speed={speed} record={record} onRepeat={restart} onSpeed={(v) => { changeSpeed(v); restart(); }} onBack={onBack} />
         )}
       </div>

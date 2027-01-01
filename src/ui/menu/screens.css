@@ -114,7 +114,9 @@
   padding: 12px var(--gutter) calc(12px + var(--bottom)); border-top: 1px solid var(--edge); background: rgba(10, 10, 11, 0.9); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
 }
 .play-bar .val { display: flex; align-items: center; gap: 8px; font-size: var(--t-section); font-weight: 800; }
-.play-bar .btn { min-width: 140px; }
+.play-bar .actions { flex-wrap: nowrap; gap: 8px; }
+.play-bar .btn { padding: 0 20px; }
+@media (max-width: 359px) { .play-bar .btn { padding: 0 12px; } }
 
 /* ---------- Tablet ---------- */
 @media (min-width: 700px) {

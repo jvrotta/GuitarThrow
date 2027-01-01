@@ -2,13 +2,12 @@ import type { Session } from '../../engine';
 import type { Song } from '../../music';
 import type { Settings } from '../../storage';
 import { IconButton, OptionsGlyph, PauseGlyph, Pill, PlayGlyph, Row, Segmented, Sheet } from '../kit';
+import { CLICKS } from '../SettingsPage';
 import { Minimap } from './Minimap';
+import type { LoopStep } from './useTransport';
 
 const SPEEDS = [0.5, 0.75, 1].map((value) => ({ value, text: `${value * 100}%` }));
 const FINGERS = ['Indicador', 'Médio', 'Anelar', 'Mínimo'];
-
-/** A–B loop: off → A marked (waiting for B) → on. */
-export type LoopStep = 'off' | 'a' | 'on';
 
 interface Props {
   song: Song;
@@ -65,9 +64,13 @@ export function Options({ speed, onSpeed, settings, onSettings, onRestart, onClo
       <Row stack title="Velocidade">
         <Segmented label="Velocidade" value={speed} options={SPEEDS} onChange={onSpeed} />
       </Row>
-      <Row as="label" title="Clique durante a música" hint="No Play-along.">
+      <Row as="label" title="Clique durante a música" hint="No Ouvir e no Play-along.">
         <input type="checkbox" class="switch" checked={settings.metronome} onChange={(e) => onSettings({ ...settings, metronome: e.currentTarget.checked })} />
       </Row>
+      <Row stack title="Divisão do clique">
+        <Segmented label="Divisão do clique" value={settings.subdivision} options={CLICKS} onChange={(subdivision) => onSettings({ ...settings, subdivision })} />
+      </Row>
+      <Row stack title="Setas" hint="↓ batida para o chão, ↑ para cima; a maior é acentuada. O app mostra o sentido, mas não dá nota para ele." />
       <Row stack title="Cores dos dedos">
         <span class="legend">
           {FINGERS.map((name, k) => (

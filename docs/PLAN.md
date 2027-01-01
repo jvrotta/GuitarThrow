@@ -131,16 +131,16 @@ lateral e com a margem e o cabeçalho iguais.
 
 ### Fase 3 — Ver e ouvir o ritmo
 
-- [ ] **Modelo:** cada batida ganha sentido (baixo ou cima), acento, abafado (palm mute) e nota morta. Sem anotação, o app
+- [x] **Modelo:** cada batida ganha sentido (baixo ou cima), acento, abafado (palm mute) e nota morta. Sem anotação, o app
       deduz: tempo = baixo, contratempo = cima. A importação aproveita o que o arquivo trouxer.
-- [ ] **Faixa de ritmo embaixo da tab:** setas ↓ ↑ no tempo exato, a contagem "1 e 2 e 3 e 4 e" e o acento maior. Fica
+- [x] **Faixa de ritmo embaixo da tab:** setas ↓ ↑ no tempo exato, a contagem "1 e 2 e 3 e 4 e" e o acento maior. Fica
       separada das cordas de propósito: na tab o Mi grave está embaixo, então uma seta sobre as cordas confundiria o
       movimento real da mão.
-- [ ] **Batidas separadas:** acordes em sequência viram blocos com espaço entre si, com o nome do acorde grande. O desenho
+- [x] **Batidas separadas:** acordes em sequência viram blocos com espaço entre si, com o nome do acorde grande. O desenho
       do acorde (dedos no braço) aparece na primeira vez e na troca.
-- [ ] **Botão Ouvir:** o app toca a música com som de violão sintetizado, na velocidade escolhida, com a tab rolando e as
+- [x] **Botão Ouvir:** o app toca a música com som de violão sintetizado, na velocidade escolhida, com a tab rolando e as
       setas acesas. O microfone fica desligado. Serve também para um trecho em loop.
-- [ ] **Metrônomo com subdivisão** (tempo, colcheia, tercina) e pulso correto em 6/8.
+- [x] **Metrônomo com subdivisão** (tempo, colcheia, tercina) e pulso correto em 6/8.
 
 **Pronto quando:** dá para aprender uma batida nova só olhando e ouvindo, sem conhecer a música antes.
 

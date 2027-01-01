@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'preact/hooks';
-import type { Mode } from '../engine';
+import type { Mode, View } from '../engine';
 import { catalog, tempoLabel, type Song } from '../music';
 import { allProgress, deleteImported, lastPlayed, type SongProgress } from '../storage';
-import { BackGlyph, Button, Card, CheckGlyph, IconButton, PlayGlyph, Screen, Segmented, Stars, Tag, TrashGlyph, WaitGlyph, WaveGlyph } from './kit';
+import { BackGlyph, Button, Card, CheckGlyph, IconButton, PlayGlyph, Screen, Segmented, SpeakerGlyph, Stars, Tag, TrashGlyph, WaitGlyph, WaveGlyph } from './kit';
 import { Cover, initials } from './menu/Cover';
 import { bandOf, lookOf } from './menu/shelves';
 import { openSong } from './openSong';
@@ -10,7 +10,7 @@ import { openSong } from './openSong';
 interface Props {
   id: string;
   onBack: () => void;
-  onPlay: (id: string, mode: Mode, speed: number) => void;
+  onPlay: (id: string, mode: View, speed: number) => void;
 }
 
 const SPEEDS = [0.5, 0.75, 1].map((value) => ({ value, text: `${value * 100}%` }));
@@ -117,10 +117,16 @@ export function SongPage({ id, onBack, onPlay }: Props) {
               {best && <Stars n={best.stars} />}
             </div>
           </div>
-          <Button primary onClick={() => onPlay(id, mode, speed)}>
-            <PlayGlyph />
-            Tocar
-          </Button>
+          <div class="actions">
+            <Button onClick={() => onPlay(id, 'listen', speed)}>
+              <SpeakerGlyph />
+              Ouvir
+            </Button>
+            <Button primary onClick={() => onPlay(id, mode, speed)}>
+              <PlayGlyph />
+              Tocar
+            </Button>
+          </div>
         </div>
       </div>
     </main>

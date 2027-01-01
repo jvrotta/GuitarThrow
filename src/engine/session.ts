@@ -1,8 +1,10 @@
-import { meterAt, TempoMap, type Song, type SongEvent } from '../music';
+import { clickStep, meterAt, meterOf, TempoMap, type Meter, type Song, type Subdivision } from '../music';
 
 /** Result of one event once judged. Wait mode: `hit` = right on the first try, `miss` = needed retries. */
 export type EventStatus = 'pending' | 'hit' | 'miss';
 export type Mode = 'wait' | 'play';
+/** What the practice screen can be doing: the two judged modes, or the app playing (Ouvir). */
+export type View = Mode | 'listen';
 
 /** 1–3 stars from accuracy (0..1): ≥ 60% = 1, ≥ 80% = 2, ≥ 95% = 3. */
 export function starsFor(accuracy: number): number {
@@ -21,7 +23,7 @@ export interface Loop {
  * `start` is the beat the current stretch begins on; positions before it are its count-in.
  */
 export abstract class Session {
-  abstract readonly mode: Mode;
+  abstract readonly mode: View;
   readonly status: EventStatus[];
   combo = 0;
   bestCombo = 0;
@@ -33,6 +35,8 @@ export abstract class Session {
   loop: Loop | null = null;
   /** Times the loop wrapped (the UI clears its popups then). */
   laps = 0;
+  /** Times the clock was moved (seek, restart, recount): sounds scheduled ahead are stale then. */
+  jumps = 0;
   /** Played from the first note with no jump or loop: only these runs are records. */
   full = true;
   private slowest = Infinity;
@@ -44,18 +48,20 @@ export abstract class Session {
   ) {
     this.status = song.events.map(() => 'pending');
     this.tempo = new TempoMap(song);
-    this.position = -this.countIn;
+    this.position = this.start - this.countIn;
   }
 
-  /** Beats in the current bar's meter (quarter-note beats). */
-  get barBeats(): number {
-    const [n, d] = meterAt(this.song, Math.max(this.start, this.position ?? 0));
-    return (n * 4) / d;
+  private meter(beat: number): Meter {
+    return meterOf(meterAt(this.song, Math.max(this.start, beat)));
   }
 
   get countIn(): number {
-    const [n, d] = meterAt(this.song, this.start);
-    return ((n * 4) / d) * this.countInBars;
+    return this.meter(this.start).bar * this.countInBars;
+  }
+
+  /** Number to show during the count-in (in 6/8 it counts the six eighths). */
+  get countNumber(): number | undefined {
+    return this.counting ? Math.floor(this.beatInBar(this.position) / this.meter(this.start).unit + 1e-6) + 1 : undefined;
   }
 
   get counting(): boolean {
@@ -75,26 +81,40 @@ export abstract class Session {
   /** Beat number inside its bar (0 = downbeat); in the count-in, counted from where it starts. */
   beatInBar(beat: number): number {
     if (beat < this.start) {
-      const bar = this.countIn / this.countInBars;
-      return (beat - this.start + this.countIn) % bar;
+      const { bar } = this.meter(this.start);
+      return (((beat - this.start) % bar) + bar) % bar;
     }
     let bar = 0;
     for (const b of this.song.bars) if (b <= beat + 1e-6) bar = b;
     return beat - bar;
   }
 
-  /** The first metronome click at or after `beat`: whole beats counted from each bar's start. */
-  nextClick(beat: number): number {
+  /** The first metronome click at or after `beat`, counted from each bar's start; the count-in counts every unit. */
+  nextClick(beat: number, div: Subdivision = 1): number {
     const b = beat - 1e-6;
+    const m = this.meter(b);
+    const step = b < this.start ? m.unit : clickStep(m, div);
     const at = this.beatInBar(b);
-    const click = b - at + Math.ceil(at);
+    const click = b - at + Math.ceil(at / step) * step;
     const bar = this.song.bars.find((x) => x > b) ?? Infinity;
     return b < this.start ? Math.min(click, this.start) : Math.min(click, bar);
   }
 
+  /** Strength of a click: 0 = first of the bar, 1 = pulse, 2 = in between. */
+  clickLevel(beat: number): 0 | 1 | 2 {
+    const at = this.beatInBar(beat + 1e-6);
+    const off = at % this.meter(beat).pulse;
+    return at < 1e-3 ? 0 : off < 1e-3 ? 1 : 2;
+  }
+
   /** Real seconds from now until `beat`. */
   until(beat: number): number {
-    return (this.time(beat) - this.time(this.position)) / this.speed;
+    return this.seconds(this.position, beat);
+  }
+
+  /** Real seconds between two beats, at the current speed. */
+  seconds(from: number, to: number): number {
+    return (this.time(to) - this.time(from)) / this.speed;
   }
 
   /** Judged-right events over judged events (1 when nothing judged yet). */
@@ -136,6 +156,7 @@ export abstract class Session {
 
   /** Jump to `beat`; events from there on are pending again. */
   seek(beat: number): void {
+    this.jumps++;
     const first = this.firstAt(beat);
     this.resetFrom(first);
     this.start = this.position = beat;
@@ -145,6 +166,7 @@ export abstract class Session {
   }
 
   restart(): void {
+    this.jumps++;
     this.resetFrom(0);
     this.combo = 0;
     this.bestCombo = 0;
@@ -168,6 +190,11 @@ export abstract class Session {
     return i < 0 ? this.song.events.length : i;
   }
 
+  /** Muted strings have no pitch to check. */
+  protected judged(index: number): boolean {
+    return !this.song.events[index]?.dead;
+  }
+
   protected resetFrom(index: number, until = this.song.events.length): void {
     for (let k = index; k < until; k++) this.status[k] = 'pending';
   }
@@ -183,13 +210,10 @@ export abstract class Session {
     const l = this.loop;
     if (!l || this.position < l.b) return false;
     this.resetFrom(this.firstAt(l.a), this.firstAt(l.b));
+    const over = this.position - l.b; // keep the time already past B
     this.start = l.a;
-    this.position = l.a - this.countIn;
+    this.position = l.a - this.countIn + over;
     this.laps++;
     return true;
-  }
-
-  get events(): readonly SongEvent[] {
-    return this.song.events;
   }
 }

@@ -1,7 +1,8 @@
-import { useEffect, useRef } from 'preact/hooks';
+import { useEffect, useMemo, useRef } from 'preact/hooks';
 import type { Song } from '../../music';
 import { drawTab } from './draw';
 import { readTheme, tabGeometry, type TabFrame } from './geometry';
+import { prepareTab } from './score';
 
 interface Props {
   song: Song;
@@ -21,6 +22,7 @@ export function TabCanvas({ song, getFrame, onScrub }: Props) {
   const drag = useRef<{ x: number; pos: number; moved: boolean } | null>(null);
   const frameFn = useRef(getFrame);
   frameFn.current = getFrame;
+  const score = useMemo(() => prepareTab(song), [song]);
 
   useEffect(() => {
     const c = canvas.current!;
@@ -38,7 +40,7 @@ export function TabCanvas({ song, getFrame, onScrub }: Props) {
     let raf = 0;
     const frame = (now: number) => {
       const { w, h } = size.current;
-      if (w > 0) drawTab(ctx, song, frameFn.current(), w, h, theme, now);
+      if (w > 0) drawTab(ctx, score, frameFn.current(), w, h, theme, now);
       raf = requestAnimationFrame(frame);
     };
     raf = requestAnimationFrame(frame);
@@ -49,7 +51,7 @@ export function TabCanvas({ song, getFrame, onScrub }: Props) {
   }, [song]);
 
   const clampBeat = (b: number) => Math.max(0, Math.min(song.length, b));
-  const ppb = () => tabGeometry(size.current.w, size.current.h).ppb;
+  const ppb = () => tabGeometry(size.current.w, size.current.h, score).ppb;
 
   return (
     <canvas

@@ -1,24 +1,29 @@
-import { firstEventAfter, type NoteRef, type Song } from '../../music';
+import { firstEventAfter, type NoteRef } from '../../music';
 import { LABEL_W, tabGeometry, type TabFrame, type TabGeometry, type TabTheme } from './geometry';
+import { drawLane } from './lane';
 import { drawBall, drawChords, drawCountIn, drawLoop, drawPopups } from './overlay';
+import type { TabScore } from './score';
 
 const LABELS = ['Mi', 'Si', 'Sol', 'Ré', 'Lá', 'Mi'];
 
 /**
  * Draws the scrolling tab for one frame. Notes are pills: length = duration, number = fret,
- * color = finger; once judged they take the result color (green hit / dim red miss).
+ * color = finger; once judged they take the result color (green hit / dim red miss). A strum is one block;
+ * struck again without changing, it is drawn plain. Under the strings, the rhythm lane (lane.ts).
  */
-export function drawTab(ctx: CanvasRenderingContext2D, song: Song, f: TabFrame, w: number, h: number, t: TabTheme, now: number) {
-  const g = tabGeometry(w, h);
+export function drawTab(ctx: CanvasRenderingContext2D, score: TabScore, f: TabFrame, w: number, h: number, t: TabTheme, now: number) {
+  const { song } = score;
+  const g = tabGeometry(w, h, score);
   const x = (beat: number) => g.cursorX + (beat - f.pos) * g.ppb;
   const from = f.pos - g.cursorX / g.ppb - 1;
   const to = f.pos + (w - g.cursorX) / g.ppb + 1;
   ctx.clearRect(0, 0, w, h);
   drawLoop(ctx, f, g, t, x, h);
-  drawGrid(ctx, song, g, t, x, from, to);
+  drawGrid(ctx, score, g, t, x, from, to);
   drawStrings(ctx, g, t, w);
-  drawNotes(ctx, song, f, g, t, x, from, to, now);
+  drawNotes(ctx, score, f, g, t, x, from, to, now);
   drawChords(ctx, song, g, t, x, from, to);
+  drawLane(ctx, score, f, g, t, x, from, to);
   drawCursor(ctx, g, t);
   drawBall(ctx, song, f, g, t, now);
   drawPopups(ctx, f, g, x, now);
@@ -26,13 +31,14 @@ export function drawTab(ctx: CanvasRenderingContext2D, song: Song, f: TabFrame, 
   drawLabels(ctx, g, t, h);
 }
 
-function drawGrid(ctx: CanvasRenderingContext2D, song: Song, g: TabGeometry, t: TabTheme, x: (b: number) => number, from: number, to: number) {
+function drawGrid(ctx: CanvasRenderingContext2D, { song, rhythm }: TabScore, g: TabGeometry, t: TabTheme, x: (b: number) => number, from: number, to: number) {
   const yTop = g.y(1);
   const yBot = g.y(6);
   ctx.lineWidth = 1;
   ctx.strokeStyle = t.line;
   ctx.globalAlpha = 0.35;
-  for (let b = Math.max(0, Math.ceil(from)); b <= Math.min(to, song.length); b++) {
+  for (const { beat: b, level } of rhythm.marks) {
+    if (level !== 1 || b < from || b > to) continue;
     ctx.beginPath();
     ctx.moveTo(x(b), yTop);
     ctx.lineTo(x(b), yBot);
@@ -80,9 +86,9 @@ function drawStrings(ctx: CanvasRenderingContext2D, g: TabGeometry, t: TabTheme,
   ctx.globalAlpha = 1;
 }
 
-function drawNotes(ctx: CanvasRenderingContext2D, song: Song, f: TabFrame, g: TabGeometry, t: TabTheme, x: (b: number) => number, from: number, to: number, now: number) {
+function drawNotes(ctx: CanvasRenderingContext2D, { song, repeats }: TabScore, f: TabFrame, g: TabGeometry, t: TabTheme, x: (b: number) => number, from: number, to: number, now: number) {
   const { r } = g;
-  ctx.font = `800 ${Math.round(r * 1.15)}px -apple-system, system-ui, sans-serif`;
+  ctx.font = `800 ${Math.max(12, Math.round(r * 1.15))}px -apple-system, system-ui, sans-serif`;
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
   const pulse = t.calm ? 0 : 0.5 + 0.5 * Math.sin((now / 1000) * Math.PI * 3);
@@ -92,27 +98,38 @@ function drawNotes(ctx: CanvasRenderingContext2D, song: Song, f: TabFrame, g: Ta
     const status = f.status?.[i] ?? 'pending';
     const isTarget = i === f.target;
     const x0 = x(e.beat);
-    const x1 = Math.max(x0 + r * 0.2, x(e.beat + e.dur) - 6);
+    const following = ev[i + 1] ? x(ev[i + 1]!.beat) - r - 4 : Infinity;
+    const x1 = Math.max(x0 + r * 0.5, Math.min(x(e.beat + e.dur * (e.palm ? 0.5 : 1)) - 6, following));
+    const plain = repeats[i]! && !isTarget;
     const fill = (n: NoteRef) => (status === 'hit' ? t.ok : status === 'miss' ? t.bad : t.fingers[n.finger ?? 0] ?? t.muted);
     ctx.globalAlpha = status === 'miss' ? 0.4 : status === 'hit' ? 0.85 : 1;
 
     if (e.notes.length > 1) {
       const ys = e.notes.map((n) => g.y(n.string));
-      ctx.strokeStyle = status === 'pending' ? t.text : fill(e.notes[0]!);
-      ctx.lineWidth = 3;
+      const y0 = Math.min(...ys) - r;
+      const alpha = ctx.globalAlpha;
+      ctx.fillStyle = status === 'pending' ? t.text : fill(e.notes[0]!);
+      ctx.globalAlpha = alpha * (plain ? 0.26 : 0.2);
       ctx.beginPath();
-      ctx.moveTo(x0, Math.min(...ys));
-      ctx.lineTo(x0, Math.max(...ys));
-      ctx.stroke();
+      ctx.roundRect(x0 - r, y0, x1 - x0 + r, Math.max(...ys) + r - y0, r);
+      ctx.fill();
+      ctx.globalAlpha = alpha;
     }
     for (const n of e.notes) {
       const y = g.y(n.string);
+      if (plain) {
+        ctx.fillStyle = fill(n);
+        ctx.beginPath();
+        ctx.arc(x0, y, Math.max(3, r * 0.3), 0, Math.PI * 2);
+        ctx.fill();
+        continue;
+      }
       if (isTarget) {
         ctx.save();
         ctx.shadowColor = t.text;
         ctx.shadowBlur = t.calm ? 0 : 8 + pulse * 14;
       }
-      ctx.fillStyle = fill(n);
+      ctx.fillStyle = e.dead ? t.muted : fill(n);
       ctx.beginPath();
       ctx.roundRect(x0 - r, y - r, x1 - x0 + r, 2 * r, r);
       ctx.fill();
@@ -123,7 +140,7 @@ function drawNotes(ctx: CanvasRenderingContext2D, song: Song, f: TabFrame, g: Ta
         ctx.restore();
       }
       ctx.fillStyle = status === 'miss' ? t.text : t.bg;
-      ctx.fillText(String(n.fret), x0, y + 1);
+      ctx.fillText(e.dead ? '×' : String(n.fret), x0, y + 1);
     }
   }
   ctx.globalAlpha = 1;
@@ -138,7 +155,7 @@ function drawCursor(ctx: CanvasRenderingContext2D, g: TabGeometry, t: TabTheme) 
   ctx.lineWidth = 3;
   ctx.beginPath();
   ctx.moveTo(g.cursorX, g.y(1) - g.r - 4);
-  ctx.lineTo(g.cursorX, g.y(6) + g.r + 4);
+  ctx.lineTo(g.cursorX, g.countY - 10);
   ctx.stroke();
   ctx.restore();
 }

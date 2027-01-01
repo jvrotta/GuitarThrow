@@ -1,5 +1,5 @@
-import { PlayAlongSession, starsFor, type Mode, type Session } from '../../engine';
-import { Button, MicGlyph, Overlay, Stars } from '../kit';
+import { PlayAlongSession, starsFor, type Session, type View } from '../../engine';
+import { Button, MicGlyph, Overlay, PlayGlyph, Stars } from '../kit';
 import type { PitchState } from '../usePitch';
 
 /** Mic not listening: start it from this tap (iOS needs a gesture), or show the error. */
@@ -19,6 +19,38 @@ export function MicOverlay({ p, text }: { p: PitchState; text: string }) {
           <MicGlyph />
           Ligar microfone
         </Button>
+      </div>
+    </Overlay>
+  );
+}
+
+/** Ouvir with the sound closed: after a reload, a call, or the app in the background. */
+export function SoundOverlay({ onStart }: { onStart: () => void }) {
+  return (
+    <Overlay label="Ouvir">
+      <strong>Ouvir a música</strong>
+      <p class="muted">O app toca e mostra as batidas. O microfone fica desligado.</p>
+      <div class="actions">
+        <Button primary onClick={onStart}>
+          <PlayGlyph />
+          Tocar o som
+        </Button>
+      </div>
+    </Overlay>
+  );
+}
+
+/** The app finished playing: now it is the player's turn. */
+export function ListenEnd({ onAgain, onPractice }: { onAgain: () => void; onPractice: () => void }) {
+  return (
+    <Overlay label="Fim da música">
+      <strong>Agora é a sua vez</strong>
+      <div class="actions">
+        <Button primary onClick={onPractice}>
+          <MicGlyph />
+          Praticar no Espera
+        </Button>
+        <Button onClick={onAgain}>Ouvir de novo</Button>
       </div>
     </Overlay>
   );
@@ -46,7 +78,7 @@ interface SummaryProps {
   onBack: () => void;
 }
 
-const MODE_NAME: Record<Mode, string> = { wait: 'Espera', play: 'Play-along' };
+const MODE_NAME: Record<View, string> = { listen: 'Ouvir', wait: 'Espera', play: 'Play-along' };
 
 /** End of song: precision, stars, best streak (Play-along: Perfeito/Bom/errou); repeat, change speed or leave. */
 export function Summary({ session, speed, record, onRepeat, onSpeed, onBack }: SummaryProps) {

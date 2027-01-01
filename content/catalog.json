@@ -106,6 +106,16 @@
     "bars": 6
   },
   {
+    "id": "batida-popular",
+    "kind": "chords",
+    "level": 2,
+    "source": "Exercício original",
+    "title": "Batida: baixo, baixo-cima, cima-baixo-cima",
+    "tempo": 70,
+    "notes": 49,
+    "bars": 9
+  },
+  {
     "id": "rock-boogie-de-la",
     "kind": "song",
     "level": 2,

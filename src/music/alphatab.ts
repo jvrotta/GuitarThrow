@@ -15,12 +15,20 @@ interface AtNote {
   isTieDestination: boolean;
   /** alphaTab Fingers: -2 unknown, -1 none, 0 thumb, 1 index … 4 little. alphaTex {lf 2} = index. */
   leftHandFinger: number;
+  isDead?: boolean;
+  isPalmMute?: boolean;
+  /** 1 = accent, 2 = heavy accent, 3 = tenuto. */
+  accentuated?: number;
 }
 interface AtBeat {
   playbackStart: number;
   playbackDuration: number;
   notes: AtNote[];
   chord?: { name: string } | null;
+  /** 1 = up, 2 = down. */
+  pickStroke?: number;
+  /** 1 = up, 2 = down; 3 and 4 are slow arpeggios, up and down. */
+  brushType?: number;
 }
 interface AtStaff {
   tuning: number[];
@@ -64,7 +72,10 @@ export function scoreToSong(score: AtScore, meta: Omit<SongMeta, 'tempo' | 'titl
         if (b.notes.length && held && Math.abs(held.beat + held.dur - beat) < 1e-3) held.dur += dur;
         continue;
       }
-      const notes: NoteRef[] = played
+      // In a chord, a dead string is just not heard; an event of dead strings only is a percussive hit.
+      const dead = played.every((n) => n.isDead);
+      const sounding = dead ? played : played.filter((n) => !n.isDead);
+      const notes: NoteRef[] = sounding
         .map((n) => {
           // Scores without tablature (MusicXML from notation apps) have no string/fret: place the note.
           const pos = strings === 6 && n.string >= 1 && n.fret >= 0 ? { string: strings - n.string + 1, fret: n.fret } : placeNote(n.realValue, tuning);
@@ -74,7 +85,17 @@ export function scoreToSong(score: AtScore, meta: Omit<SongMeta, 'tempo' | 'titl
         .sort((a, c) => a.string - c.string);
       if (notes.length === 0) continue;
       const chord = b.chord?.name;
-      events.push({ beat, dur, notes, ...(chord ? { chord } : {}) });
+      const way = b.pickStroke || b.brushType;
+      events.push({
+        beat,
+        dur,
+        notes,
+        ...(chord ? { chord } : {}),
+        ...(way ? { stroke: way % 2 ? 'up' : 'down' } : {}),
+        ...(sounding.some((n) => n.accentuated === 1 || n.accentuated === 2) ? { accent: true } : {}),
+        ...(!dead && sounding.every((n) => n.isPalmMute) ? { palm: true } : {}),
+        ...(dead ? { dead: true } : {}),
+      });
     }
   }
   events.sort((a, b) => a.beat - b.beat);

@@ -61,7 +61,7 @@ const songs = readdirSync(SRC)
 
 for (const s of songs) writeFileSync(join(OUT, `${s.id}.json`), JSON.stringify(s));
 const catalog = songs
-  .map(({ events, bars, timeSig, tuning, length, ...meta }) => ({ ...meta, notes: events.length, bars: bars.length }))
+  .map(({ events, bars, timeSig, tuning, length, tempos, meters, ...meta }) => ({ ...meta, notes: events.length, bars: bars.length }))
   .sort((a, b) => a.level - b.level || a.title.localeCompare(b.title, 'pt'));
 writeFileSync('content/catalog.json', JSON.stringify(catalog, null, 2) + '\n');
 console.log(`${songs.length} músicas → ${OUT}/, content/catalog.json`);

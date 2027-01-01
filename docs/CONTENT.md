@@ -40,6 +40,11 @@ Para saber o que já existe, leia o **catálogo**, não os `.tex`. O id é o nom
 
 - Nome de acorde (opcional): efeito de batida **depois da duração**: `(0.6 2.5).4{ch "E5"}`, `0.5.8{ch "Am"}`.
 
+- **Ritmo** (opcional; aparece na faixa embaixo da tab e no Ouvir). Depois da duração: `{sd}` batida para baixo, `{su}` para cima
+  (`{bd}`/`{bu}` também servem). Junto com a cifra: `(0.6 2.5).8{sd ch "E5"}`. Sem anotação o app deduz: no tempo ↓, entre os
+  tempos ↑ — só anote quando for diferente ou para deixar a batida explícita.
+  Na nota: `0.6{ac}` acento, `0.6{pm}` abafado (palm mute), `x.5` corda morta (aparece e soa, mas não é julgada).
+
 ## O que o juiz consegue avaliar (escrever para ele)
 
 - Cada nota precisa de **ataque próprio** (palhetada): sem hammer-on, pull-off, slide nem bend.

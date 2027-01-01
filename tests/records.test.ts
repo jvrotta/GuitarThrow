@@ -144,11 +144,11 @@ describe('tempo and meter changes', () => {
     expect([5, 6, 7, 8, 9, 11].map((b) => (s.seek(8), s.beatInBar(b)))).toEqual([0, 1, 2, 0, 1, 0]);
   });
 
-  it('clicks fall on the beats of each bar, also in bars of 3.5 beats', () => {
+  it('clicks count every eighth of 7/8, in bars of 3.5 beats', () => {
     const odd = new PlayAlongSession({ ...song, timeSig: [7, 8], bars: [0, 3.5], length: 7 });
     const clicks: number[] = [];
     for (let b = odd.nextClick(-3.5); b < 7; b = odd.nextClick(b + 1e-3)) clicks.push(Math.round(b * 10) / 10);
-    expect(clicks).toEqual([-3.5, -2.5, -1.5, -0.5, 0, 1, 2, 3, 3.5, 4.5, 5.5, 6.5]);
+    expect(clicks).toEqual(Array.from({ length: 21 }, (_, i) => i / 2 - 3.5)); // one per eighth, 7 per bar
     expect(odd.until(0)).toBeCloseTo(3.5);
   });
 

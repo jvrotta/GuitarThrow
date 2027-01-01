@@ -12,6 +12,11 @@ const BARS = [
   { value: 1, text: '1 compasso' },
   { value: 2, text: '2 compassos' },
 ] as const;
+export const CLICKS = [
+  { value: 1, text: 'Tempo' },
+  { value: 2, text: 'Colcheia' },
+  { value: 3, text: 'Tercina' },
+] as const;
 const KEYS = [
   ['Espaço', 'pausar e continuar'],
   ['← →', 'compasso anterior e seguinte'],
@@ -39,8 +44,11 @@ export function SettingsPage({ settings: s, onChange, onCalibrate }: Props) {
       </Group>
 
       <Group title="Metrônomo">
-        <Row as="label" title="Clique durante a música" hint="No Play-along. A contagem inicial sempre tem clique.">
+        <Row as="label" title="Clique durante a música" hint="No Ouvir e no Play-along. A contagem inicial sempre tem clique.">
           <input type="checkbox" class="switch" checked={s.metronome} onChange={(e) => set({ metronome: e.currentTarget.checked })} />
+        </Row>
+        <Row stack title="Divisão do clique" hint="Cliques mais fracos entre os tempos. Em 6/8, marca as seis colcheias.">
+          <Segmented label="Divisão do clique" value={s.subdivision} options={CLICKS} onChange={(subdivision) => set({ subdivision })} />
         </Row>
         <Row as="label" title="Volume do clique" hint={s.clickVolume === 0 ? 'Mudo' : `${Math.round(s.clickVolume * 100)}%`}>
           <input type="range" min={0} max={1} step={0.1} value={s.clickVolume} onInput={(e) => set({ clickVolume: Number(e.currentTarget.value) })} />
