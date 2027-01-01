@@ -15,7 +15,7 @@
  */
 export { startPitchSession, type PitchSession } from './session';
 export { Opener } from './opener';
-export { MicError, type MicInfo, type MicErrorKind } from './mic';
+export { deniedHelp, MicError, type MicInfo, type MicErrorKind } from './mic';
 export { FrameAnalyzer, MedianSmoother, DEFAULT_ANALYZER, rms, type PitchFrame, type AnalyzerOptions } from './analyzer';
 export { Guitar, type Strike } from './guitar';
 export { closeOutput, openOutput } from './output';

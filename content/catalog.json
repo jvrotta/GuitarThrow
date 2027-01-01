@@ -1,26 +1,5 @@
 [
   {
-    "id": "acordes-em-am",
-    "kind": "chords",
-    "level": 1,
-    "source": "Exercício original",
-    "title": "Acordes: Mi menor e Lá menor",
-    "tempo": 60,
-    "notes": 9,
-    "bars": 7
-  },
-  {
-    "id": "brilha-brilha-estrelinha",
-    "kind": "song",
-    "level": 1,
-    "source": "Tradicional (melodia francesa do séc. XVIII, domínio público) — arranjo original",
-    "title": "Brilha, Brilha, Estrelinha",
-    "tempo": 90,
-    "genre": "tradicional",
-    "notes": 42,
-    "bars": 12
-  },
-  {
     "id": "cordas-soltas",
     "kind": "exercise",
     "level": 1,
@@ -41,6 +20,39 @@
     "bars": 6
   },
   {
+    "id": "brilha-brilha-estrelinha",
+    "kind": "song",
+    "level": 1,
+    "source": "Tradicional (melodia francesa do séc. XVIII, domínio público) — arranjo original",
+    "title": "Brilha, Brilha, Estrelinha",
+    "tempo": 90,
+    "genre": "tradicional",
+    "notes": 42,
+    "bars": 12
+  },
+  {
+    "id": "ode-a-alegria",
+    "kind": "song",
+    "level": 2,
+    "source": "Beethoven, 9ª Sinfonia (domínio público) — arranjo original da melodia",
+    "title": "Ode à Alegria",
+    "tempo": 100,
+    "genre": "tradicional",
+    "notes": 62,
+    "bars": 16
+  },
+  {
+    "id": "when-the-saints",
+    "kind": "song",
+    "level": 1,
+    "source": "Spiritual tradicional (domínio público) — arranjo original",
+    "title": "When the Saints Go Marching In",
+    "tempo": 110,
+    "genre": "tradicional",
+    "notes": 32,
+    "bars": 16
+  },
+  {
     "id": "parabens-pra-voce",
     "kind": "song",
     "level": 1,
@@ -52,14 +64,66 @@
     "bars": 9
   },
   {
-    "id": "metal-peso-na-sexta",
+    "id": "jingle-bells",
+    "kind": "song",
+    "level": 2,
+    "source": "James Lord Pierpont, 1857 (domínio público) — arranjo original",
+    "title": "Jingle Bells",
+    "tempo": 110,
+    "genre": "tradicional",
+    "notes": 97,
+    "bars": 32
+  },
+  {
+    "id": "acordes-em-am",
+    "kind": "chords",
+    "level": 1,
+    "source": "Exercício original",
+    "title": "Acordes: Mi menor e Lá menor",
+    "tempo": 60,
+    "notes": 9,
+    "bars": 7
+  },
+  {
+    "id": "acordes-sol-do-re",
+    "kind": "chords",
+    "level": 2,
+    "source": "Exercício original",
+    "title": "Acordes: Sol, Dó e Ré",
+    "tempo": 60,
+    "notes": 8,
+    "bars": 6
+  },
+  {
+    "id": "escala-do-maior",
+    "kind": "exercise",
+    "level": 2,
+    "source": "Exercício original",
+    "title": "Escala de Dó maior",
+    "tempo": 70,
+    "notes": 15,
+    "bars": 4
+  },
+  {
+    "id": "noite-feliz",
+    "kind": "song",
+    "level": 2,
+    "source": "Franz Gruber, 1818 (domínio público) — arranjo original",
+    "title": "Noite Feliz",
+    "tempo": 80,
+    "genre": "tradicional",
+    "notes": 46,
+    "bars": 23
+  },
+  {
+    "id": "rock-primeiro-riff",
     "kind": "song",
     "level": 1,
-    "source": "Composição original (estilo heavy metal)",
-    "title": "Peso na Sexta",
+    "source": "Composição original (estilo rock)",
+    "title": "Primeiro Riff",
     "tempo": 80,
-    "genre": "metal",
-    "notes": 43,
+    "genre": "rock",
+    "notes": 30,
     "bars": 8
   },
   {
@@ -74,36 +138,15 @@
     "bars": 7
   },
   {
-    "id": "rock-primeiro-riff",
+    "id": "metal-peso-na-sexta",
     "kind": "song",
     "level": 1,
-    "source": "Composição original (estilo rock)",
-    "title": "Primeiro Riff",
+    "source": "Composição original (estilo heavy metal)",
+    "title": "Peso na Sexta",
     "tempo": 80,
-    "genre": "rock",
-    "notes": 30,
+    "genre": "metal",
+    "notes": 43,
     "bars": 8
-  },
-  {
-    "id": "when-the-saints",
-    "kind": "song",
-    "level": 1,
-    "source": "Spiritual tradicional (domínio público) — arranjo original",
-    "title": "When the Saints Go Marching In",
-    "tempo": 110,
-    "genre": "tradicional",
-    "notes": 32,
-    "bars": 16
-  },
-  {
-    "id": "acordes-sol-do-re",
-    "kind": "chords",
-    "level": 2,
-    "source": "Exercício original",
-    "title": "Acordes: Sol, Dó e Ré",
-    "tempo": 60,
-    "notes": 8,
-    "bars": 6
   },
   {
     "id": "batida-popular",
@@ -114,38 +157,6 @@
     "tempo": 70,
     "notes": 49,
     "bars": 9
-  },
-  {
-    "id": "rock-boogie-de-la",
-    "kind": "song",
-    "level": 2,
-    "source": "Composição original (estilo rock clássico)",
-    "title": "Boogie de Lá",
-    "tempo": 100,
-    "genre": "rock",
-    "notes": 97,
-    "bars": 13
-  },
-  {
-    "id": "escala-do-maior",
-    "kind": "exercise",
-    "level": 2,
-    "source": "Exercício original",
-    "title": "Escala de Dó maior",
-    "tempo": 70,
-    "notes": 15,
-    "bars": 4
-  },
-  {
-    "id": "metal-galope",
-    "kind": "song",
-    "level": 2,
-    "source": "Composição original (estilo heavy metal)",
-    "title": "Galope",
-    "tempo": 70,
-    "genre": "metal",
-    "notes": 49,
-    "bars": 7
   },
   {
     "id": "rock-garagem",
@@ -159,59 +170,26 @@
     "bars": 8
   },
   {
-    "id": "jingle-bells",
+    "id": "rock-boogie-de-la",
     "kind": "song",
     "level": 2,
-    "source": "James Lord Pierpont, 1857 (domínio público) — arranjo original",
-    "title": "Jingle Bells",
-    "tempo": 110,
-    "genre": "tradicional",
-    "notes": 97,
-    "bars": 32
-  },
-  {
-    "id": "noite-feliz",
-    "kind": "song",
-    "level": 2,
-    "source": "Franz Gruber, 1818 (domínio público) — arranjo original",
-    "title": "Noite Feliz",
-    "tempo": 80,
-    "genre": "tradicional",
-    "notes": 46,
-    "bars": 23
-  },
-  {
-    "id": "ode-a-alegria",
-    "kind": "song",
-    "level": 2,
-    "source": "Beethoven, 9ª Sinfonia (domínio público) — arranjo original da melodia",
-    "title": "Ode à Alegria",
+    "source": "Composição original (estilo rock clássico)",
+    "title": "Boogie de Lá",
     "tempo": 100,
-    "genre": "tradicional",
-    "notes": 62,
-    "bars": 16
+    "genre": "rock",
+    "notes": 97,
+    "bars": 13
   },
   {
-    "id": "metal-balada-limpa",
+    "id": "metal-galope",
     "kind": "song",
-    "level": 3,
-    "source": "Composição original (estilo balada de metal)",
-    "title": "Balada Limpa",
+    "level": 2,
+    "source": "Composição original (estilo heavy metal)",
+    "title": "Galope",
     "tempo": 70,
     "genre": "metal",
-    "notes": 57,
-    "bars": 8
-  },
-  {
-    "id": "rock-estrada",
-    "kind": "song",
-    "level": 3,
-    "source": "Composição original (estilo rock)",
-    "title": "Estrada",
-    "tempo": 95,
-    "genre": "rock",
-    "notes": 41,
-    "bars": 8
+    "notes": 49,
+    "bars": 7
   },
   {
     "id": "greensleeves",
@@ -223,6 +201,27 @@
     "genre": "tradicional",
     "notes": 70,
     "bars": 31
+  },
+  {
+    "id": "acordes-ritmo-am-c-g-d",
+    "kind": "chords",
+    "level": 3,
+    "source": "Exercício original",
+    "title": "Ritmo: Lá menor, Dó, Sol, Ré",
+    "tempo": 70,
+    "notes": 17,
+    "bars": 5
+  },
+  {
+    "id": "rock-estrada",
+    "kind": "song",
+    "level": 3,
+    "source": "Composição original (estilo rock)",
+    "title": "Estrada",
+    "tempo": 95,
+    "genre": "rock",
+    "notes": 41,
+    "bars": 8
   },
   {
     "id": "rock-hino-de-arena",
@@ -247,14 +246,15 @@
     "bars": 8
   },
   {
-    "id": "acordes-ritmo-am-c-g-d",
-    "kind": "chords",
+    "id": "metal-balada-limpa",
+    "kind": "song",
     "level": 3,
-    "source": "Exercício original",
-    "title": "Ritmo: Lá menor, Dó, Sol, Ré",
+    "source": "Composição original (estilo balada de metal)",
+    "title": "Balada Limpa",
     "tempo": 70,
-    "notes": 17,
-    "bars": 5
+    "genre": "metal",
+    "notes": 57,
+    "bars": 8
   },
   {
     "id": "metal-tritono",

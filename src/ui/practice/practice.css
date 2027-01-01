@@ -34,6 +34,8 @@
 .minimap { position: relative; flex: 1; min-width: 80px; height: var(--tap); border-radius: var(--r-item); background: var(--surface); touch-action: none; overflow: hidden; cursor: pointer; }
 .minimap svg { position: absolute; inset: 4px 0; width: 100%; height: calc(100% - 8px); pointer-events: none; }
 .minimap-head { position: absolute; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: var(--accent); pointer-events: none; }
+.minimap-mark { position: absolute; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: var(--text); pointer-events: none; }
+.minimap-tip { position: absolute; inset: 0; display: grid; place-items: center; background: rgba(22, 22, 24, 0.72); font-size: 13px; font-weight: 650; pointer-events: none; }
 .bar-speed { display: none; }
 
 .legend { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }

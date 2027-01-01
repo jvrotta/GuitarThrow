@@ -4,10 +4,11 @@ interface Keys {
   onPause: () => void;
   onBar: (dir: -1 | 1) => void;
   onLoop: () => void;
+  onSkip: () => void;
   onMetronome: () => void;
 }
 
-/** Computer keys during the practice: space, ← →, L, M. Off while a panel or message is open. */
+/** Computer keys during the practice: space, ← →, L, P, M. Off while a panel or message is open. */
 export function useKeys(active: boolean, keys: Keys) {
   const live = useRef(keys);
   live.current = keys;
@@ -22,6 +23,7 @@ export function useKeys(active: boolean, keys: Keys) {
       else if (e.key === 'ArrowLeft') k.onBar(-1);
       else if (e.key === 'ArrowRight') k.onBar(1);
       else if (e.key.toLowerCase() === 'l') !e.repeat && k.onLoop();
+      else if (e.key.toLowerCase() === 'p') !e.repeat && k.onSkip();
       else if (e.key.toLowerCase() === 'm') !e.repeat && k.onMetronome();
       else return;
       e.preventDefault();

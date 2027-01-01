@@ -35,3 +35,10 @@
   .nav button.on { background: var(--tint); }
   .nav button:hover:not(.on) { background: var(--glass); color: var(--text); }
 }
+
+/* New version ready: over the page, above the tab bar. */
+.update {
+  position: fixed; z-index: 30; left: 50%; bottom: calc(var(--nav-bottom) + var(--bottom) + 12px); transform: translateX(-50%);
+  min-height: var(--tap); padding: 0 20px; border: 1px solid var(--tint-edge); border-radius: var(--r-pill);
+  background: var(--surface-2); color: var(--accent); font-weight: 700; white-space: nowrap; box-shadow: 0 8px 24px #0008;
+}

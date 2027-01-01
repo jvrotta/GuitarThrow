@@ -6,6 +6,8 @@ import { prepareTab } from './score';
 
 interface Props {
   song: Song;
+  /** What is on it, in words. */
+  label: string;
   /** Polled every animation frame. */
   getFrame: () => TabFrame;
   /** Drag to scrub: called with the new position in beats. */
@@ -16,7 +18,7 @@ interface Props {
 const DRAG_PX = 8;
 
 /** HiDPI canvas that redraws the scrolling tab every frame. */
-export function TabCanvas({ song, getFrame, onScrub }: Props) {
+export function TabCanvas({ song, label, getFrame, onScrub }: Props) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const size = useRef({ w: 0, h: 0 });
   const drag = useRef<{ x: number; pos: number; moved: boolean } | null>(null);
@@ -57,6 +59,8 @@ export function TabCanvas({ song, getFrame, onScrub }: Props) {
     <canvas
       ref={canvas}
       class="tab-canvas"
+      role="img"
+      aria-label={label}
       onPointerDown={(e) => {
         if (!onScrub) return;
         (e.target as HTMLElement).setPointerCapture(e.pointerId);

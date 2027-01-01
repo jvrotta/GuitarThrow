@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
-import { IN_TUNE_CENTS as IN_TUNE, readTuning, stringLabels, type TuningReading } from '../music';
+import { Guitar } from '../audio';
+import { IN_TUNE_CENTS as IN_TUNE, readTuning, STANDARD_TUNING, stringLabels, type TuningReading } from '../music';
 import { DebugPanel } from './DebugPanel';
-import { ChartGlyph, IconButton, Pill, Screen, Sheet } from './kit';
+import { ChartGlyph, IconButton, Pill, Screen, Sheet, SpeakerGlyph } from './kit';
 import { MicOverlay } from './practice/Overlays';
 import { Gauge } from './tuner/Gauge';
 import { Headstock } from './tuner/Headstock';
@@ -13,6 +14,8 @@ const HOLD_MS = 1500;
 const CONFIRM_MS = 400;
 /** Exponential smoothing of the needle (per animation frame). */
 const EMA = 0.35;
+/** The reference note sounds this long (s); the mic is not read meanwhile, or the app would tune itself. */
+const REFERENCE = 2.2;
 
 const LABELS = stringLabels();
 
@@ -23,8 +26,11 @@ export function Tuner({ p }: { p: PitchState }) {
   const last = useRef<{ r: TuningReading; at: number } | null>(null);
   const inTuneSince = useRef<{ string: number; at: number } | null>(null);
 
+  const quietUntil = useRef(0);
+  const guitar = useRef<{ ctx: AudioContext; g: Guitar } | null>(null);
+
   const now = performance.now();
-  const live = p.freq !== null ? readTuning(p.freq, locked) : null;
+  const live = p.freq !== null && now > quietUntil.current ? readTuning(p.freq, locked) : null;
   if (live) {
     const prev = last.current?.r;
     const cents = prev && prev.string === live.string ? prev.cents + EMA * (live.cents - prev.cents) : live.cents;
@@ -45,6 +51,13 @@ export function Tuner({ p }: { p: PitchState }) {
   });
 
   const target = shown?.string ?? locked;
+  const reference = locked ?? last.current?.r.string ?? 6;
+  const playReference = () => {
+    if (!p.ctx) return;
+    if (guitar.current?.ctx !== p.ctx) guitar.current = { ctx: p.ctx, g: new Guitar(p.ctx) };
+    quietUntil.current = performance.now() + (REFERENCE + 0.5) * 1000;
+    guitar.current.g.strike(p.ctx.currentTime + 0.05, { notes: [{ string: reference, midi: STANDARD_TUNING[6 - reference]! }], hold: REFERENCE, stroke: 'down' });
+  };
 
   return (
     <Screen
@@ -67,6 +80,10 @@ export function Tuner({ p }: { p: PitchState }) {
           <div class={`verdict ${shown ? (ok ? 'ok' : Math.abs(shown.cents) > 25 ? 'far' : 'near') : 'muted'}`}>
             {verdict(shown, locked)}
           </div>
+          <Pill label={`Ouvir a nota certa da ${reference}ª corda`} onClick={playReference}>
+            <SpeakerGlyph />
+            Ouvir a {reference}ª corda
+          </Pill>
         </section>
 
         <section class="t-head">

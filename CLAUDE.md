@@ -8,7 +8,7 @@ em dois modos: **Espera** (só avança ao acertar) e **Play-along** (no andament
 
 ## Estado atual
 
-Marco atual: **Fases 1 (base confiável), 2 (um só sistema visual), 3 (ver e ouvir o ritmo) e 4 (juiz de ritmo) do `docs/PLAN.md` prontas em código; aguardando o teste completo no iPhone e 3 gravações do violão para fechar a Fase 4**. Próxima: Fase 5 (conteúdo com ritmo), após o ok do usuário. No ar: https://jvrotta.github.io/GuitarThrow/
+Marco atual: **Fases 1 a 5 do `docs/PLAN.md` prontas em código; aguardando o teste completo no iPhone e 3 gravações do violão para fechar a Fase 4**. Plano completo (fases 6 a 9) aprovado; próxima: Fase 6 (som de nylon e tela de prática). No ar: https://jvrotta.github.io/GuitarThrow/
 
 ## Mapa — "preciso de X → abro Y"
 
@@ -19,6 +19,7 @@ Marco atual: **Fases 1 (base confiável), 2 (um só sistema visual), 3 (ver e ou
 | Arquitetura, riscos técnicos, decisões e o porquê delas | `docs/DESIGN.md` |
 | Formato das músicas e regras de conteúdo | `docs/CONTENT.md` |
 | Lista de músicas existentes (sem abrir cada uma) | `content/catalog.json` (gerado) |
+| Ordem de estudo (ordem da lista em Músicas) | `content/order.json` |
 | Fonte de uma música / JSON gerado | `content/songs/<id>.tex` / `content/build/<id>.json` |
 | Microfone, pitch, ataque, juiz (notas e acordes, espectral) | `src/audio/index.ts` (juiz: `judge.ts`, `options.ts`, `harmonic.ts`, `chord.ts`; batida repetida: `restrike.ts`, `repeat.ts`; worklet: `public/capture.worklet.js`) |
 | Modelo da música, nota↔MIDI↔corda/traste, importadores (texto, GP/MusicXML) | `src/music/index.ts` (`texttab.ts`, `import.ts`, `alphatab.ts`, `repeats.ts`, `tempo.ts`) |

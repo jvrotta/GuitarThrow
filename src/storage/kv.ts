@@ -33,6 +33,14 @@ export async function get<T>(key: string): Promise<T | undefined> {
   return run<T>('readonly', (s) => s.get(key) as IDBRequest<T>);
 }
 
+let kept = false;
+/** Asks the system not to clear the data when space runs short. Once, and only when there is something to lose. */
+export async function keepStorage(): Promise<void> {
+  if (kept || typeof navigator === 'undefined' || !navigator.storage?.persist) return;
+  kept = true;
+  await navigator.storage.persist().catch(() => false);
+}
+
 export async function set(key: string, value: unknown): Promise<void> {
   if (!(await open())) return void mem.set(key, structuredClone(value));
   await run('readwrite', (s) => s.put(value, key));

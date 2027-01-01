@@ -1,5 +1,6 @@
 import { PlayAlongSession, starsFor, type Session, type View } from '../../engine';
 import { Button, MicGlyph, Overlay, PlayGlyph, Stars } from '../kit';
+import { stepSpeed } from '../speeds';
 import type { PitchState } from '../usePitch';
 
 /** Mic not listening: start it from this tap (iOS needs a gesture), or show the error. */
@@ -58,7 +59,7 @@ export function ListenEnd({ onAgain, onPractice }: { onAgain: () => void; onPrac
 
 export function PausedOverlay({ onResume, onRestart }: { onResume: () => void; onRestart: () => void }) {
   return (
-    <Overlay label="Pausado">
+    <Overlay label="Pausado" onClose={onResume}>
       <strong>Pausado</strong>
       <div class="actions">
         <Button primary onClick={onResume}>Continuar</Button>
@@ -83,8 +84,8 @@ const MODE_NAME: Record<View, string> = { listen: 'Ouvir', wait: 'Espera', play:
 /** End of song: precision, stars, best streak (Play-along: Perfeito/Bom/errou); repeat, change speed or leave. */
 export function Summary({ session, speed, record, onRepeat, onSpeed, onBack }: SummaryProps) {
   const acc = session.accuracy;
-  const slower = Math.max(0.5, speed - 0.25);
-  const faster = Math.min(1, speed + 0.25);
+  const slower = stepSpeed(speed, -1);
+  const faster = stepSpeed(speed, 1);
   const t = session instanceof PlayAlongSession ? session.timing : null;
   const count = (k: string) => t?.filter((x) => x === k).length ?? 0;
   const misses = session.status.filter((x) => x === 'miss').length;
@@ -101,8 +102,8 @@ export function Summary({ session, speed, record, onRepeat, onSpeed, onBack }: S
       </span>
       <div class="actions">
         <Button primary onClick={onRepeat}>Repetir</Button>
-        {speed > 0.5 && <Button onClick={() => onSpeed(slower)}>Mais lento</Button>}
-        {speed < 1 && <Button onClick={() => onSpeed(faster)}>Mais rápido</Button>}
+        {slower !== null && <Button onClick={() => onSpeed(slower)}>Mais lento</Button>}
+        {faster !== null && <Button onClick={() => onSpeed(faster)}>Mais rápido</Button>}
         <Button onClick={onBack}>Voltar</Button>
       </div>
     </Overlay>

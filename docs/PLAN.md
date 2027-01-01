@@ -1,6 +1,6 @@
 # Plano de melhoria do GuitarThrow (revisão de 2027-01-01)
 
-> Resultado da revisão completa do sistema. Estado: **Fases 1 e 2 implementadas** (falta conferir no iPhone); 3 a 7 propostas.
+> Resultado da revisão completa do sistema. Estado: **Fases 1 a 5 implementadas** (falta conferir no iPhone); 6 a 9 aprovadas, em andamento.
 > Os achados da seção 2 são os da revisão, antes das correções.
 > Cada fase é um marco: termina testada, publicável e útil sozinha. O `ROADMAP.md` aponta a fase atual.
 
@@ -169,34 +169,45 @@ uma fase previsível, e a corda tocada de novo recomeça em outra. Ver DESIGN §
 **Risco:** o violão real pode se comportar diferente do sintético. Plano B: nas repetições julgar só o tempo do ataque,
 com o metrônomo em fones ou só visual.
 
-### Fase 5 — Conteúdo com ritmo e músicas inteiras
+> **Fases 5 a 9: plano completo aprovado pelo usuário em 2027-01-01** (substitui as antigas 5 a 7). Centro: dedilhado no
+> violão de nylon, com melodias, músicas completas e riffs para variar. Nada fica trancado; a ordem é só sugerida.
 
-- [ ] **Estante Ritmo**, em ordem de dificuldade: semínimas para baixo; ↓↑ em colcheias; a batida pop ↓ ↓↑ ↑↓↑; valsa em
-      3/4 (baixo e batida); shuffle; rock em colcheias abafadas; 6/8; baião. Cada uma começa com um acorde e depois troca.
-- [ ] **Acompanhamento** para as 8 tradicionais que hoje só têm melodia: escolher "Melodia" ou "Batida" na tela da música.
-- [ ] **Rock e metal maiores:** as peças duram de 15 a 31 s. Passam a ter introdução, riff, refrão e solo (32 compassos ou
-      mais), com as partes marcadas para estudar uma de cada vez.
-- [ ] **Novas de domínio público**, com melodia e batida: House of the Rising Sun, Amazing Grace, Oh! Susanna,
-      Scarborough Fair, Ciranda Cirandinha, Peixe Vivo. A origem de cada uma é conferida antes de entrar.
-- [ ] Músicas de bandas continuam entrando só pelo arquivo do usuário (ver `CONTENT.md`).
+### Fase 5 — Ajustes rápidos (feita em 2027-01-01)
 
-**Pronto quando:** toda peça passa no teste de execução e cada nível tem pelo menos uma de ritmo.
+- [x] Espera travado (3 erros ou 8 s na mesma nota): aviso "confira a afinação" e botão **Pular** (conta como erro).
+- [x] Mini-mapa protegido: um toque só marca o compasso; pula no segundo toque ou arrastando.
+- [x] Microfone negado: a mensagem diz o caminho nos Ajustes do iPhone.
+- [x] Velocidades de 50 a 100 % de 10 em 10.
+- [x] Afinador: ouvir a nota certa da corda (o microfone não é lido enquanto ela soa).
+- [x] Pedido de armazenamento permanente quando há o que perder; aviso "Nova versão · toque para atualizar".
+- [x] Músicas na ordem de estudo (`content/order.json`), não alfabética.
+- [x] Foco e Esc nas folhas e avisos, tab descrita em palavras, zoom liberado.
+- [ ] Ajuste de atraso do fone Bluetooth: só se o usuário usar um.
 
-### Fase 6 — Evolução do aluno
+### Fase 6 — Som de nylon e tela de prática
 
-- [ ] Resumo que ensina: "você adianta 40 ms em média", "compassos 5 e 6 são os mais difíceis", com um botão para repetir
-      só esse trecho.
-- [ ] Treino progressivo: repete o trecho e sobe a velocidade sozinho a cada acerto (50 → 60 → … → 100 %).
-- [ ] Histórico por música e minutos praticados por dia.
-- [ ] "Próximo passo" no Início: sugere a peça seguinte do nível.
-- [ ] Afinador com outras afinações (Ré grave, meio tom abaixo) e aviso quando a música pede uma delas.
+- [ ] Som novo de corda de nylon; notas do acorde continuam soando; volume do violão separado do clique; pequena variação
+      a cada toque; batida para cima só nas cordas agudas.
+- [ ] Dedos da mão direita (p, i, m, a) na tab.
+- [ ] Linha do "agora" mais à esquerda em pé; faixa de ritmo maior nas peças de batida; opção "letras grandes".
+- [ ] Capas com o símbolo do que a peça treina; capa baixa e "o que você treina aqui" na tela da música.
+- [ ] Cor do dedo 3 longe do laranja; menos brilho; tab só redesenhada quando algo muda.
 
-### Fase 7 — Importação e sincronização
+### Fase 7 — Trilha até a primeira música dedilhada
 
-- [ ] Escolher a faixa, o artista e o nível ao importar; partes da música a partir do arquivo; estante "Minhas músicas".
-- [ ] Sincronizar PC e celular, com o celular guardando só o índice e baixando a música ao abrir.
-      **Decisão do usuário pendente:** repositório privado no GitHub (recomendado) ou Dropbox.
-- [ ] Exportar e restaurar uma cópia de segurança em arquivo.
+- [ ] Etapas 0 a 8 com guias curtos (3 a 5 frases e um desenho) e peças novas; primeiro uso em 3 passos.
+
+### Fase 8 — Acervo completo
+
+- [ ] Etapas 9 (riff) e 10 (batida); de 14 para mais de 40 minutos, metade dedilhado; clássicas fáceis, cantigas, acordes
+      que faltam, blues; acompanhamento das tradicionais. Só originais ou domínio público, com a origem conferida.
+
+### Fase 9 — Evolução e ferramentas
+
+- [ ] Resumo com os compassos mais difíceis e botão de repetir; treino progressivo; histórico e minutos; tela de acordes;
+      metrônomo avulso; cópia de segurança em arquivo.
+
+Para depois: outras afinações, escolha de faixa na importação. Descartado: sincronização automática (o arquivo resolve).
 
 ## 4. Regras para todas as fases
 

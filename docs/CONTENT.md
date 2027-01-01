@@ -14,6 +14,7 @@
 `content/songs/<id>.tex` (alphaTex, escrito à mão) → `npm run content` (também roda no `dev`, `build` e `test`)
 → `content/build/<id>.json` (modelo `Song`) + `content/catalog.json` (índice). Os gerados são versionados.
 Para saber o que já existe, leia o **catálogo**, não os `.tex`. O id é o nome do arquivo.
+Toda música entra também em `content/order.json`, na posição em que deve ser estudada (o build falha se faltar).
 
 ## Formato do arquivo (alphaTab 1.9)
 

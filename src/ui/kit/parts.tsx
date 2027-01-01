@@ -32,12 +32,14 @@ interface SegmentedProps<T> {
   onChange: (v: T) => void;
   /** Hug the text instead of filling the line. */
   compact?: boolean;
+  /** Many short options on one line. */
+  dense?: boolean;
 }
 
 /** Pick one of a few: mode, speed, count-in. */
-export function Segmented<T extends string | number>({ label, value, options, onChange, compact }: SegmentedProps<T>) {
+export function Segmented<T extends string | number>({ label, value, options, onChange, compact, dense }: SegmentedProps<T>) {
   return (
-    <div class={`seg ${compact ? 'compact' : ''}`} role="group" aria-label={label}>
+    <div class={`seg ${compact ? 'compact' : ''} ${dense ? 'dense' : ''}`} role="group" aria-label={label}>
       {options.map((o) => (
         <button key={o.value} class={o.value === value ? 'on' : ''} aria-pressed={o.value === value} onClick={() => onChange(o.value)}>
           {o.text}

@@ -9,6 +9,7 @@ import { scoreToSong } from '../src/music/alphatab.ts';
 alphaTab.Logger.logLevel = alphaTab.LogLevel.None;
 const SRC = 'content/songs';
 const OUT = 'content/build';
+const ORDER = JSON.parse(readFileSync('content/order.json', 'utf8'));
 const META = /^\s*\/\/\s*@(\w+)\s+(.+?)\s*$/;
 
 function fail(file, msg) {
@@ -59,9 +60,11 @@ const songs = readdirSync(SRC)
   .map(parse)
   .filter(Boolean);
 
+for (const s of songs) if (!ORDER.includes(s.id)) fail(`${s.id}.tex`, 'falta em content/order.json (ordem de estudo)');
+for (const id of ORDER) if (!songs.some((s) => s.id === id)) fail('order.json', `não existe ${id}.tex`);
 for (const s of songs) writeFileSync(join(OUT, `${s.id}.json`), JSON.stringify(s));
 const catalog = songs
   .map(({ events, bars, timeSig, tuning, length, tempos, meters, ...meta }) => ({ ...meta, notes: events.length, bars: bars.length }))
-  .sort((a, b) => a.level - b.level || a.title.localeCompare(b.title, 'pt'));
+  .sort((a, b) => ORDER.indexOf(a.id) - ORDER.indexOf(b.id));
 writeFileSync('content/catalog.json', JSON.stringify(catalog, null, 2) + '\n');
 console.log(`${songs.length} músicas → ${OUT}/, content/catalog.json`);

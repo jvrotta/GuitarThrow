@@ -21,6 +21,7 @@ const KEYS = [
   ['Espaço', 'pausar e continuar'],
   ['← →', 'compasso anterior e seguinte'],
   ['L', 'marcar o início e o fim do trecho A–B'],
+  ['P', 'pular a nota, quando o Espera trava'],
   ['M', 'ligar e desligar o clique'],
 ];
 

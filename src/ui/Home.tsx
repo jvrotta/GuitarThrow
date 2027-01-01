@@ -7,6 +7,7 @@ import { Cover } from './menu/Cover';
 import { HeroArt } from './menu/HeroArt';
 import { Brand } from './menu/Nav';
 import { SHELVES } from './menu/shelves';
+import { nearestSpeed } from './speeds';
 
 interface Props {
   /** Same mode and speed as last time. */
@@ -31,7 +32,7 @@ export function Home({ onContinue, onLibrary, onTuner, onCalibrate, onImport }: 
 
   const entry = last ? catalog.find((e) => e.id === last.id) : undefined;
   const shelf = entry ? SHELVES.find((s) => s.has(entry)) : undefined;
-  const speed = last?.speed ?? 1;
+  const speed = nearestSpeed(last?.speed ?? 1);
   const best = last ? progress[last.id]?.[last.mode] : undefined;
 
   return (

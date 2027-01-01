@@ -1,4 +1,4 @@
-import { del, get, keys, set } from './kv';
+import { del, get, keepStorage, keys, set } from './kv';
 
 export type PracticeMode = 'wait' | 'play';
 
@@ -46,6 +46,7 @@ export async function recordRun(r: RunResult): Promise<{ best: Best; improved: b
     ? { accuracy: r.accuracy, stars: r.stars, speed: r.speed, plays: (old?.plays ?? 0) + 1, at }
     : { ...old, plays: old.plays + 1, at };
   await set(`progress:${r.id}`, { ...p, [r.mode]: best });
+  void keepStorage();
   const last = await lastPlayed();
   // Same song: keep the speed chosen on screen (r.speed is the slowest one of the run).
   const speed = last?.id === r.id && last.speed !== undefined ? last.speed : r.speed;

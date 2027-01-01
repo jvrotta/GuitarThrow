@@ -6,9 +6,13 @@ export type PlayOutcome =
   | { kind: 'wrong'; index: number; expected: number[] }
   | { kind: 'ignored' };
 
+/** Wrong tries, or seconds holding, before the app offers to skip a note. */
+const STUCK_TRIES = 3;
+const STUCK_SECONDS = 8;
+
 /**
  * Wait mode: the target is the first pending event; the clock runs at the song tempo but stops on the
- * target until it is played right, so no note is ever skipped. Right/wrong comes from the audio judge
+ * target until it is played right, so no note passes by itself (skip() is the player's choice). Right/wrong comes from the audio judge
  * (hit() / wrong()). Accuracy counts first tries; a target that needed retries ends as `miss`.
  */
 export class WaitSession extends Session {
@@ -16,6 +20,8 @@ export class WaitSession extends Session {
   /** Wrong attempts per event. */
   readonly tries: number[];
   target = 0;
+  /** Seconds the clock has been holding on this target. */
+  private held = 0;
 
   constructor(song: ConstructorParameters<typeof Session>[0], countInBars = 1) {
     super(song, countInBars);
@@ -52,11 +58,18 @@ export class WaitSession extends Session {
     return t !== undefined && this.position >= t.beat;
   }
 
+  /** Trying for a while without getting through: time to offer skip(). */
+  get stuck(): boolean {
+    return this.waiting && (this.tries[this.target]! >= STUCK_TRIES || this.held >= STUCK_SECONDS);
+  }
+
   tick(dt: number): void {
+    if (this.waiting) this.held += dt;
     const next = this.advance(dt);
     const t = this.targetEvent;
     this.position = t ? Math.min(next, Math.max(this.position, t.beat)) : Math.min(next, this.loop?.b ?? this.song.length);
     if (this.wrapLoop()) {
+      this.held = 0;
       this.target = this.playable(this.firstAt(this.loop!.a));
       this.tries.fill(0, this.target, this.end);
     }
@@ -69,6 +82,7 @@ export class WaitSession extends Session {
     const index = this.target;
     const firstTry = this.tries[index] === 0;
     this.judge(index, firstTry);
+    this.held = 0;
     this.target = this.playable(index + 1);
     // Played ahead of the cursor: the cursor jumps to the note, so it follows a player faster than the tempo.
     this.position = Math.max(this.position, t.beat);
@@ -84,8 +98,19 @@ export class WaitSession extends Session {
     return { kind: 'wrong', index: this.target, expected: t.notes.map((n) => n.midi) };
   }
 
+  /** The player gives this one up: it counts as a miss and the song goes on. */
+  skip(): void {
+    const t = this.targetEvent;
+    if (!t) return;
+    this.judge(this.target, false);
+    this.held = 0;
+    this.target = this.playable(this.target + 1);
+    this.position = Math.max(this.position, t.beat);
+  }
+
   override seek(beat: number): void {
     super.seek(beat);
+    this.held = 0;
     this.target = this.playable(this.firstAt(beat));
     this.tries.fill(0, this.target);
     this.start = this.position = Math.min(beat, this.song.events[this.target]?.beat ?? this.song.length);
@@ -93,6 +118,7 @@ export class WaitSession extends Session {
 
   override restart(): void {
     super.restart();
+    this.held = 0;
     this.tries.fill(0);
     this.target = this.playable(this.firstAt(this.loop?.a ?? 0));
   }

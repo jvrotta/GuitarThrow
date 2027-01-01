@@ -28,6 +28,14 @@ export class MicError extends Error {
   }
 }
 
+/** How to give the permission back: the browser does not ask twice. iPads say they are Macs, but have touch. */
+export function deniedHelp(userAgent: string, touchPoints: number): string {
+  const ios = /iPhone|iPad|iPod/.test(userAgent) || (/Macintosh/.test(userAgent) && touchPoints > 1);
+  return ios
+    ? 'O microfone está bloqueado. No iPhone, abra Ajustes › Apps › Safari › Microfone (em versões antigas, Ajustes › Safari › Microfone), escolha Permitir e abra o app de novo.'
+    : 'O microfone está bloqueado. Toque no ícone ao lado do endereço do site, permita o microfone e tente de novo.';
+}
+
 /**
  * Opens the microphone with all voice processing disabled and streams raw chunks.
  * Must be called from a user gesture (iOS only starts audio after a tap).
@@ -51,7 +59,7 @@ export async function openMic(onChunk: (chunk: Float32Array) => void, chunkSize 
   } catch (e) {
     await ctx.close();
     const name = (e as DOMException).name;
-    if (name === 'NotAllowedError') throw new MicError('denied', 'Permissão do microfone negada.');
+    if (name === 'NotAllowedError') throw new MicError('denied', deniedHelp(navigator.userAgent, navigator.maxTouchPoints));
     if (name === 'NotFoundError') throw new MicError('no-device', 'Nenhum microfone encontrado.');
     throw new MicError('unknown', String(e));
   }

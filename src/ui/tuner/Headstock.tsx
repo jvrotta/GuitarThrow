@@ -95,6 +95,13 @@ export function Headstock({ labels, active, activeOk, locked, done, onPick }: Pr
             key={`l${s}`}
             class={`hs-label ${tone(s)} ${locked === s ? 'locked' : ''}`}
             role="button"
+            tabIndex={0}
+            aria-pressed={locked === s}
+            onKeyDown={(e) => {
+              if (e.key !== 'Enter' && e.key !== ' ') return;
+              e.preventDefault();
+              onPick(s);
+            }}
             aria-label={`${s}ª corda ${labels[s - 1]}${locked === s ? ', travada' : ''}`}
             onClick={() => onPick(s)}
           >

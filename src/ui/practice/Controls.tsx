@@ -3,10 +3,10 @@ import type { Song } from '../../music';
 import type { Settings } from '../../storage';
 import { IconButton, OptionsGlyph, PauseGlyph, Pill, PlayGlyph, Row, Segmented, Sheet } from '../kit';
 import { CLICKS } from '../SettingsPage';
+import { SPEEDS } from '../speeds';
 import { Minimap } from './Minimap';
 import type { LoopStep } from './useTransport';
 
-const SPEEDS = [0.5, 0.75, 1].map((value) => ({ value, text: `${value * 100}%` }));
 const FINGERS = ['Indicador', 'Médio', 'Anelar', 'Mínimo'];
 
 interface Props {
@@ -15,6 +15,8 @@ interface Props {
   paused: boolean;
   speed: number;
   loopStep: LoopStep;
+  /** Set while the player is stuck on a note: offers to skip it. */
+  onSkip?: () => void;
   onPause: () => void;
   onSeek: (beat: number) => void;
   onSpeed: (v: number) => void;
@@ -30,16 +32,17 @@ const LOOP_HELP: Record<LoopStep, string> = {
 };
 
 /** Bottom bar: pause, whole-song minimap, A–B loop, options; on a computer the speed is in the bar too. */
-export function Controls({ song, s, paused, speed, loopStep, onPause, onSeek, onSpeed, onLoop, onOptions }: Props) {
+export function Controls({ song, s, paused, speed, loopStep, onSkip, onPause, onSeek, onSpeed, onLoop, onOptions }: Props) {
   return (
     <footer class="controls">
       <IconButton label={paused ? 'Continuar' : 'Pausar'} onClick={onPause}>
         {paused ? <PlayGlyph /> : <PauseGlyph />}
       </IconButton>
       <Minimap song={song} status={[...s.status]} getPos={() => Math.max(s.start, s.position)} loop={s.loop} onSeek={onSeek} />
+      {onSkip && <Pill on label="Pular esta nota" onClick={onSkip}>Pular</Pill>}
       <Pill on={loopStep !== 'off'} label={LOOP_HELP[loopStep]} onClick={onLoop}>{LOOP_LABEL[loopStep]}</Pill>
       <span class="bar-speed">
-        <Segmented compact label="Velocidade" value={speed} options={SPEEDS} onChange={onSpeed} />
+        <Segmented compact dense label="Velocidade" value={speed} options={SPEEDS} onChange={onSpeed} />
       </span>
       <IconButton label="Opções" onClick={onOptions}>
         <OptionsGlyph />
@@ -62,7 +65,7 @@ export function Options({ speed, onSpeed, settings, onSettings, onRestart, onClo
   return (
     <Sheet title="Opções" onClose={onClose}>
       <Row stack title="Velocidade">
-        <Segmented label="Velocidade" value={speed} options={SPEEDS} onChange={onSpeed} />
+        <Segmented dense label="Velocidade" value={speed} options={SPEEDS} onChange={onSpeed} />
       </Row>
       <Row as="label" title="Clique durante a música" hint="No Ouvir e no Play-along.">
         <input type="checkbox" class="switch" checked={settings.metronome} onChange={(e) => onSettings({ ...settings, metronome: e.currentTarget.checked })} />

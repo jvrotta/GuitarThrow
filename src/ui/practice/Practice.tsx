@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'preact/hooks';
 import { ListenSession, PlayAlongSession, starsFor, WaitSession, type Session, type View } from '../../engine';
-import { firstEventAfter, type Song } from '../../music';
+import { describeEvent, firstEventAfter, type Song } from '../../music';
 import { recordRun, touchSong, type Settings } from '../../storage';
 import { openSong } from '../openSong';
 import { TabCanvas } from '../tab/TabCanvas';
@@ -16,6 +16,7 @@ import { useClock } from './useClock';
 import { useFeedback } from './useFeedback';
 import { useJudge } from './useJudge';
 import { useKeys } from './useKeys';
+import { useStuck } from './useStuck';
 import { useTransport } from './useTransport';
 
 const FINGERS = ['indicador', 'médio', 'anelar', 'mínimo'];
@@ -167,17 +168,24 @@ export function Practice({ id, mode: initialMode, speed: initialSpeed, p, sound,
     };
   }, [sound.ctx]);
 
+  const stuck = useStuck(session, ready && !paused && !options && !finished);
+  const skip = () => {
+    if (s instanceof WaitSession) s.skip();
+    bump();
+  };
+
   const target = s instanceof WaitSession ? s.targetEvent : undefined;
   const finger = target?.notes[0]?.finger;
   const hint = !target ? '' : target.chord ? `Acorde ${target.chord}` : target.notes.length === 1 && finger ? `Dedo ${finger} · ${FINGERS[finger - 1]}` : '';
   const tip = mode === 'play' && !settings.calibrated && s?.counting ? 'Dica: calibre o microfone em Ajustes' : '';
-  const text = hearing ? '↓ a mão desce · ↑ a mão sobe' : hint || tip;
+  const text = hearing ? '↓ a mão desce · ↑ a mão sobe' : stuck ? 'Confira a afinação ou pule esta nota' : hint || tip;
   const line = toast && !hearing ? { ...toast, bad: true } : text ? { text } : null;
 
   useKeys(ready && !finished && !options, {
     onPause: () => (paused ? resume() : setPaused(true)),
     onBar: jumpBar,
     onLoop: tapLoop,
+    onSkip: () => stuck && skip(),
     onMetronome: () => onSettings({ ...settings, metronome: !settings.metronome }),
   });
 
@@ -192,6 +200,7 @@ export function Practice({ id, mode: initialMode, speed: initialSpeed, p, sound,
             <ChordPanel song={song} getFrame={getFrame} />
             <TabCanvas
               song={song}
+              label={`Tab de ${song.title}, ${song.bars.length} compassos.${target ? ` Agora, ${describeEvent(song, target)}.` : ''}`}
               getFrame={getFrame}
               onScrub={(beat, phase) => {
                 scrub.current = phase === 'move' ? beat : null;
@@ -212,7 +221,7 @@ export function Practice({ id, mode: initialMode, speed: initialSpeed, p, sound,
 
       {song && s && (
         <Controls
-          song={song} s={s} paused={paused} speed={speed} loopStep={loopStep}
+          song={song} s={s} paused={paused} speed={speed} loopStep={loopStep} onSkip={stuck ? skip : undefined}
           onPause={() => (paused ? resume() : setPaused(true))} onSeek={seek} onSpeed={changeSpeed} onLoop={tapLoop} onOptions={() => setOptions(true)}
         />
       )}

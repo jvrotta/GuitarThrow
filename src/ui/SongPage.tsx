@@ -6,6 +6,7 @@ import { BackGlyph, Button, Card, CheckGlyph, IconButton, PlayGlyph, Screen, Seg
 import { Cover, initials } from './menu/Cover';
 import { bandOf, lookOf } from './menu/shelves';
 import { openSong } from './openSong';
+import { nearestSpeed, SPEEDS } from './speeds';
 
 interface Props {
   id: string;
@@ -13,7 +14,6 @@ interface Props {
   onPlay: (id: string, mode: View, speed: number) => void;
 }
 
-const SPEEDS = [0.5, 0.75, 1].map((value) => ({ value, text: `${value * 100}%` }));
 const MODES: { mode: Mode; name: string; help: string; Icon: () => preact.JSX.Element }[] = [
   { mode: 'wait', name: 'Espera', help: 'Só avança quando você acerta', Icon: WaitGlyph },
   { mode: 'play', name: 'Play-along', help: 'No andamento, com metrônomo', Icon: WaveGlyph },
@@ -36,7 +36,7 @@ export function SongPage({ id, onBack, onPlay }: Props) {
       setProgress(p);
       if (last?.id === id) {
         setMode(last.mode);
-        setSpeed(last.speed ?? 1);
+        setSpeed(nearestSpeed(last.speed ?? 1));
       } else if (p.play && !p.wait) setMode('play');
     });
   }, [id]);
@@ -101,7 +101,7 @@ export function SongPage({ id, onBack, onPlay }: Props) {
             ))}
           </div>
           <h2>Velocidade</h2>
-          <Segmented label="Velocidade" value={speed} options={SPEEDS} onChange={setSpeed} />
+          <Segmented dense label="Velocidade" value={speed} options={SPEEDS} onChange={setSpeed} />
         </Card>
         <p class="note">
           {mode === 'wait'

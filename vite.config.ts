@@ -15,7 +15,8 @@ export default defineConfig({
   plugins: [
     preact(),
     VitePWA({
-      registerType: 'autoUpdate',
+      // The player chooses when to reload (src/ui/useUpdate.ts): never in the middle of a song.
+      registerType: 'prompt',
       includeAssets: ['icons/apple-touch-icon.png'],
       // Not precached: alphaTab is fetched (then cached) the first time a file is imported.
       workbox: {
@@ -37,5 +38,6 @@ export default defineConfig({
       },
     }),
   ],
-  test: { environment: 'node' },
+  // The audio tests synthesize whole songs: slow on a busy computer, not stuck.
+  test: { environment: 'node', testTimeout: 30_000 },
 });

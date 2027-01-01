@@ -13,6 +13,7 @@ import { Tuner } from './Tuner';
 import { useNav } from './useNav';
 import { usePitch } from './usePitch';
 import { useSound } from './useSound';
+import { useUpdate } from './useUpdate';
 
 /** Main screens (navigation) and the ones opened from them. Plain data: kept in the browser history. */
 type Screen =
@@ -37,6 +38,7 @@ export function App() {
   const { screen } = nav;
   const pitch = usePitch(screen.name === 'tuner');
   const sound = useSound();
+  const update = useUpdate();
 
   useEffect(() => {
     void loadSettings().then(setSettings);
@@ -118,6 +120,9 @@ export function App() {
   return (
     <>
       {page()}
+      {update && !['song', 'calibrate', 'tuner'].includes(screen.name) && (
+        <button class="update" onClick={update}>Nova versão · toque para atualizar</button>
+      )}
       {screen.name !== 'song' && <Nav active={section ?? (screen.name as TabName)} pushed={!!section} onSelect={selectTab} />}
     </>
   );

@@ -100,6 +100,9 @@ Cada marco é pequeno, testável no celular e útil sozinho. O afinador vem prim
 | Batida repetida (Fase 4, 2027-01-01) | As notas do último acerto, esperadas de novo: a cada ataque (mesmo fraco) mede-se a **fase** dos harmônicos antes e ~0,1 s depois. Seguiu a fase prevista → ruído; quebrou → tocada de novo. Confere também se as notas ainda são as mesmas. Nota com um só harmônico próprio audível (Mi grave do Em) se prova pela série inteira; nota comum ao acorde anterior, ainda soando, não conta como "faltou". | A subida em dB (ideia inicial do plano) não separa: a batida ↑ fraca chega a baixar o nível, e a palma a subir. Validado com dois sintetizadores independentes; limites em `docs/ROADMAP.md`. Plano B se o violão real divergir: nas repetições, julgar só o tempo do ataque. |
 | Padrões assumidos | Interface em pt-BR e código em inglês; dados só no aparelho (sem login); tema escuro; Play-along começa só com metrônomo (som de referência sintetizado avaliado no M5) | Pode ser revisto a qualquer momento. |
 
+- **(2027-01-01) Espera pode pular uma nota**, só por escolha do jogador e contando como erro: travar sem saída é pior que perder a precisão.
+- **(2027-01-01) A versão nova só entra com um toque** (`registerType: prompt`): a página não pode recarregar no meio de uma música.
+
 ### Dependências e motivo
 
 | Pacote | Motivo |
