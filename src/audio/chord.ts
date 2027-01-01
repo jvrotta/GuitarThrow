@@ -19,6 +19,12 @@ export interface ChordAttempt {
 const PARTIALS = 10;
 const MAX_HZ = 5000;
 const SHARED_CENTS = 35;
+/** Phone mics hardly hear below this. */
+const MIC_HZ = 100;
+/** Share of its audible partials, shared ones too, that proves a note with a single own partial. */
+const SERIES = 0.6;
+/** With that proof for every note, this much of the usual coverage is enough (the last chord, dying, takes the rest). */
+const PROVEN = 0.85;
 
 /**
  * Per chord note, the partials no other chord note has (the G of a C chord is the C's 3rd partial, so
@@ -42,10 +48,30 @@ export function ownPartials(group: readonly number[]): Map<number, number> {
   return own;
 }
 
+/** Partials of `m` a phone mic hears, as a mask. */
+function audible(m: number): number {
+  let mask = 0;
+  for (let k = 1; k <= PARTIALS; k++) if (k * midiToFreq(m) >= MIC_HZ) mask |= 1 << (k - 1);
+  return mask;
+}
+
+const count = (mask: number) => mask.toString(2).replaceAll('0', '').length;
+
+/**
+ * Did this note sound? One of its own partials proves it. With a single audible one of its own (the low E
+ * of Em) any neighbour can hide it: then most of its series, shared or not, will do.
+ */
+function sounds(m: number, own: number, heard: number): boolean {
+  return (heard & own) !== 0 || (count(own & audible(m)) < 2 && wholeSeries(m, heard));
+}
+
+const wholeSeries = (m: number, heard: number) => count(heard & audible(m)) >= SERIES * count(audible(m));
+
 /**
  * Chord targets (groups of ≥ 2 notes). A strum is accepted when every checkable note — all but one for
  * 4+ of them, since a beginner often misses a string — shows one of its own partials in the new sound,
- * and the chord notes together explain most of that new energy (`coverage`), for `steady` frames.
+ * and the chord notes together explain most of that new energy (`coverage`), for `steady` frames. A note still
+ * ringing from the chord before (the D of D5 → G5) brings little new sound: it is not missed, if a new one is heard.
  */
 export class ChordTracker {
   private runs: number[] = [];
@@ -79,18 +105,21 @@ export class ChordTracker {
     groups: readonly (readonly number[])[],
     coverage: (midis: readonly number[]) => number,
     o: ChordOptions,
+    ringing: readonly number[] = [],
   ): number {
     groups.forEach((g, i) => {
       const own = this.own[i];
       if (g.length < 2 || !own) return;
       const checkable = g.filter((m) => own.has(m));
-      const present = checkable.filter((m) => {
+      const heard = checkable.filter((m) => {
         const e = ev[m - lo];
-        return !!e && (e.mask & own.get(m)!) !== 0 && Math.abs(e.cents) <= o.maxCents;
+        return !!e && sounds(m, own.get(m)!, e.mask) && Math.abs(e.cents) <= o.maxCents;
       });
+      const present = heard.some((m) => !ringing.includes(m)) ? checkable.filter((m) => heard.includes(m) || ringing.includes(m)) : heard;
       const need = checkable.length <= 3 ? checkable.length : checkable.length - 1;
       const cov = coverage(g);
-      this.runs[i] = present.length >= need && cov >= o.coverage ? (this.runs[i] ?? 0) + 1 : 0;
+      const proven = checkable.every((m) => heard.includes(m) && wholeSeries(m, ev[m - lo]!.mask));
+      this.runs[i] = present.length >= need && cov >= (proven ? PROVEN : 1) * o.coverage ? (this.runs[i] ?? 0) + 1 : 0;
       if (present.length >= 1 && cov >= o.coverage && (!this.best || present.length > this.best.present)) {
         this.best = { group: i, present: present.length, missing: checkable.filter((m) => !present.includes(m)) };
       }

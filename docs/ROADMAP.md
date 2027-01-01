@@ -4,8 +4,9 @@
 
 ## Próximo passo
 
-0. **Plano de melhoria em `docs/PLAN.md`**: Fases 1 (base confiável), 2 (um só sistema visual, responsivo)
-   e 3 (ver e ouvir o ritmo) prontas. Próxima: **Fase 4 — juiz de ritmo**, após o ok do usuário e com as 3 gravações do violão.
+0. **Plano de melhoria em `docs/PLAN.md`**: Fases 1 (base confiável), 2 (um só sistema visual, responsivo),
+   3 (ver e ouvir o ritmo) e 4 (juiz de ritmo) prontas em código. A Fase 4 só fecha com as **3 gravações do violão** (abaixo).
+   Próxima: **Fase 5 — conteúdo com ritmo e músicas inteiras**, após o ok do usuário.
 1. **Teste completo no iPhone (usuário, com o violão)**, nesta ordem:
    - Menus novos: abas Início / Músicas / Afinador / Ajustes; filtros e busca em Músicas; tela da música (modo,
      velocidade, Tocar); "Continuar" no Início. Ver se o vidro (blur) e o desenho do braço ficam leves no iPhone.
@@ -16,14 +17,17 @@
    - Fase 3 (ritmo): **Ouvir** em "Batida: baixo, baixo-cima, cima-baixo-cima" — o som sai com a chave de silencioso ligada?
      Parece violão? As setas acendem junto com o som (também com fone Bluetooth)? Marcar um trecho A–B e ouvir em loop;
      trocar Ouvir → Espera → Ouvir (o microfone liga e desliga, sem travar o som). Divisão do clique em colcheia.
+   - Fase 4 (juiz de ritmo): "Batida: baixo, baixo-cima…" em Espera e Play-along a 50 % e 100 % — cada batida conta uma vez?
+     As ↑ são ouvidas? Bater palma ou no corpo do violão com o acorde soando: a tab **não** pode andar.
+     **3 gravações de 5 s** (Afinador → Diagnóstico → Gravar 5 s) para conferir o juiz com o som real:
+     (1) um Em em colcheias ↓↑; (2) um E5 abafado em colcheias; (3) um Lá grave solto repetido.
    - Ajustes → **Calibrar com o violão** (corda solta a cada clique) → Salvar.
    - Espera: "Cordas soltas", "Cromático", uma nota errada, ruídos (batida no corpo, palmas, fala).
    - Acordes: "Mi menor e Lá menor" (tocar um acorde incompleto de propósito → "Faltou …"), "Sol, Dó e Ré".
    - Play-along: "Cordas soltas" a 50 % e 100 % (Perfeito/Bom, adiantado/atrasado, clique do metrônomo audível?),
      "Ritmo: Lá menor, Dó, Sol, Ré"; loop A–B; resumo e estrelas na biblioteca; "Continuar" na tela inicial.
    - Importar: colar uma tab em texto; abrir um arquivo .gp (se tiver).
-   - Rock: "Power Chords: E5, A5, D5" e "Garagem" (Espera e Play-along); se puder, gravar 5 s de um power chord
-     batido em colcheias e de um Lá grave repetido (casos fracos do juiz, ver Problemas conhecidos).
+   - Rock: "Power Chords: E5, A5, D5" e "Garagem" (Espera e Play-along).
    - Metal: "Peso na Sexta" e "Motor Thrash" (Mi grave solto rápido: o caso mais difícil para o juiz).
    - Tradicionais: "Jingle Bells" (muitas notas repetidas: Mi Mi Mi, Fá Fá Fá) e "Greensleeves" (3/4, Play-along).
    Se algo falhar: gravar 5 s no painel de debug do afinador e mandar o WAV (vira fixture em `tests/fixtures/`).
@@ -90,8 +94,7 @@
 
 ## Problemas conhecidos
 
-- Da revisão de 2027-01-01 (`docs/PLAN.md` §2) continuam abertos os achados do juiz de ritmo (Fase 4) e, na
-  importação, escolha de faixa, segunda voz e afinação diferente (Fase 7).
+- Da revisão de 2027-01-01 (`docs/PLAN.md` §2) continuam abertos, na importação, escolha de faixa, segunda voz e afinação diferente (Fase 7).
 - Importação: repetições e casas 1/2 são desdobradas; saltos "D.C.", "D.S." e "Coda" ainda não. Testado com partituras
   alphaTex; falta conferir com um .gp real.
 - Recordes salvos antes de 2027-01-01 podem ter sido obtidos pulando trechos; Ajustes → Apagar progresso limpa.
@@ -100,12 +103,12 @@
 - Ao voltar do segundo plano o microfone é desligado de propósito; o usuário toca "Ligar microfone" de novo.
 - `npm audit` acusa ReDoS em `picomatch`/`minimatch`/`glob` via vite/vitest/vite-plugin-pwa: só ferramentas de build,
   nada vai para o app publicado. Reavaliar ao atualizar dependências.
-- Juiz: nota grave ou power chord **batido de novo enquanto ainda soa** às vezes não é reconhecido (som novo pequeno;
-  ex.: Lá solto repetido ouvido como Mi agudo). As peças evitam o caso; corrigir com gravações reais do iPhone.
-- Juiz na batida nova ("Batida: baixo, baixo-cima…", áudio sintético no tempo): 31 de 49 a 70 bpm, 41 de 49 a 50 %. Até a
-  Fase 4, usar o exercício com o **Ouvir**; a nota do Play-along nele não é confiável.
-- Juiz: Mi grave solto (82 Hz) em semicolcheias (~190 ms a 80 bpm) não é reconhecido — curto demais para medir a
-  altura. Por isso "Motor Thrash" usa colcheias a 110 bpm. Metal de verdade (palm mute rápido) depende disso.
+- Juiz de ritmo (Fase 4) só foi medido com **áudio sintético**; falta o violão real (3 gravações). Limites medidos:
+  batida ↑ muito fraca sobre um acorde forte pode passar sem ser ouvida (no modelo de corda mais difícil, ~90 % a 120 bpm);
+  a mesma nota a cada 150 ms (semicolcheia a 100 bpm) é ouvida cerca de metade das vezes; a 190 ms, 94 % ou mais.
+- Juiz: se a **primeira** batida de um acorde novo não é aceita, as repetições dele também tendem a falhar até uma entrar.
+- Juiz: acordes contidos um no outro se confundem (Em7 por Em, G por G5) e alguns power chords também (A5 por E5):
+  ~10 % dos pares errados numa matriz de 14 acordes. Já era assim antes da Fase 4 (92 → 98 em 988). Rever com gravações.
 - Painel do navegador oculto (Claude Code) estrangula a animação: o Play-along só foi verificado por teste de integração
   e a calibração com som simulado; o tempo real precisa do teste no iPhone.
 - Importar Guitar Pro/MusicXML precisa de internet na 1ª vez (alphaTab fica fora do precache).
@@ -114,6 +117,7 @@
 
 ## Histórico (1 linha por tarefa, mais recente no topo)
 
+- 2027-01-01 — Fase 4 do plano (sem violão): acordes e notas batidos de novo são reconhecidos pela quebra de fase dos harmônicos (`repeat.ts`, `restrike.ts`), palma/batida/clique recusados; nota comum ao acorde anterior e Mi grave do Em não contam mais como "faltou"; Play-along escolhe a batida igual mais próxima; "Batida" de 31 para ~48 de 49 (sintético); falta conferir com gravações reais.
 - 2027-01-01 — Fase 3 do plano: faixa de ritmo (setas, contagem, acento, P.M.), batidas em bloco, desenho do acorde de agora e do próximo, modo Ouvir (violão sintetizado, sem microfone, com loop), divisão do clique e pulso de 6/8, exercício "Batida"; corrigido o marcador do mini-mapa que parava ao trocar de modo.
 - 2027-01-01 — Fases 1 e 2 do plano: recorde só com execução completa (menor velocidade), recontagem após pausa/pulo, microfone sem vazamento e com aviso de interrupção, notas ligadas/repetições/andamento/compasso na importação; kit único de peças, três layouts (celular, tablet, computador com menu lateral), prática refeita, voltar do sistema, teclado, reduzir movimento; 140 testes; 8 telas conferidas no navegador em 5 medidas.
 - 2027-01-01 — Revisão completa do sistema (telas em celular e computador, ritmo, juiz, importação, recordes) e plano de melhoria em 7 fases (`docs/PLAN.md`); nenhum código mudado.

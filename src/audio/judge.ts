@@ -1,8 +1,10 @@
 import type { PitchFrame } from './analyzer';
 import { ChordTracker } from './chord';
 import { PowerSpectrum, windowFill } from './fft';
-import { HarmonicScorer, type NoteEvidence, type ScoreOptions } from './harmonic';
-import { DEFAULT_ONSET, NoteDetector, type OnsetOptions } from './onset';
+import { HarmonicScorer, type NoteEvidence } from './harmonic';
+import { NoteDetector, type OnsetOptions } from './onset';
+import { DEFAULT_JUDGE, JUDGE_ONSET, type JudgeOptions } from './options';
+import { Restrikes } from './restrike';
 
 /** Expected notes: one group per event — a single note, or a chord (all notes together). */
 export type TargetGroups = readonly (readonly number[])[];
@@ -14,45 +16,6 @@ export type Judgement =
   | { kind: 'wrong'; time: number; midi: number; missing?: number[] }
   /** The note an attack produced, right or wrong (for "♪ Mi" feedback). */
   | { kind: 'heard'; time: number; midi: number };
-
-export interface JudgeOptions extends ScoreOptions {
-  /** Frames after an attack that are examined (~320 ms; the 8192-sample window needs ~100 ms to fill). */
-  window: number;
-  /** Consecutive frames a note must hold its pitch (within `drift`) to count. */
-  steady: number;
-  /** Minimum harmonicity of a note (share of new energy on its partials). */
-  harmonicity: number;
-  /** The target must score at least this share of the best candidate (octave ties, chords). */
-  rival: number;
-  /** Steady frames a different note must win before an attack counts as a wrong note… */
-  votes: number;
-  /** …with its pitch varying at most this much (cents) over those frames. */
-  voteSpread: number;
-  /** Max pitch change between frames (cents): a string holds its pitch, a voice glides. */
-  drift: number;
-  /** Max distance from the nominal note (cents); beyond that, tune the guitar. */
-  maxCents: number;
-  /** Chords: share of the new energy their notes must explain together, above chance. */
-  coverage: number;
-}
-
-export const DEFAULT_JUDGE: JudgeOptions = {
-  window: 30,
-  steady: 3,
-  snr: 10,
-  prominence: 4,
-  octave: 0.12,
-  harmonicity: 0.6,
-  rival: 0.7,
-  votes: 4,
-  voteSpread: 10,
-  drift: 5,
-  maxCents: 25,
-  coverage: 0.5,
-};
-
-/** Plucks rise within a few ms: a short lookback ignores slow swells such as speech syllables. */
-export const JUDGE_ONSET: OnsetOptions = { ...DEFAULT_ONSET, lookback: 3, riseDb: 6 };
 
 const N = 8192;
 const REF_FRAMES = 3;
@@ -66,6 +29,7 @@ const fill = windowFill(N);
  * real note — several prominent partials, aligned, clearly above the background — so claps, knocks
  * and speech are ignored, and a fifth or an octave does not pass for the target.
  * One attack gives at most one hit; it is a wrong note only if another note clearly won.
+ * The notes just heard, struck again, add little new sound: there the phase of the strings decides (repeat.ts).
  */
 export class WaitJudge {
   private readonly det: NoteDetector;
@@ -86,6 +50,7 @@ export class WaitJudge {
   /** Note decided by the previous attack: within one window length it may still be entering. */
   private last: { midi: number; time: number } | null = null;
   private consumed = true;
+  private readonly repeats: Restrikes;
   /** Per candidate: consecutive frames holding its pitch, and that pitch (cents). */
   private track = new Map<number, { run: number; cents: number }>();
   /** Per candidate: frames it won while steady, and the pitch range over them. */
@@ -99,6 +64,7 @@ export class WaitJudge {
   ) {
     this.det = new NoteDetector(() => {}, onset);
     this.scorer = new HarmonicScorer(sampleRate, N);
+    this.repeats = new Restrikes(sampleRate);
   }
 
   /** One expected event (a note or a chord); `key` identifies it so the same target is not reset. */
@@ -131,6 +97,11 @@ export class WaitJudge {
       this.track.clear();
       this.chords.reset();
     }
+    const again = this.repeats.push(f, attack, this.attackTime, this.groups);
+    if (again) {
+      this.attackTime = again.time; // where the stroke begins; the loud attack may come a few frames later
+      this.hit(again.group);
+    }
     this.spec.compute(f.samples, this.cur);
     if (!this.consumed && this.since >= 1) this.examine(f.time);
     this.remember();
@@ -161,16 +132,17 @@ export class WaitJudge {
       this.votes.set(best.midi, { n: v.n + 1, lo: Math.min(v.lo, best.cents), hi: Math.max(v.hi, best.cents) });
       const b = best;
       const single = this.groups.findIndex((g) => g.length === 1 && steady(ev[g[0]! - this.scorer.lo]) && ev[g[0]! - this.scorer.lo]!.score >= o.rival * b.score);
-      if (single >= 0) return this.hit(single);
+      if (single >= 0 && !this.repeats.vetoes(single, this.groups, this.attackTime)) return this.hit(single);
     }
-    const chord = this.chords.update(ev, this.scorer.lo, this.groups, (m) => this.scorer.coverage(m), o);
-    if (chord >= 0) this.hit(chord);
+    const chord = this.chords.update(ev, this.scorer.lo, this.groups, (m) => this.scorer.coverage(m), o, this.repeats.still(this.attackTime));
+    if (chord >= 0 && !this.repeats.vetoes(chord, this.groups, this.attackTime)) this.hit(chord);
   }
 
   private hit(group: number) {
     const midi = this.groups[group]![0]!;
     this.consumed = true;
     this.last = { midi, time: this.attackTime };
+    this.repeats.rings(this.groups[group]!, this.attackTime);
     this.emit({ kind: 'hit', group, midi, time: this.attackTime });
     this.emit({ kind: 'heard', time: this.attackTime, midi });
   }
@@ -187,10 +159,12 @@ export class WaitJudge {
     const time = this.attackTime;
     if (clear) {
       const midi = top![0];
+      this.repeats.forget();
       this.last = { midi, time };
       this.emit({ kind: 'heard', time, midi });
       if (all.length && (!all.includes(midi) || chord)) this.emit({ kind: 'wrong', time, midi, ...(chord ? { missing: chord.missing } : {}) });
-    } else if (chord) {
+    } else if (chord && !this.repeats.isNoise(time)) {
+      this.repeats.forget();
       const midi = this.groups[chord.group]!.find((m) => !chord.missing.includes(m))!;
       this.emit({ kind: 'wrong', time, midi, missing: chord.missing });
     }

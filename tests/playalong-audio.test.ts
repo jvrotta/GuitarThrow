@@ -2,6 +2,9 @@ import { describe, expect, it } from 'vitest';
 import { FrameAnalyzer, WaitJudge } from '../src/audio';
 import { PlayAlongSession, type TimedOutcome } from '../src/engine';
 import type { Song } from '../src/music';
+import popular from '../content/build/batida-popular.json';
+import rhythm from '../content/build/acordes-ritmo-am-c-g-d.json';
+import { perform, playAlong } from './perform';
 import { CHORDS, phoneMic, pluck, roomNoise, silence, SR, strum } from './synth';
 
 const TEMPO = 80;
@@ -82,5 +85,22 @@ describe('Play-along with the audio judge', () => {
     expect(s.status[5]).toBe('miss');
     expect(s.status[6]).toBe('miss');
     expect(s.status[8]).toBe('hit');
+  });
+});
+
+describe('strumming exercises in Play-along', () => {
+  it.each([[popular, 70], [popular, 90], [rhythm, 90]] as unknown as [Song, number][])('$id at %i bpm: at least 95 percent of the strokes, on time', (strums, tempo) => {
+    const s = playAlong({ ...strums, tempo }, perform({ ...strums, tempo }));
+    const hits = s.status.filter((x) => x === 'hit').length;
+    expect(hits / strums.events.length).toBeGreaterThanOrEqual(0.95);
+    expect(s.timing.filter((t) => t === 'perfect').length / hits).toBeGreaterThan(0.9);
+  });
+
+  it('of equal strokes close by, the one played is the nearest in time', () => {
+    const chord = CHORDS.Em!.map((midi, k) => ({ string: 6 - k, fret: 0, midi }));
+    const s = new PlayAlongSession({ ...song, tempo: 120, length: 4, events: [0, 0.5, 1].map((beat) => ({ beat, dur: 0.5, notes: chord })) });
+    while (s.position < 0.6) s.tick(0.01);
+    expect(s.hit(0, 0.52)).toMatchObject({ kind: 'hit', index: 1, timing: 'perfect' });
+    expect(s.status[0]).toBe('pending');
   });
 });

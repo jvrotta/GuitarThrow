@@ -1,24 +1,34 @@
 import { FrameAnalyzer, WaitJudge } from '../src/audio';
 import { PlayAlongSession } from '../src/engine';
-import type { Song } from '../src/music';
-import { phoneMic, pluck, roomNoise, silence, SR } from './synth';
+import { rhythmOf, type Song } from '../src/music';
+import { phoneMic, pluck, rng, roomNoise, silence, SR } from './synth';
 
 /**
  * A clean performance of a song as a phone mic would hear it: every event on time after a 1-bar
- * count-in, chords strummed low to high, a string re-plucked cuts its previous note.
+ * count-in, a string re-plucked cuts its previous note. Chords go the way the arrows say: down low to high;
+ * up high to low, softer and, as a hand does, only over the four highest strings. Like a hand, it is a few ms
+ * off the grid (`seed` picks how): a sequencer repeats the very same wave in the very same phase.
  */
-export function perform(song: Song): Float32Array {
+export function perform(song: Song, seed = 1): Float32Array {
   const spb = 60 / song.tempo;
   const count = ((song.timeSig[0] * 4) / song.timeSig[1]) * spb; // 1-bar count-in, as the session does
   const x = silence(count + song.length * spb + 1.5);
-  const at = (beat: number) => count + beat * spb;
+  const r = rng(seed);
+  const human = song.events.map(() => 0.006 * r());
+  const at = (i: number) => count + song.events[i]!.beat * spb + human[i]!;
+  const { strokes } = rhythmOf(song);
+  const struck = song.events.map((e, i) => {
+    const low = [...e.notes].sort((a, b) => b.string - a.string);
+    return low.length > 2 && strokes[i] === 'up' ? low.reverse().slice(0, 4) : low;
+  });
   const next = (i: number, string: number) => {
-    const j = song.events.findIndex((e, k) => k > i && e.notes.some((n) => n.string === string));
-    return j < 0 ? Infinity : at(song.events[j]!.beat);
+    const j = struck.findIndex((notes, k) => k > i && notes.some((n) => n.string === string));
+    return j < 0 ? Infinity : at(j);
   };
-  song.events.forEach((e, i) => {
-    const notes = [...e.notes].sort((a, b) => b.string - a.string);
-    notes.forEach((n, k) => pluck(x, n.midi, at(e.beat) + k * 0.012, { gain: notes.length > 1 ? 0.12 : 0.25, end: next(i, n.string) }));
+  song.events.forEach((_, i) => {
+    const notes = struck[i]!;
+    const up = notes.length > 2 && strokes[i] === 'up';
+    notes.forEach((n, k) => pluck(x, n.midi, at(i) + k * 0.012, { gain: notes.length > 1 ? (up ? 0.085 : 0.12) : 0.25, end: next(i, n.string) }));
   });
   phoneMic(x);
   roomNoise(x);

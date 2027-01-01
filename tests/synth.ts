@@ -149,3 +149,89 @@ export const CHORDS: Record<string, number[]> = {
   G: [43, 47, 50, 55, 59, 67],
   D: [50, 57, 62, 66],
 };
+
+/**
+ * A second string model, independent from pluck(): inharmonic partials in two polarizations slightly apart,
+ * with the small pitch glide of a hard pluck. What holds for both models does not hang on one synth's quirks.
+ */
+export function modal(x: Float32Array, midi: number, t: number, o: PluckOptions = {}) {
+  const { gain = 0.25, end = Infinity } = o;
+  const r = rng(midi * 77 + Math.round(t * 1000));
+  const f = midiToFreq(midi) * 2 ** ((r() * 6) / 1200);
+  const inharmonic = 0.00005 * 2 ** ((52 - midi) / 24);
+  const pos = 0.14 + 0.05 * r();
+  const i0 = Math.round(t * SR);
+  const len = Math.min(x.length - i0, Math.round((Math.min(end, t + 4) - t) * SR));
+  const fade = Math.round(0.004 * SR);
+  const BLOCK = 64; // the glide is slow: one frequency per block
+  for (let k = 1; k <= 20 && k * f < 5500; k++) {
+    const fk = k * f * Math.sqrt(1 + inharmonic * k * k);
+    const amp = (gain * 1.4 * Math.sin(Math.PI * k * pos)) / k ** 1.1;
+    const keep = Math.exp(-6.9 / ((3.5 / (1 + 0.12 * k + (fk / 2500) ** 2)) * SR));
+    for (const [share, off] of [[0.75, 0], [0.25, 0.25 * r()]] as const) {
+      let re = 0;
+      let im = amp * share;
+      for (let n = 0; n < len; ) {
+        const w = (2 * Math.PI * (fk + off) * (1 + 0.0035 * Math.exp(-n / (0.06 * SR)))) / SR;
+        const c = Math.cos(w) * keep;
+        const s = Math.sin(w) * keep;
+        for (const stop = Math.min(len, n + BLOCK); n < stop; n++) {
+          const a = re * c - im * s;
+          im = im * c + re * s;
+          re = a;
+          x[i0 + n]! += re * (end < Infinity && n > len - fade ? (len - n) / fade : 1);
+        }
+      }
+    }
+  }
+  // the pick leaving the string: a few ms of noise, as every recorded pluck has
+  for (let n = 0; n < 0.004 * SR && n < len; n++) x[i0 + n]! += gain * 0.15 * Math.exp(-n / (0.0012 * SR)) * r();
+}
+
+/** The app's metronome click through the speaker: a 30 ms band-passed burst. */
+export function click(x: Float32Array, t: number, gain = 0.6, freq = 2300) {
+  const r = rng(Math.round(t * 997) + 3);
+  const w = (2 * Math.PI * freq) / SR;
+  const alpha = Math.sin(w) / 2.8;
+  const i0 = Math.round(t * SR);
+  let x1 = 0, x2 = 0, y1 = 0, y2 = 0;
+  for (let n = 0; n < 0.05 * SR && i0 + n < x.length; n++) {
+    const v = n < 0.03 * SR ? r() * Math.exp(-n / (0.005 * SR)) : 0;
+    const y = (alpha * v - alpha * x2 + 2 * Math.cos(w) * y1 - (1 - alpha) * y2) / (1 + alpha);
+    x2 = x1; x1 = v; y2 = y1; y1 = y;
+    x[i0 + n]! += gain * y;
+  }
+}
+
+/** A clap with the echo of a room. */
+export function roomClap(x: Float32Array, t: number) {
+  clap(x, t);
+  const r = rng(Math.round(t * 1000) + 77);
+  const i0 = Math.round(t * SR);
+  for (let n = 0; n < 0.3 * SR && i0 + n < x.length; n++) x[i0 + n]! += 0.03 * Math.exp(-n / SR / 0.06) * r();
+}
+
+export type StringModel = (x: Float32Array, midi: number, t: number, o?: PluckOptions) => void;
+
+/**
+ * The same notes struck at `times`, as a hand does it: strength and speed vary; every other stroke goes up,
+ * lighter and only over the four highest strings. Each string is cut when it is struck again.
+ */
+export function strumming(x: Float32Array, midis: readonly number[], times: readonly number[], string: StringModel = pluck, seed = 7) {
+  const r = rng(seed);
+  const strokes = times.map((t, i) => {
+    const up = i % 2 === 1;
+    return {
+      t,
+      midis: up ? [...midis].reverse().slice(0, 4) : [...midis],
+      gain: (midis.length > 1 ? 0.12 : 0.25) * 10 ** ((3 * r() - (up ? 3 : 0)) / 20),
+      spread: 0.008 + 0.005 * (r() + 1),
+    };
+  });
+  strokes.forEach((s, i) =>
+    s.midis.forEach((m, k) => {
+      const next = strokes.slice(i + 1).find((z) => z.midis.includes(m));
+      string(x, m, s.t + k * s.spread, { gain: s.gain, end: next ? next.t + next.midis.indexOf(m) * next.spread : Infinity });
+    }),
+  );
+}

@@ -60,10 +60,14 @@ export class PlayAlongSession extends Session {
     return out;
   }
 
-  /** The judge heard event `index`, attacked at `beat`. */
-  hit(index: number, beat: number): TimedOutcome {
-    const e = this.song.events[index];
-    if (!e || this.status[index] !== 'pending') return { kind: 'ignored' };
+  /** The judge heard the notes of event `heard`, attacked at `beat`: of equal events close by, the nearest was played. */
+  hit(heard: number, beat: number): TimedOutcome {
+    if (this.status[heard] !== 'pending') return { kind: 'ignored' };
+    const notes = (i: number) => this.song.events[i]!.notes.map((n) => n.midi).sort((a, b) => a - b).join();
+    const far = (i: number) => Math.abs(this.song.events[i]!.beat - beat);
+    const key = notes(heard);
+    const index = this.candidates().reduce((best, i) => (notes(i) === key && far(i) < far(best) ? i : best), heard);
+    const e = this.song.events[index]!;
     const offset = (this.time(beat) - this.time(e.beat)) / this.speed;
     const offsetMs = Math.round(offset * 1000);
     if (Math.abs(offset) > WINDOW.good) return { kind: 'off', index, offsetMs };

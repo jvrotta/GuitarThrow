@@ -154,11 +154,15 @@ O teste de viabilidade indica o caminho: a cada ataque, medir quanto os **harmô
 | 90 bpm | sobe 1,4 dB ou mais | cai 1,2 dB ou mais |
 | 120 bpm | de −0,9 dB para cima (margem quase nula) | cai 1,2 dB ou mais |
 
-- [ ] O acorde é conferido por completo na **troca**; as repetições são julgadas pelo ataque mais a subida dos harmônicos.
-- [ ] Notas graves repetidas usam a mesma regra (resolve o "chug" na corda solta).
-- [ ] Meta: 95 % ou mais das batidas em colcheias até 90 bpm, e nenhuma palma ou clique aceito nos testes.
-      Acima disso, só com gravações reais.
-- [ ] **O sentido da batida é mostrado, não julgado.** No teste, o som da batida para baixo e para cima se sobrepõe; dar
+Ao implementar, com batidas realistas (força variável, ↑ mais fraca e só nas 4 cordas agudas), a subida em dB **não separou**
+batida de ruído: uma batida fraca chega a baixar o nível. O que separa é a **fase**: a corda que só continua soando segue
+uma fase previsível, e a corda tocada de novo recomeça em outra. Ver DESIGN §7.
+
+- [x] O acorde é conferido por completo na **troca**; as repetições são julgadas pelo ataque mais a quebra de fase dos harmônicos.
+- [x] Notas graves repetidas usam a mesma regra (resolve o "chug" na corda solta, até semicolcheias a 80 bpm).
+- [x] Meta: 95 % ou mais das batidas em colcheias até 90 bpm, e nenhuma palma, batida no corpo ou clique aceito nos testes
+      (sintéticos, dois modelos de corda). Acima disso, só com gravações reais.
+- [x] **O sentido da batida é mostrado, não julgado.** No teste, o som da batida para baixo e para cima se sobrepõe; dar
       nota para isso seria chute. O app diz isso com clareza.
 - [ ] Preciso do violão: 3 gravações de 5 s no iPhone (acorde em colcheias, power chord abafado, Lá grave repetido).
 

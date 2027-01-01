@@ -8,7 +8,7 @@ em dois modos: **Espera** (só avança ao acertar) e **Play-along** (no andament
 
 ## Estado atual
 
-Marco atual: **Fases 1 (base confiável), 2 (um só sistema visual) e 3 (ver e ouvir o ritmo) do `docs/PLAN.md` prontas; M4–M6 prontos sem violão; aguardando o teste completo no iPhone**. Próxima: Fase 4 (juiz de ritmo), após o ok do usuário e com 3 gravações do violão. No ar: https://jvrotta.github.io/GuitarThrow/
+Marco atual: **Fases 1 (base confiável), 2 (um só sistema visual), 3 (ver e ouvir o ritmo) e 4 (juiz de ritmo) do `docs/PLAN.md` prontas em código; aguardando o teste completo no iPhone e 3 gravações do violão para fechar a Fase 4**. Próxima: Fase 5 (conteúdo com ritmo), após o ok do usuário. No ar: https://jvrotta.github.io/GuitarThrow/
 
 ## Mapa — "preciso de X → abro Y"
 
@@ -20,7 +20,7 @@ Marco atual: **Fases 1 (base confiável), 2 (um só sistema visual) e 3 (ver e o
 | Formato das músicas e regras de conteúdo | `docs/CONTENT.md` |
 | Lista de músicas existentes (sem abrir cada uma) | `content/catalog.json` (gerado) |
 | Fonte de uma música / JSON gerado | `content/songs/<id>.tex` / `content/build/<id>.json` |
-| Microfone, pitch, ataque, juiz (notas e acordes, espectral) | `src/audio/index.ts` (juiz: `judge.ts`, `harmonic.ts`, `chord.ts`; worklet: `public/capture.worklet.js`) |
+| Microfone, pitch, ataque, juiz (notas e acordes, espectral) | `src/audio/index.ts` (juiz: `judge.ts`, `options.ts`, `harmonic.ts`, `chord.ts`; batida repetida: `restrike.ts`, `repeat.ts`; worklet: `public/capture.worklet.js`) |
 | Modelo da música, nota↔MIDI↔corda/traste, importadores (texto, GP/MusicXML) | `src/music/index.ts` (`texttab.ts`, `import.ts`, `alphatab.ts`, `repeats.ts`, `tempo.ts`) |
 | Ritmo: sentido da batida, contagem, pulso do compasso, desenhos de acorde | `src/music/rhythm.ts`; na tela: `src/ui/tab/lane.ts`, `src/ui/practice/ChordPanel.tsx` |
 | Ouvir (o app toca): sessão, som de violão, agendamento, saída sem microfone | `src/engine/listen.ts`, `src/audio/guitar.ts` + `pluck.ts` + `output.ts`, `src/ui/practice/playback.ts`, `src/ui/useSound.ts` |
@@ -37,6 +37,7 @@ Marco atual: **Fases 1 (base confiável), 2 (um só sistema visual) e 3 (ver e o
 | Afinador: cabeça do violão (SVG) e medidor | `src/ui/tuner/Headstock.tsx`, `src/ui/tuner/Gauge.tsx` |
 | Scripts: conteúdo (alphaTex → JSON + catálogo), ícones | `scripts/build-content.mjs`, `scripts/gen-icons.mjs` |
 | Testes (Vitest), gerador de áudio realista e áudios de teste (WAV) | `tests/`, `tests/synth.ts`, `tests/fixtures/` |
+| Testes de batida repetida e ruídos (dois modelos de corda) | `tests/restrikes.ts`, `tests/repeat*.test.ts` |
 | "Tocar" uma música com áudio sintético e julgar (checa se as peças são reconhecíveis) | `tests/perform.ts`, `tests/playable-songs.test.ts` |
 | Config: Vite + PWA (manifest), TypeScript | `vite.config.ts`, `tsconfig.json` |
 | Deploy (GitHub Pages via Actions) | `.github/workflows/deploy.yml` |

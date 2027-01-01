@@ -48,9 +48,9 @@ Para saber o que já existe, leia o **catálogo**, não os `.tex`. O id é o nom
 ## O que o juiz consegue avaliar (escrever para ele)
 
 - Cada nota precisa de **ataque próprio** (palhetada): sem hammer-on, pull-off, slide nem bend.
-- Evitar o **mesmo acorde batido várias vezes seguidas** em colcheias e a mesma nota grave repetida enquanto soa:
-  o "som novo" fica pequeno e o juiz às vezes perde (ver ROADMAP). Alternar acordes ou "chug" na corda solta funciona.
-- Notas graves (cordas Mi e Lá) precisam de **≥ ~270 ms** (colcheia até ~110 bpm); semicolcheia grave não é medida.
+- O **mesmo acorde batido várias vezes** e a mesma nota repetida funcionam em colcheias até ~120 bpm e em semicolcheias
+  até ~80 bpm (≥ ~190 ms entre ataques). Mais rápido que isso, o juiz perde boa parte (ver ROADMAP).
+- Notas graves (cordas Mi e Lá) **diferentes** em sequência precisam de **≥ ~270 ms** (colcheia até ~110 bpm).
 - Toda música (`@kind song`) passa por `tests/playable-songs.test.ts`: uma execução sintética no tempo precisa ter
   ≥ 95 % das notas reconhecidas no Play-along. Uma estante nova entra na lista de faixas de nível do mesmo teste.
 
