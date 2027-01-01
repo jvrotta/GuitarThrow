@@ -33,8 +33,6 @@ export function drawBall(ctx: CanvasRenderingContext2D, song: Song, f: TabFrame,
     y = y0 + (land(to) - y0) * p - height * 4 * p * (1 - p);
   }
   ctx.save();
-  ctx.shadowColor = t.text;
-  ctx.shadowBlur = t.calm ? 0 : 10;
   ctx.fillStyle = t.text;
   ctx.beginPath();
   ctx.arc(g.cursorX, Math.max(ballR, y), ballR, 0, Math.PI * 2);
@@ -42,11 +40,11 @@ export function drawBall(ctx: CanvasRenderingContext2D, song: Song, f: TabFrame,
   ctx.restore();
 }
 
-const POPUP_MS = 900;
+export const POPUP_MS = 900;
 
 /** Floating result texts; returns false when none is still visible. */
 export function drawPopups(ctx: CanvasRenderingContext2D, f: TabFrame, g: TabGeometry, x: (beat: number) => number, now: number) {
-  ctx.font = '800 15px -apple-system, system-ui, sans-serif';
+  ctx.font = `800 ${g.px(15)}`;
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
   for (const p of f.popups ?? []) {
@@ -74,7 +72,7 @@ export function drawCountIn(ctx: CanvasRenderingContext2D, f: TabFrame, g: TabGe
 /** Chord names over the tab, written where the chord changes. */
 export function drawChords(ctx: CanvasRenderingContext2D, song: Song, g: TabGeometry, t: TabTheme, x: (b: number) => number, from: number, to: number) {
   const ev = song.events;
-  ctx.font = '800 20px -apple-system, system-ui, sans-serif';
+  ctx.font = `800 ${g.px(20)}`;
   ctx.textAlign = 'left';
   ctx.textBaseline = 'alphabetic';
   ctx.fillStyle = t.accent;

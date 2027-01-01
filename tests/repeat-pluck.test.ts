@@ -1,4 +1,4 @@
-import { repeatSuite } from './restrikes';
+import { noisesSuite } from './restrikes';
 import { pluck } from './synth';
 
-repeatSuite(pluck);
+noisesSuite(pluck);

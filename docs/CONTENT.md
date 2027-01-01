@@ -23,6 +23,9 @@ Toda música entra também em `content/order.json`, na posição em que deve ser
 // @genre rock               ← opcional: estante de estilo na biblioteca, dividida por nível
 // @level 1                  ← 1 a 5 (obrigatório)
 // @source Exercício original ← origem/direitos (obrigatório)
+// @skill strings             ← símbolo da capa: strings, melody, fingerpicking, chords, strum, riff, scale ou solo (obrigatório)
+// @trains Achar cada corda.  ← "O que você treina aqui", uma frase (obrigatório)
+// @fingerpicked yes         ← opcional: dedilhado; as notas soam até o acorde mudar e p i m a são preenchidos
 // Qualquer outro comentário // é ignorado.
 \title "Cordas soltas"
 \tempo 70
@@ -38,6 +41,9 @@ Toda música entra também em `content/order.json`, na posição em que deve ser
   Sem anotação o build deduz (corda solta = 0; por compasso, a posição que cabe os trastes em 4 casas).
 - Sintaxe 1.9: **não** usar o separador `.` antigo depois dos metadados, nem `\staff {tabs}`.
 - Erros do script apontam `arquivo: linha:coluna` (linhas contadas sem os comentários).
+
+- Mão direita (só nas dedilhadas): preenchida sozinha (p nas cordas 6, 5 e 4; i na 3; m na 2; a na 1). Para mudar: `0.1{rf 2}`
+  (`rf 1` = polegar, 2 = indicador, 3 = médio, 4 = anelar).
 
 - Nome de acorde (opcional): efeito de batida **depois da duração**: `(0.6 2.5).4{ch "E5"}`, `0.5.8{ch "Am"}`.
 

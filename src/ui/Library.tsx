@@ -102,7 +102,7 @@ export function Library({ onOpen, onImport }: Props) {
             const stars = bestStars(progress[r.id]);
             return (
               <button key={r.id} class="song-row" onClick={() => onOpen(r.id)}>
-                <Cover look={lookOf(r.item)} word={initials(r.title)} seed={r.id} />
+                <Cover look={lookOf(r.item)} word={initials(r.title)} skill={r.item.skill} seed={r.id} />
                 <span class="meta">
                   <strong>{r.title}</strong>
                   <span>{r.meta}</span>

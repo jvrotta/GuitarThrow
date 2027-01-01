@@ -44,7 +44,13 @@ export function SettingsPage({ settings: s, onChange, onCalibrate }: Props) {
         <Button primary wide onClick={onCalibrate}>Calibrar com o violão</Button>
       </Group>
 
-      <Group title="Metrônomo">
+      <Group title="Tela">
+        <Row as="label" title="Letras grandes na tab" hint="Notas, números e contagem maiores; cabem menos compassos.">
+          <input type="checkbox" class="switch" checked={s.bigText} onChange={(e) => set({ bigText: e.currentTarget.checked })} />
+        </Row>
+      </Group>
+
+      <Group title="Som">
         <Row as="label" title="Clique durante a música" hint="No Ouvir e no Play-along. A contagem inicial sempre tem clique.">
           <input type="checkbox" class="switch" checked={s.metronome} onChange={(e) => set({ metronome: e.currentTarget.checked })} />
         </Row>
@@ -53,6 +59,9 @@ export function SettingsPage({ settings: s, onChange, onCalibrate }: Props) {
         </Row>
         <Row as="label" title="Volume do clique" hint={s.clickVolume === 0 ? 'Mudo' : `${Math.round(s.clickVolume * 100)}%`}>
           <input type="range" min={0} max={1} step={0.1} value={s.clickVolume} onInput={(e) => set({ clickVolume: Number(e.currentTarget.value) })} />
+        </Row>
+        <Row as="label" title="Volume do violão" hint={`No Ouvir. ${Math.round(s.guitarVolume * 100)}%`}>
+          <input type="range" min={0} max={1} step={0.1} value={s.guitarVolume} onInput={(e) => set({ guitarVolume: Number(e.currentTarget.value) })} />
         </Row>
         <Row stack title="Contagem antes de começar" hint="Também ao pular, depois de uma pausa e a cada volta do trecho A–B no Play-along.">
           <Segmented label="Contagem" value={s.countInBars} options={BARS} onChange={(countInBars) => set({ countInBars })} />

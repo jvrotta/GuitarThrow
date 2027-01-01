@@ -7,6 +7,8 @@ import { playOrder, type RepeatSigns } from './repeats.ts';
 import type { NoteRef, Song, SongEvent, SongMeta } from './song';
 
 const TICKS_PER_BEAT = 960;
+/** alphaTab Fingers → right hand. */
+const RIGHT = ['p', 'i', 'm', 'a'] as const;
 
 interface AtNote {
   string: number; // alphaTab: 1 = LOWEST string
@@ -15,6 +17,9 @@ interface AtNote {
   isTieDestination: boolean;
   /** alphaTab Fingers: -2 unknown, -1 none, 0 thumb, 1 index … 4 little. alphaTex {lf 2} = index. */
   leftHandFinger: number;
+  /** Same numbers. */
+  rightHandFinger?: number;
+  isLetRing?: boolean;
   isDead?: boolean;
   isPalmMute?: boolean;
   /** 1 = accent, 2 = heavy accent, 3 = tenuto. */
@@ -79,7 +84,7 @@ export function scoreToSong(score: AtScore, meta: Omit<SongMeta, 'tempo' | 'titl
         .map((n) => {
           // Scores without tablature (MusicXML from notation apps) have no string/fret: place the note.
           const pos = strings === 6 && n.string >= 1 && n.fret >= 0 ? { string: strings - n.string + 1, fret: n.fret } : placeNote(n.realValue, tuning);
-          return { ...pos, midi: n.realValue, ...(n.leftHandFinger >= 1 ? { finger: n.leftHandFinger } : {}) };
+          return { ...pos, midi: n.realValue, ...(n.leftHandFinger >= 1 ? { finger: n.leftHandFinger } : {}), ...(RIGHT[n.rightHandFinger ?? -1] ? { rh: RIGHT[n.rightHandFinger!] } : {}) };
         })
         .filter((n) => n.fret >= 0)
         .sort((a, c) => a.string - c.string);
@@ -95,6 +100,7 @@ export function scoreToSong(score: AtScore, meta: Omit<SongMeta, 'tempo' | 'titl
         ...(sounding.some((n) => n.accentuated === 1 || n.accentuated === 2) ? { accent: true } : {}),
         ...(!dead && sounding.every((n) => n.isPalmMute) ? { palm: true } : {}),
         ...(dead ? { dead: true } : {}),
+        ...(!dead && sounding.some((n) => n.isLetRing) ? { ring: true } : {}),
       });
     }
   }

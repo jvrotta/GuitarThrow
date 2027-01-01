@@ -31,7 +31,8 @@ export function useClock(active: boolean, running: boolean, ctx: AudioContext | 
   useEffect(() => {
     if (!active) return;
     const metro = ctx ? new Metronome(ctx) : null;
-    const play = ctx && song ? new Playback(song, new Guitar(ctx)) : null;
+    const guitar = ctx && song ? new Guitar(ctx) : null;
+    const play = guitar && song ? new Playback(song, guitar) : null;
     const audio = new SmoothClock();
     let raf = 0;
     let last = performance.now();
@@ -53,6 +54,7 @@ export function useClock(active: boolean, running: boolean, ctx: AudioContext | 
         metro.schedule(s, l.settings.clickVolume, l.settings.subdivision, (b) => always || b < s.start, now);
       };
       if (ctx && play) {
+        guitar!.volume = l.settings.guitarVolume;
         audio.sync(ctx.currentTime);
         play.schedule(s, audio.time);
         click(audio.time);

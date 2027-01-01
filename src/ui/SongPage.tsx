@@ -61,7 +61,7 @@ export function SongPage({ id, onBack, onPlay }: Props) {
   return (
     <main class="screen pushed song-page">
       <section class="d-hero">
-        <Cover look={lookOf(song)} word={initials(song.title)} />
+        <Cover look={lookOf(song)} word={initials(song.title)} skill={song.skill} />
         <div class="d-top">
           <IconButton label="Voltar" onClick={onBack}>
             <BackGlyph />
@@ -80,6 +80,12 @@ export function SongPage({ id, onBack, onPlay }: Props) {
       </section>
 
       <div class="d-body">
+        {song.trains && (
+          <div class="trains">
+            <span class="eyebrow">O que você treina aqui</span>
+            <p>{song.trains}</p>
+          </div>
+        )}
         <div class="tags">
           <Tag>{tempoLabel(song)}</Tag>
           <Tag>{song.timeSig.join('/')}</Tag>

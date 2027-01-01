@@ -1,4 +1,4 @@
-import { repeatSuite } from './restrikes';
+import { noisesSuite } from './restrikes';
 import { modal } from './synth';
 
-repeatSuite(modal);
+noisesSuite(modal);

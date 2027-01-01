@@ -103,6 +103,8 @@ Cada marco é pequeno, testável no celular e útil sozinho. O afinador vem prim
 - **(2027-01-01) Espera pode pular uma nota**, só por escolha do jogador e contando como erro: travar sem saída é pior que perder a precisão.
 - **(2027-01-01) A versão nova só entra com um toque** (`registerType: prompt`): a página não pode recarregar no meio de uma música.
 
+- **(2027-01-01) Som do Ouvir: corda de nylon por soma de harmônicos**, no lugar de Karplus–Strong (soava metálico). Gravações só se não convencer no iPhone: custam download e direitos.
+
 ### Dependências e motivo
 
 | Pacote | Motivo |

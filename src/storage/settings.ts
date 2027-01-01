@@ -11,11 +11,15 @@ export interface Settings {
   subdivision: 1 | 2 | 3;
   /** 0..1 */
   clickVolume: number;
+  /** 0..1: the app's guitar, in Ouvir. */
+  guitarVolume: number;
+  /** Bigger notes, numbers and letters on the tab. */
+  bigText: boolean;
   /** Count-in length before the song (and each loop pass). */
   countInBars: 1 | 2;
 }
 
-export const DEFAULT_SETTINGS: Settings = { latencyMs: 0, calibrated: false, metronome: true, subdivision: 1, clickVolume: 0.6, countInBars: 1 };
+export const DEFAULT_SETTINGS: Settings = { latencyMs: 0, calibrated: false, metronome: true, subdivision: 1, clickVolume: 0.6, guitarVolume: 0.8, bigText: false, countInBars: 1 };
 
 export async function loadSettings(): Promise<Settings> {
   return { ...DEFAULT_SETTINGS, ...((await get<Partial<Settings>>('settings')) ?? {}) };

@@ -73,8 +73,15 @@ export function Options({ speed, onSpeed, settings, onSettings, onRestart, onClo
       <Row stack title="Divisão do clique">
         <Segmented label="Divisão do clique" value={settings.subdivision} options={CLICKS} onChange={(subdivision) => onSettings({ ...settings, subdivision })} />
       </Row>
+      <Row as="label" title="Volume do violão" hint="No Ouvir.">
+        <input type="range" min={0} max={1} step={0.1} value={settings.guitarVolume} onInput={(e) => onSettings({ ...settings, guitarVolume: Number(e.currentTarget.value) })} />
+      </Row>
+      <Row as="label" title="Letras grandes">
+        <input type="checkbox" class="switch" checked={settings.bigText} onChange={(e) => onSettings({ ...settings, bigText: e.currentTarget.checked })} />
+      </Row>
       <Row stack title="Setas" hint="↓ batida para o chão, ↑ para cima; a maior é acentuada. O app mostra o sentido, mas não dá nota para ele." />
-      <Row stack title="Cores dos dedos">
+      <Row stack title="Mão direita" hint="Nas peças dedilhadas: p polegar, i indicador, m médio, a anelar." />
+      <Row stack title="Cores dos dedos da mão esquerda">
         <span class="legend">
           {FINGERS.map((name, k) => (
             <span key={name}>

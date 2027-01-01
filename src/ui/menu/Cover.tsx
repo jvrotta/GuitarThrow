@@ -1,9 +1,13 @@
+import type { Skill } from '../../music';
 import type { Look } from './shelves';
+import { Symbol } from './Symbol';
 
 interface Props {
   look: Look;
   /** Text set huge and cropped by the cover's edges. */
   word: string;
+  /** What the piece trains, drawn instead of the word. */
+  skill?: Skill;
   /** Small uppercase label at the bottom (shelf covers). */
   label?: string;
   /** Seed for a small hue shift, so a list of same-style covers is not identical. */
@@ -17,11 +21,11 @@ const hash = (s: string) => [...s].reduce((h, c) => (h * 31 + c.charCodeAt(0)) |
  * Typographic cover: a flat color per style with grain and oversized type cut by the edges (covers.css .cv-*).
  * Stands in for artwork; no images are shipped.
  */
-export function Cover({ look, word, label, seed, class: cls = '' }: Props) {
+export function Cover({ look, word, skill, label, seed, class: cls = '' }: Props) {
   const shift = seed ? (Math.abs(hash(seed)) % 37) - 18 : 0;
   return (
     <div class={`cover cv-${look} ${cls}`} style={shift ? { filter: `hue-rotate(${shift}deg)` } : undefined} aria-hidden="true">
-      <span class="big">{word}</span>
+      {skill ? <Symbol skill={skill} /> : <span class="big">{word}</span>}
       {label && <span class="lab">{label}</span>}
     </div>
   );

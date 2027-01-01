@@ -8,15 +8,15 @@ const LIT = 0.3;
 /**
  * Rhythm lane, under the strings on purpose: on a tab the low E is at the bottom, so an arrow over the
  * strings would point against the real movement of the hand. ↓ = towards the floor. Accents are bigger;
- * the stroke of now is orange. Directions are shown, never judged.
+ * the stroke of now is orange. Directions are shown, never judged. Fingerpicked notes show the finger (p i m a).
  */
-export function drawLane(ctx: CanvasRenderingContext2D, { song, rhythm, palm }: TabScore, f: TabFrame, g: TabGeometry, t: TabTheme, x: (b: number) => number, from: number, to: number) {
+export function drawLane(ctx: CanvasRenderingContext2D, { song, rhythm, palm, hands }: TabScore, f: TabFrame, g: TabGeometry, t: TabTheme, x: (b: number) => number, from: number, to: number) {
   const ev = song.events;
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
   for (const m of rhythm.marks) {
     if (m.beat < from || m.beat > to) continue;
-    ctx.font = `${m.level === 2 ? 600 : 800} ${m.level === 2 ? 12 : 14}px -apple-system, system-ui, sans-serif`;
+    ctx.font = `${m.level === 2 ? 600 : 800} ${g.px(m.level === 2 ? 12 : 14)}`;
     ctx.fillStyle = m.level === 2 ? t.muted : t.text;
     ctx.fillText(m.text, x(m.beat), g.countY);
   }
@@ -26,7 +26,10 @@ export function drawLane(ctx: CanvasRenderingContext2D, { song, rhythm, palm }: 
     const lit = f.waiting ? i === f.target : f.pos >= e.beat - 1e-6 && f.pos < e.beat + Math.min(LIT, e.dur);
     ctx.strokeStyle = ctx.fillStyle = lit ? t.accent : t.text;
     ctx.globalAlpha = lit || e.beat >= f.pos ? 1 : 0.4;
-    arrow(ctx, x(e.beat), g.arrowY, g.arrow * (e.accent ? 1.25 : 0.9), rhythm.strokes[i] === 'down' ? 1 : -1, e.accent ? 4 : 2.5);
+    if (hands[i]) {
+      ctx.font = `800 ${g.px(18)}`;
+      ctx.fillText(hands[i]!, x(e.beat), g.arrowY);
+    } else arrow(ctx, x(e.beat), g.arrowY, g.arrow * (e.accent ? 1.25 : 0.9), rhythm.strokes[i] === 'down' ? 1 : -1, e.accent ? 4 : 2.5);
   }
   ctx.globalAlpha = 1;
   if (palm) drawPalm(ctx, song.events, g, t, x, from, to);
@@ -50,7 +53,7 @@ function arrow(ctx: CanvasRenderingContext2D, x: number, y: number, half: number
 
 /** "P.M. - - -" along each run of palm-muted notes. */
 function drawPalm(ctx: CanvasRenderingContext2D, ev: TabScore['song']['events'], g: TabGeometry, t: TabTheme, x: (b: number) => number, from: number, to: number) {
-  ctx.font = '700 12px -apple-system, system-ui, sans-serif';
+  ctx.font = `700 ${g.px(12)}`;
   ctx.textAlign = 'left';
   ctx.fillStyle = ctx.strokeStyle = t.muted;
   ctx.lineWidth = 1.5;

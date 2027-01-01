@@ -1,3 +1,5 @@
+import type { RightHand } from './fingerstyle';
+
 /** Internal song model. Every importer converts to this; the app only knows this. */
 
 export interface NoteRef {
@@ -7,6 +9,8 @@ export interface NoteRef {
   midi: number;
   /** Left-hand finger: 0 open string, 1 index, 2 middle, 3 ring, 4 little. Filled by assignFingers when absent. */
   finger?: number;
+  /** Right-hand finger, in fingerpicked pieces. */
+  rh?: RightHand;
 }
 
 /** Movement of the picking hand: down = from the low E towards the floor. */
@@ -28,10 +32,15 @@ export interface SongEvent {
   palm?: boolean;
   /** Muted strings, no pitch ("x"): shown and played back, never judged. */
   dead?: boolean;
+  /** Let ring: goes on sounding over the next notes of the chord. */
+  ring?: boolean;
 }
 
 /** Library groups: built-in exercises, chord exercises and songs; `imported` = the user's own files. */
 export type SongKind = 'exercise' | 'chords' | 'song' | 'imported';
+
+/** What a piece trains above all: the symbol on its cover. */
+export type Skill = 'strings' | 'melody' | 'fingerpicking' | 'chords' | 'strum' | 'riff' | 'scale' | 'solo';
 
 export interface SongMeta {
   id: string;
@@ -45,6 +54,9 @@ export interface SongMeta {
   tempo: number;
   /** Style shelf in the library (e.g. "rock"); none = the generic group of its kind. */
   genre?: string;
+  /** Built-in songs: main skill, and what the player works on, in a sentence. */
+  skill?: Skill;
+  trains?: string;
 }
 
 export interface Song extends SongMeta {

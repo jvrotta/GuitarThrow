@@ -19,11 +19,11 @@
   --ok: #3dd68c;
   --near: #f5a524;
   --far: #ff6b5b;
-  /* Finger colors (tab notes): 0 open, 1 index, 2 middle, 3 ring, 4 little. Never green/red. */
+  /* Finger colors (tab notes): 0 open, 1 index, 2 middle, 3 ring, 4 little. Never green/red, nor near the orange of "now". */
   --finger-0: #9aa3b5;
   --finger-1: #4f8cff;
   --finger-2: #b07cff;
-  --finger-3: #ffd23f;
+  --finger-3: #35d6ed;
   --finger-4: #ff79c6;
 
   /* Spaces: 4 8 12 16 24 32. Radii: items 12, cards 20, pill. Text: 34 22 17 15 12. Touch: 44. */

@@ -1,6 +1,6 @@
 import type { Guitar, Strike } from '../../audio';
 import type { Session } from '../../engine';
-import { rhythmOf, type Song } from '../../music';
+import { rhythmOf, soundUntil, type Song } from '../../music';
 
 /** Next event to play, and in which turn of the loop. */
 interface Turn {
@@ -20,6 +20,7 @@ export class Playback {
   private next: Turn | null = null;
   private jumps = -1;
   private readonly strikes: Omit<Strike, 'hold'>[];
+  private readonly until: number[];
 
   constructor(
     private readonly song: Song,
@@ -27,6 +28,7 @@ export class Playback {
   ) {
     const { strokes } = rhythmOf(song);
     this.strikes = song.events.map((e, i) => ({ notes: e.notes, stroke: strokes[i]!, accent: e.accent, palm: e.palm, dead: e.dead }));
+    this.until = soundUntil(song);
     guitar.prepare(this.strikes);
   }
 
@@ -54,7 +56,8 @@ export class Playback {
       }
       const wait = lap > s.laps && s.loop ? s.until(s.loop.b) + s.seconds(s.loop.a, e.beat) : s.until(e.beat);
       if (wait > AHEAD) return;
-      this.guitar.strike(now + wait, { ...this.strikes[index]!, hold: s.seconds(e.beat, e.beat + e.dur) });
+      const end = Math.min(this.until[index]!, s.loop?.b ?? Infinity);
+      this.guitar.strike(now + wait, { ...this.strikes[index]!, hold: s.seconds(e.beat, end) });
       this.next = { lap, index: index + 1 };
     }
   }

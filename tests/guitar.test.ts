@@ -1,13 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import { FrameAnalyzer, renderPluck, type Strike } from '../src/audio';
 import { ListenSession } from '../src/engine';
-import { midiToFreq, type Song } from '../src/music';
+import { midiToFreq, soundUntil, type Song } from '../src/music';
 import { Playback } from '../src/ui/practice/playback';
 
 describe('the synthesized string', () => {
   it.each([40, 45, 50, 55, 59, 64, 69, 76, 84])('midi %i is in tune (± 6 cents) and does not clip', (midi) => {
     const x = renderPluck(midi, 48000);
-    expect(Math.max(...x.map(Math.abs))).toBeLessThanOrEqual(1);
+    expect(x.reduce((a, v) => Math.max(a, Math.abs(v)), 0)).toBeLessThanOrEqual(1);
     const a = new FrameAnalyzer(48000);
     const cents: number[] = [];
     for (let i = 0; i + 512 <= 48000; i += 512) {
@@ -25,6 +25,38 @@ describe('the synthesized string', () => {
     expect(rms(palm, 0.3) / rms(palm, 0)).toBeLessThan(0.1 * (rms(open, 0.3) / rms(open, 0)));
     expect(renderPluck(40, 48000, 'dead').length).toBeLessThan(0.1 * 48000);
   });
+});
+
+describe('how long a note sounds', () => {
+  const note = (string: number) => ({ string, fret: 0, midi: 50 });
+  const base: Song = { id: 't', title: 'T', kind: 'song', level: 1, source: 't', tempo: 60, timeSig: [4, 4], tuning: [40, 45, 50, 55, 59, 64], bars: [0, 4], length: 8, events: [] };
+
+  it('a fingerpicked note rings until the chord changes; without names, until the bar ends', () => {
+    const events = [0, 1, 4, 5].map((beat) => ({ beat, dur: 1, ring: true, notes: [note(3)] }));
+    expect(soundUntil({ ...base, events })).toEqual([4, 4, 8, 8]);
+    const named = events.map((e, i) => (i === 0 ? { ...e, chord: 'Em' } : i === 3 ? { ...e, chord: 'Am' } : e));
+    expect(soundUntil({ ...base, events: named })).toEqual([5, 5, 5, 8]);
+  });
+
+  it('a strum goes on over the rest; a melody, a palm mute and a dead hit do not', () => {
+    const full = [note(1), note(2), note(3)];
+    const events = [{ beat: 0, dur: 1, notes: full }, { beat: 2, dur: 1, notes: [note(1)] }, { beat: 4, dur: 1, palm: true, notes: full }, { beat: 6, dur: 1, dead: true, notes: full }];
+    expect(soundUntil({ ...base, events })).toEqual([2, 3, 5, 7]);
+  });
+});
+
+it('a nylon string: round, the highs die first and the basses ring longer', () => {
+  const level = (x: Float32Array, f: number, t: number) => {
+    let re = 0, im = 0;
+    for (let i = 0; i < 9600; i++) (re += x[t * 48000 + i]! * Math.cos((2 * Math.PI * f * i) / 48000)), (im += x[t * 48000 + i]! * Math.sin((2 * Math.PI * f * i) / 48000));
+    return Math.hypot(re, im);
+  };
+  const [e, hi] = [renderPluck(40, 48000), renderPluck(64, 48000)];
+  const f = midiToFreq(40);
+  expect(level(e, 10 * f, 0)).toBeLessThan(0.1 * level(e, f, 0));
+  expect(level(e, 6 * f, 1) / level(e, 6 * f, 0)).toBeLessThan(level(e, f, 1) / level(e, f, 0));
+  expect(level(e, f, 1) / level(e, f, 0)).toBeGreaterThan(level(hi, midiToFreq(64), 1) / level(hi, midiToFreq(64), 0));
+  expect(Math.abs(e[e.length - 1]!)).toBeLessThan(1e-3); // no click at the end
 });
 
 describe('Playback', () => {

@@ -57,6 +57,8 @@ export interface TabFrame {
   popups?: readonly Popup[];
   /** A–B loop region to shade. */
   loop?: Loop | null;
+  /** Nobody is playing (paused, or a message is over the tab): nothing moves by itself. */
+  still?: boolean;
 }
 
 export const LABEL_W = 42;
@@ -67,19 +69,27 @@ export interface TabNeeds {
   finest: number;
   /** Has palm-muted notes: one more line under the strings. */
   palm: boolean;
+  /** Mostly strums: bigger arrows. */
+  strum: boolean;
+  /** "Letras grandes". */
+  big: boolean;
 }
 
 /** Layout shared by drawing and touch scrubbing: chords and bar numbers, six strings, rhythm lane. */
-export function tabGeometry(width: number, height: number, { finest, palm }: TabNeeds) {
+export function tabGeometry(width: number, height: number, { finest, palm, strum, big }: TabNeeds) {
   const low = height < 300;
-  const top = low ? 50 : 56; // room for chord names, bar numbers and the ball bouncing over string 1
+  const k = big && !low ? 1.3 : 1; // size of everything that is read
+  const top = (low ? 50 : 56) * k; // room for chord names, bar numbers and the ball bouncing over string 1
   const palmH = palm ? 16 : 0;
-  const lane = (low ? 46 : 56) + palmH;
+  const arrow = low ? 9 : (strum ? 17 : 12) * (k > 1 ? 1.2 : 1);
+  const rMax = 17 * k;
+  const lane = (low ? 46 : 2.5 * arrow + rMax + 9 + 14 * (k - 1)) + palmH;
   // Wide enough for the fastest notes not to run into each other, without losing sight of what comes next.
-  const ppb = Math.max(70, Math.min(150, width / 7), Math.min(24 / finest, width < 500 ? 120 : 200));
+  const ppb = Math.max(70, Math.min(150, width / 7), Math.min(24 / finest, width < 500 ? 120 : 200)) * (k > 1 ? 1.2 : 1);
   const gap = (height - top - lane - 16) / 5;
-  const r = Math.min(gap * 0.42, 17, Math.max(9, (finest * ppb - 3) / 2));
+  const r = Math.min(gap * 0.42, rMax, Math.max(9, (finest * ppb - 3) / 2));
   const bottom = top + 5 * gap;
+  const countY = height - 9 * k;
   return {
     top,
     gap,
@@ -89,11 +99,13 @@ export function tabGeometry(width: number, height: number, { finest, palm }: Tab
     ppb,
     /** Rhythm lane: palm-mute line, middle of the arrows, half their length, middle of the count. */
     palmY: bottom + r + 10,
-    arrowY: height - (low ? 32 : 39),
-    arrow: low ? 9 : 12,
-    countY: height - 9,
-    /** The "now" line sits at 1/3 of the width (more room to read ahead). */
-    cursorX: Math.round(Math.max(LABEL_W + 40, width / 3)),
+    arrowY: countY - 7 * k - 1.25 * arrow - (low ? 4.75 : 7),
+    arrow,
+    countY,
+    /** A font size in px, for the chosen letter size. */
+    px: (size: number) => `${Math.round(size * k)}px -apple-system, system-ui, sans-serif`,
+    /** The "now" line leaves most of the width to read ahead, above all on a narrow screen. */
+    cursorX: Math.round(Math.max(LABEL_W + 38, width * (width < 500 ? 0.24 : 0.3))),
     y: (string: number) => top + (string - 1) * gap,
   };
 }

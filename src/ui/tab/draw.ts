@@ -11,7 +11,8 @@ const LABELS = ['Mi', 'Si', 'Sol', 'Ré', 'Lá', 'Mi'];
  * color = finger; once judged they take the result color (green hit / dim red miss). A strum is one block;
  * struck again without changing, it is drawn plain. Under the strings, the rhythm lane (lane.ts).
  */
-export function drawTab(ctx: CanvasRenderingContext2D, score: TabScore, f: TabFrame, w: number, h: number, t: TabTheme, now: number) {
+export function drawTab(ctx: CanvasRenderingContext2D, score: TabScore, f: TabFrame, w: number, h: number, theme: TabTheme, now: number) {
+  const t = f.still ? { ...theme, calm: true } : theme;
   const { song } = score;
   const g = tabGeometry(w, h, score);
   const x = (beat: number) => g.cursorX + (beat - f.pos) * g.ppb;
@@ -45,7 +46,7 @@ function drawGrid(ctx: CanvasRenderingContext2D, { song, rhythm }: TabScore, g: 
     ctx.stroke();
   }
   ctx.globalAlpha = 1;
-  ctx.font = '600 12px -apple-system, system-ui, sans-serif';
+  ctx.font = `600 ${g.px(12)}`;
   ctx.textAlign = 'left';
   ctx.textBaseline = 'alphabetic';
   [...song.bars, song.length].forEach((b, i) => {
@@ -127,7 +128,7 @@ function drawNotes(ctx: CanvasRenderingContext2D, { song, repeats }: TabScore, f
       if (isTarget) {
         ctx.save();
         ctx.shadowColor = t.text;
-        ctx.shadowBlur = t.calm ? 0 : 8 + pulse * 14;
+        ctx.shadowBlur = t.calm ? 0 : 5 + pulse * 7;
       }
       ctx.fillStyle = e.dead ? t.muted : fill(n);
       ctx.beginPath();
@@ -148,8 +149,6 @@ function drawNotes(ctx: CanvasRenderingContext2D, { song, repeats }: TabScore, f
 
 function drawCursor(ctx: CanvasRenderingContext2D, g: TabGeometry, t: TabTheme) {
   ctx.save();
-  ctx.shadowColor = t.accent;
-  ctx.shadowBlur = t.calm ? 0 : 12;
   ctx.strokeStyle = t.accent;
   ctx.globalAlpha = 0.9;
   ctx.lineWidth = 3;
@@ -168,7 +167,7 @@ function drawLabels(ctx: CanvasRenderingContext2D, g: TabGeometry, t: TabTheme, 
   fade.addColorStop(1, 'transparent');
   ctx.fillStyle = fade;
   ctx.fillRect(0, 0, LABEL_W + 24, h);
-  ctx.font = '700 13px -apple-system, system-ui, sans-serif';
+  ctx.font = `700 ${g.px(13)}`;
   ctx.textAlign = 'left';
   ctx.textBaseline = 'middle';
   ctx.fillStyle = t.muted;

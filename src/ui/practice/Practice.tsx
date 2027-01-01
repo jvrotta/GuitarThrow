@@ -20,6 +20,7 @@ import { useStuck } from './useStuck';
 import { useTransport } from './useTransport';
 
 const FINGERS = ['indicador', 'médio', 'anelar', 'mínimo'];
+const RIGHT: Record<string, string> = { p: 'toque com o polegar', i: 'toque com o indicador', m: 'toque com o médio', a: 'toque com o anelar' };
 
 interface Props {
   id: string;
@@ -80,6 +81,8 @@ export function Practice({ id, mode: initialMode, speed: initialSpeed, p, sound,
 
   const hearing = mode === 'listen';
   const ready = hearing ? !!sound.ctx : p.status === 'running';
+  const live = useRef(ready);
+  live.current = ready;
   useClock(!!song, ready, hearing ? sound.ctx : p.ctx, refs, settings, hearing ? song : null, {
     onFinish: () => setFinished(true),
     onLap: () => (popups.current = []),
@@ -151,17 +154,19 @@ export function Practice({ id, mode: initialMode, speed: initialSpeed, p, sound,
   const getFrame = useCallback((): TabFrame => {
     const x = session.current!;
     const status = x.status;
+    const still = idle.current || !live.current;
     if (x instanceof ListenSession) {
       const out = sound.ctx as (AudioContext & { outputLatency?: number }) | null;
       const pos = scrub.current ?? Math.max(x.start, x.shift(x.position, -LEAD - (out?.outputLatency ?? 0)));
       const i = firstEventAfter(x.song.events, pos);
-      return { pos, status, loop: x.loop, target: (x.song.events[i]?.beat ?? Infinity) <= pos ? i : undefined };
+      return { pos, status, still, loop: x.loop, target: (x.song.events[i]?.beat ?? Infinity) <= pos ? i : undefined };
     }
     return {
       pos: scrub.current ?? x.position,
       target: x instanceof WaitSession ? x.target : (x as PlayAlongSession).candidates()[0],
       waiting: x instanceof WaitSession && x.waiting,
       status,
+      still,
       countIn: scrub.current === null ? x.countNumber : undefined,
       popups: popups.current,
       loop: x.loop,
@@ -177,8 +182,9 @@ export function Practice({ id, mode: initialMode, speed: initialSpeed, p, sound,
   const target = s instanceof WaitSession ? s.targetEvent : undefined;
   const finger = target?.notes[0]?.finger;
   const hint = !target ? '' : target.chord ? `Acorde ${target.chord}` : target.notes.length === 1 && finger ? `Dedo ${finger} · ${FINGERS[finger - 1]}` : '';
+  const hand = target && target.notes.length === 1 ? RIGHT[target.notes[0]!.rh ?? ''] : undefined;
   const tip = mode === 'play' && !settings.calibrated && s?.counting ? 'Dica: calibre o microfone em Ajustes' : '';
-  const text = hearing ? '↓ a mão desce · ↑ a mão sobe' : stuck ? 'Confira a afinação ou pule esta nota' : hint || tip;
+  const text = hearing ? song?.events.some((e) => e.notes[0]!.rh) ? 'p polegar · i indicador · m médio · a anelar' : '↓ a mão desce · ↑ a mão sobe' : stuck ? 'Confira a afinação ou pule esta nota' : [hint, hand].filter(Boolean).join(' · ') || tip;
   const line = toast && !hearing ? { ...toast, bad: true } : text ? { text } : null;
 
   useKeys(ready && !finished && !options, {
@@ -200,6 +206,7 @@ export function Practice({ id, mode: initialMode, speed: initialSpeed, p, sound,
             <ChordPanel song={song} getFrame={getFrame} />
             <TabCanvas
               song={song}
+              big={settings.bigText}
               label={`Tab de ${song.title}, ${song.bars.length} compassos.${target ? ` Agora, ${describeEvent(song, target)}.` : ''}`}
               getFrame={getFrame}
               onScrub={(beat, phase) => {

@@ -5,11 +5,12 @@
  * alphatab.ts: alphaTab Score → Song (build script and file import). texttab.ts: ASCII tab → Song.
  * tempo.ts: TempoMap (beats ↔ seconds with tempo changes), meterAt, withTempo, tempoLabel.
  * rhythm.ts: how a meter is counted and felt, hand direction per event, count marks, chord shapes.
+ * fingerstyle.ts: right-hand fingers (p i m a) and how long notes ring.
  * describe.ts: an event in words (screen readers).
  * import.ts: user file (Guitar Pro / MusicXML via lazily loaded alphaTab, or .txt) → Song. notes.ts / tuning.ts: note math.
  */
 export { IN_TUNE_CENTS, readTuning, stringLabels, type TuningReading } from './tuning';
-export { firstEventAfter, type CatalogEntry, type NoteRef, type Song, type SongEvent, type SongKind, type SongMeta, type Stroke } from './song';
+export { firstEventAfter, type CatalogEntry, type NoteRef, type Skill, type Song, type SongEvent, type SongKind, type SongMeta, type Stroke } from './song';
 export { catalog, loadSong } from './library';
 export {
   STANDARD_TUNING,
@@ -25,5 +26,6 @@ export {
 export { meterAt, TempoMap, tempoLabel, withTempo } from './tempo';
 export { chordShapes, clickStep, meterOf, rhythmOf, sameNotes, type ChordShape, type Meter, type Rhythm, type Subdivision } from './rhythm';
 export { describeEvent } from './describe';
+export { rightHandOf, soundUntil, type RightHand } from './fingerstyle';
 export { parseTextTab } from './texttab';
 export { importFile, importText, IMPORT_ACCEPT } from './import';

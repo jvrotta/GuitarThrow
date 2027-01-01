@@ -1,6 +1,6 @@
 # Plano de melhoria do GuitarThrow (revisão de 2027-01-01)
 
-> Resultado da revisão completa do sistema. Estado: **Fases 1 a 5 implementadas** (falta conferir no iPhone); 6 a 9 aprovadas, em andamento.
+> Resultado da revisão completa do sistema. Estado: **Fases 1 a 6 implementadas** (falta conferir no iPhone); 7 a 9 aprovadas, em andamento.
 > Os achados da seção 2 são os da revisão, antes das correções.
 > Cada fase é um marco: termina testada, publicável e útil sozinha. O `ROADMAP.md` aponta a fase atual.
 
@@ -184,14 +184,14 @@ com o metrônomo em fones ou só visual.
 - [x] Foco e Esc nas folhas e avisos, tab descrita em palavras, zoom liberado.
 - [ ] Ajuste de atraso do fone Bluetooth: só se o usuário usar um.
 
-### Fase 6 — Som de nylon e tela de prática
+### Fase 6 — Som de nylon e tela de prática (feita em 2027-01-01)
 
-- [ ] Som novo de corda de nylon; notas do acorde continuam soando; volume do violão separado do clique; pequena variação
+- [x] Som novo de corda de nylon; notas do acorde continuam soando; volume do violão separado do clique; pequena variação
       a cada toque; batida para cima só nas cordas agudas.
-- [ ] Dedos da mão direita (p, i, m, a) na tab.
-- [ ] Linha do "agora" mais à esquerda em pé; faixa de ritmo maior nas peças de batida; opção "letras grandes".
-- [ ] Capas com o símbolo do que a peça treina; capa baixa e "o que você treina aqui" na tela da música.
-- [ ] Cor do dedo 3 longe do laranja; menos brilho; tab só redesenhada quando algo muda.
+- [x] Dedos da mão direita (p, i, m, a) na tab.
+- [x] Linha do "agora" mais à esquerda em pé; faixa de ritmo maior nas peças de batida; opção "letras grandes".
+- [x] Capas com o símbolo do que a peça treina; capa baixa e "o que você treina aqui" na tela da música.
+- [x] Cor do dedo 3 longe do laranja; menos brilho; tab só redesenhada quando algo muda.
 
 ### Fase 7 — Trilha até a primeira música dedilhada
 

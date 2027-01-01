@@ -90,6 +90,10 @@ input[type='range'] { accent-color: var(--accent); width: 45%; height: var(--tap
 .stars i { font-style: normal; }
 .stars .on { color: var(--accent); }
 .stars.big { font-size: 40px; letter-spacing: 6px; line-height: 1; }
+.stars.big i { display: inline-block; animation: star 0.45s cubic-bezier(0.2, 1.6, 0.4, 1) both; }
+.stars.big i:nth-child(2) { animation-delay: 0.15s; }
+.stars.big i:nth-child(3) { animation-delay: 0.3s; }
+@keyframes star { from { opacity: 0; transform: scale(0.3); } }
 
 /* ---------- Layers ---------- */
 .overlay:focus, .sheet:focus { outline: none; } /* focused by the app, to read them out */

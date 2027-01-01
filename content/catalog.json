@@ -6,6 +6,8 @@
     "source": "Exercício original",
     "title": "Cordas soltas",
     "tempo": 70,
+    "skill": "strings",
+    "trains": "Achar cada corda sem olhar e tocar com um som limpo.",
     "notes": 13,
     "bars": 4
   },
@@ -16,6 +18,8 @@
     "source": "Exercício original",
     "title": "Cromático 1-2-3-4",
     "tempo": 60,
+    "skill": "scale",
+    "trains": "Um dedo por casa: força e independência da mão esquerda.",
     "notes": 24,
     "bars": 6
   },
@@ -27,6 +31,8 @@
     "title": "Brilha, Brilha, Estrelinha",
     "tempo": 90,
     "genre": "tradicional",
+    "skill": "melody",
+    "trains": "Sua primeira melodia completa, com notas repetidas.",
     "notes": 42,
     "bars": 12
   },
@@ -38,6 +44,8 @@
     "title": "Ode à Alegria",
     "tempo": 100,
     "genre": "tradicional",
+    "skill": "melody",
+    "trains": "Notas vizinhas em sequência, sem pressa e sem buracos.",
     "notes": 62,
     "bars": 16
   },
@@ -49,6 +57,8 @@
     "title": "When the Saints Go Marching In",
     "tempo": 110,
     "genre": "tradicional",
+    "skill": "melody",
+    "trains": "Entrar depois do tempo 1 e segurar as notas longas.",
     "notes": 32,
     "bars": 16
   },
@@ -60,6 +70,8 @@
     "title": "Parabéns pra Você",
     "tempo": 100,
     "genre": "tradicional",
+    "skill": "melody",
+    "trains": "Ritmo de três tempos numa melodia que você já conhece.",
     "notes": 25,
     "bars": 9
   },
@@ -71,6 +83,8 @@
     "title": "Jingle Bells",
     "tempo": 110,
     "genre": "tradicional",
+    "skill": "melody",
+    "trains": "Notas repetidas com a mesma força, numa música mais longa.",
     "notes": 97,
     "bars": 32
   },
@@ -81,6 +95,8 @@
     "source": "Exercício original",
     "title": "Acordes: Mi menor e Lá menor",
     "tempo": 60,
+    "skill": "chords",
+    "trains": "Montar Mi menor e Lá menor e trocar entre os dois.",
     "notes": 9,
     "bars": 7
   },
@@ -91,6 +107,8 @@
     "source": "Exercício original",
     "title": "Acordes: Sol, Dó e Ré",
     "tempo": 60,
+    "skill": "chords",
+    "trains": "Montar Sol, Dó e Ré, os acordes de milhares de canções.",
     "notes": 8,
     "bars": 6
   },
@@ -101,6 +119,8 @@
     "source": "Exercício original",
     "title": "Escala de Dó maior",
     "tempo": 70,
+    "skill": "scale",
+    "trains": "As sete notas da escala na primeira posição.",
     "notes": 15,
     "bars": 4
   },
@@ -112,6 +132,8 @@
     "title": "Noite Feliz",
     "tempo": 80,
     "genre": "tradicional",
+    "skill": "melody",
+    "trains": "Melodia lenta em três tempos, com notas bem ligadas.",
     "notes": 46,
     "bars": 23
   },
@@ -123,6 +145,8 @@
     "title": "Primeiro Riff",
     "tempo": 80,
     "genre": "rock",
+    "skill": "riff",
+    "trains": "Repetir uma frase curta sempre no tempo.",
     "notes": 30,
     "bars": 8
   },
@@ -134,6 +158,8 @@
     "title": "Power Chords: E5, A5, D5",
     "tempo": 70,
     "genre": "rock",
+    "skill": "riff",
+    "trains": "Tocar duas cordas juntas sem esbarrar nas outras.",
     "notes": 17,
     "bars": 7
   },
@@ -145,6 +171,8 @@
     "title": "Peso na Sexta",
     "tempo": 80,
     "genre": "metal",
+    "skill": "riff",
+    "trains": "Notas graves abafadas com a palma da mão direita.",
     "notes": 43,
     "bars": 8
   },
@@ -155,6 +183,8 @@
     "source": "Exercício original",
     "title": "Batida: baixo, baixo-cima, cima-baixo-cima",
     "tempo": 70,
+    "skill": "strum",
+    "trains": "A batida mais usada em canções, sem parar a mão.",
     "notes": 49,
     "bars": 9
   },
@@ -166,6 +196,8 @@
     "title": "Garagem",
     "tempo": 90,
     "genre": "rock",
+    "skill": "riff",
+    "trains": "Mudar a mesma forma de lugar no braço.",
     "notes": 44,
     "bars": 8
   },
@@ -177,6 +209,8 @@
     "title": "Boogie de Lá",
     "tempo": 100,
     "genre": "rock",
+    "skill": "riff",
+    "trains": "O balanço do blues em doze compassos.",
     "notes": 97,
     "bars": 13
   },
@@ -188,6 +222,8 @@
     "title": "Galope",
     "tempo": 70,
     "genre": "metal",
+    "skill": "riff",
+    "trains": "Notas curtas em grupos de três, com a palma apoiada.",
     "notes": 49,
     "bars": 7
   },
@@ -199,6 +235,8 @@
     "title": "Greensleeves",
     "tempo": 80,
     "genre": "tradicional",
+    "skill": "melody",
+    "trains": "Melodia longa em três tempos, com um Sol sustenido.",
     "notes": 70,
     "bars": 31
   },
@@ -209,6 +247,8 @@
     "source": "Exercício original",
     "title": "Ritmo: Lá menor, Dó, Sol, Ré",
     "tempo": 70,
+    "skill": "strum",
+    "trains": "Trocar quatro acordes sem perder o ritmo.",
     "notes": 17,
     "bars": 5
   },
@@ -220,6 +260,8 @@
     "title": "Estrada",
     "tempo": 95,
     "genre": "rock",
+    "skill": "riff",
+    "trains": "Juntar riff e acordes na mesma música.",
     "notes": 41,
     "bars": 8
   },
@@ -231,6 +273,8 @@
     "title": "Hino de Arena",
     "tempo": 100,
     "genre": "rock",
+    "skill": "riff",
+    "trains": "Acordes de rock com pausas bem marcadas.",
     "notes": 30,
     "bars": 8
   },
@@ -242,6 +286,8 @@
     "title": "Pentatônica em Lá",
     "tempo": 80,
     "genre": "rock",
+    "skill": "scale",
+    "trains": "A escala dos solos de rock e de blues.",
     "notes": 44,
     "bars": 8
   },
@@ -253,6 +299,8 @@
     "title": "Balada Limpa",
     "tempo": 70,
     "genre": "metal",
+    "skill": "fingerpicking",
+    "trains": "Dedilhar cinco acordes deixando as notas soarem.",
     "notes": 57,
     "bars": 8
   },
@@ -264,6 +312,8 @@
     "title": "Trítono",
     "tempo": 90,
     "genre": "metal",
+    "skill": "riff",
+    "trains": "Saltos pequenos entre notas graves e tensas.",
     "notes": 37,
     "bars": 7
   },
@@ -275,6 +325,8 @@
     "title": "Arpejo Elétrico",
     "tempo": 90,
     "genre": "rock",
+    "skill": "fingerpicking",
+    "trains": "Dedilhar com uma pestana no meio do caminho.",
     "notes": 57,
     "bars": 8
   },
@@ -286,6 +338,8 @@
     "title": "Minueto em Sol",
     "tempo": 100,
     "genre": "tradicional",
+    "skill": "melody",
+    "trains": "Uma peça clássica inteira, com duas partes.",
     "notes": 126,
     "bars": 32
   },
@@ -297,6 +351,8 @@
     "title": "Motor Thrash",
     "tempo": 110,
     "genre": "metal",
+    "skill": "riff",
+    "trains": "Nota grave repetida depressa, sem endurecer a mão.",
     "notes": 43,
     "bars": 7
   },
@@ -308,6 +364,8 @@
     "title": "Solo Harmônico",
     "tempo": 72,
     "genre": "metal",
+    "skill": "solo",
+    "trains": "Um solo melódico que sobe pelo braço.",
     "notes": 71,
     "bars": 7
   },
@@ -319,6 +377,8 @@
     "title": "Solo na Estrada",
     "tempo": 100,
     "genre": "rock",
+    "skill": "solo",
+    "trains": "Frases de solo ligadas por mudanças de posição.",
     "notes": 53,
     "bars": 9
   }

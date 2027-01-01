@@ -25,10 +25,10 @@ export const NOTES: Record<string, number[]> = { ...CHORDS, E5: [40, 47], A5: [4
 /** `n` eighths at `bpm`, the first at 0.4 s. */
 export const eighths = (bpm: number, n: number) => Array.from({ length: n }, (_, i) => 0.4 + (i * 30) / bpm);
 
-/** Repeated strokes are heard and noises are not, with one string model (each model has its own test file). */
-export function repeatSuite(string: StringModel) {
+/** Repeated strokes are heard. Slow: each string model and tempo has its own test file, so they run side by side. */
+export function strokesSuite(string: StringModel, bpms: number[]) {
   describe('same notes struck again', { timeout: 30_000 }, () => {
-    it.each([60, 75, 90])('eighths at %i bpm, down and up: at least 95 percent heard, on time, none twice', (bpm) => {
+    it.each(bpms)('eighths at %i bpm, down and up: at least 95 percent heard, on time, none twice', (bpm) => {
       const times = eighths(bpm, 12);
       let heard = 0;
       let all = 0;
@@ -43,6 +43,10 @@ export function repeatSuite(string: StringModel) {
     });
   });
 
+}
+
+/** Noises over the ringing notes are not heard as strokes. */
+export function noisesSuite(string: StringModel) {
   describe('noises over ringing notes that are expected again', { timeout: 30_000 }, () => {
     // The ringing notes are the same under every noise: synthesized once.
     const ringing = new Map<string, Float32Array>();

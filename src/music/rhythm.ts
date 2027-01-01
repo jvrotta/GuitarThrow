@@ -108,12 +108,33 @@ export interface ChordShape {
   from: number;
 }
 
+/** A chord played string by string: the hand holds everything that is picked until the next chord name. */
+function pickedShape(song: Song, from: number, name: string): ChordShape {
+  const shape: ChordShape = { name, frets: Array(6).fill(null), fingers: Array(6).fill(0), from };
+  for (let i = from; i < song.events.length; i++) {
+    const e = song.events[i]!;
+    if (!e.ring || (e.chord && e.chord !== name)) break;
+    for (const n of e.notes) {
+      if (shape.frets[6 - n.string] !== null) continue; // a melody note on the same string: the shape came first
+      shape.frets[6 - n.string] = n.fret;
+      shape.fingers[6 - n.string] = n.finger ?? 0;
+    }
+  }
+  return shape;
+}
+
 /** The chord shapes of a song, one per change; a single note between two chords does not end the shape. */
 export function chordShapes(song: Song): ChordShape[] {
   const out: ChordShape[] = [];
   let name = '';
+  let picked = '';
   song.events.forEach((e, from) => {
     if (e.chord) name = e.chord;
+    if (e.ring && e.chord) {
+      if (e.chord !== picked) out.push(pickedShape(song, from, (picked = e.chord)));
+      return;
+    }
+    if (e.ring && picked) return; // inside a picked chord
     if (e.dead || e.notes.length < (e.chord ? 2 : 3)) return;
     const frets: (number | null)[] = Array(6).fill(null);
     const fingers: number[] = Array(6).fill(0);

@@ -75,12 +75,15 @@
 /* ---------- Song page ---------- */
 .song-page { padding-top: 0; }
 .d-hero {
-  position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 24px; min-height: min(360px, 46dvh);
+  position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 24px; min-height: min(250px, 32dvh);
   margin: 0 calc(-1 * (var(--gutter) + var(--right))) 0 calc(-1 * (var(--gutter) + var(--left)));
   padding: calc(16px + var(--top)) calc(var(--gutter) + var(--right)) 0 calc(var(--gutter) + var(--left)); overflow: hidden; isolation: isolate;
 }
 .d-hero .cover { position: absolute; z-index: -2; inset: 0; border-radius: 0; }
-.d-hero .cover .big { font-size: 330px; left: -26px; top: -40px; }
+.d-hero .cover .big { font-size: 220px; left: -18px; top: -26px; }
+.d-hero .cover .sym { inset: calc(var(--top) + 4px) -12px auto auto; width: 190px; height: 190px; opacity: 0.9; }
+.trains { display: grid; gap: 4px; }
+.trains p { font-size: var(--t-strong); line-height: 1.35; }
 .d-hero .cover.cv-metal .big, .d-hero .cover.cv-exercise .big { top: auto; bottom: 60px; }
 .d-hero::after {
   content: ''; position: absolute; z-index: -1; inset: 0; pointer-events: none;
@@ -152,5 +155,6 @@
 
   .song-page { display: grid; grid-template-columns: 5fr 6fr; gap: 32px; padding-top: 32px; align-items: start; align-content: start; }
   .d-hero { margin: 0; min-height: 520px; padding: 20px; border: 1px solid var(--edge); border-radius: var(--r-card); }
+  .d-hero .cover .sym { inset: 40px 40px auto auto; width: 300px; height: 300px; }
   .play-bar { position: static; margin: 0; padding: 16px; border: 1px solid var(--edge); border-radius: var(--r-card); background: var(--glass); -webkit-backdrop-filter: none; backdrop-filter: none; }
 }
