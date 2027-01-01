@@ -5,7 +5,7 @@
 ## Próximo passo
 
 0. **Plano de melhoria em `docs/PLAN.md`**: Fases 1 (base confiável), 2 (um só sistema visual, responsivo),
-   3 (ver e ouvir o ritmo) e 4 (juiz de ritmo) prontas em código. A Fase 4 só fecha com as **3 gravações do violão** (abaixo).
+   3 (ver e ouvir o ritmo) e 4 (juiz de ritmo) prontas em código. As gravações do violão (abaixo) são **opcionais**: o usuário prefere seguir sem elas por enquanto.
    Fases 5 a 9 prontas (ajustes, som de nylon, trilha, acervo, evolução e ferramentas). O plano está completo em código: **próximo = teste no iPhone**.
 1. **Teste completo no iPhone (usuário, com o violão)**, nesta ordem:
    - Menus novos: abas Início / Músicas / Afinador / Ajustes; filtros e busca em Músicas; tela da música (modo,
@@ -21,6 +21,8 @@
      As ↑ são ouvidas? Bater palma ou no corpo do violão com o acorde soando: a tab **não** pode andar.
      **3 gravações de 5 s** (Afinador → Diagnóstico → Gravar 5 s) para conferir o juiz com o som real:
      (1) um Em em colcheias ↓↑; (2) um E5 abafado em colcheias; (3) um Lá grave solto repetido.
+   - Afinador (corda nova na 1ª): tocar na 1ª corda no desenho e subir devagar; "Muito aguda" nunca pode virar "aperte".
+     Gravação guiada: Afinador → Diagnóstico → escolher 1 a 4 → Ouvir o exemplo → Gravar 5 s, seguindo as marcas.
    - Fase 5 (ajustes rápidos): errar 3 vezes no Espera → aparece "Pular"; um toque no mini-mapa não muda a música, o segundo
      muda; Afinador → "Ouvir a 6ª corda" soa no volume certo com o microfone ligado?
    - Fase 6 (som e tela): Ouvir "Balada Limpa" e "Batida" — parece violão de nylon? As notas do acorde continuam soando?
@@ -127,6 +129,7 @@
 
 ## Histórico (1 linha por tarefa, mais recente no topo)
 
+- 2027-01-01 — Afinador: corrigidos dois erros que impediam afinar a 1ª corda (a conta dava a volta e mandava apertar uma corda aguda demais; no Auto, a corda frouxa era tomada pela vizinha) e o ponteiro que atrasava em tela lenta. Diagnóstico: gravação guiada com exemplo para ouvir e marcas para acompanhar (`src/ui/tuner/takes.ts`).
 - 2027-01-01 — Fase 9 do plano: compassos mais difíceis no resumo com treino progressivo (`src/engine/training.ts`), telas Metrônomo, Acordes e Evolução e cópia de segurança (`src/ui/tools/`), tempo de prática por dia (`src/storage/history.ts`). Calibrar e Importar saíram dos atalhos do Início (estão em Ajustes e Músicas).
 - 2027-01-01 — Fase 8 do plano: de 36 para 85 peças (18 → 63 min; 40 min de dedilhado): cantigas, clássicas de Carcassi, Carulli e Giuliani, versões dedilhadas, originais, batidas, riffs e blues; estantes Dedilhado, Cantigas e Clássicas; teste de que tudo cabe na mão (`tests/hands.test.ts`).
 - 2027-01-01 — Fase 7 do plano: trilha de 11 etapas com guias curtos e desenhos (`src/ui/trail/`), 6 peças novas (mão direita, primeiras notas, 3 dedilhados, Amazing Grace), primeiros passos no Início.

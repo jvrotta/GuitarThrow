@@ -109,6 +109,8 @@ Cada marco é pequeno, testável no celular e útil sozinho. O afinador vem prim
 - **(2027-01-01) Cópia de segurança em arquivo, sem sincronização**: restaurar junta com o que há no aparelho (fica o melhor resultado, o dia mais longo); o atraso do microfone nunca é restaurado, porque é do aparelho.
 - **(2027-01-01) Tempo de prática conta só Espera e Play-along**, e no Espera para depois de 20 s sem acerto.
 
+- **(2027-01-01) Afinador só dobra a oitava de cima (± 150 cents)**: dobrar qualquer distância fazia uma corda 6 semitons aguda parecer grave e o app mandava apertar. Longe da nota no Auto, pede para escolher a corda.
+
 ### Dependências e motivo
 
 | Pacote | Motivo |

@@ -26,3 +26,14 @@
 .debug dl { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 4px 12px; margin: 0 0 12px; }
 .debug dt { color: var(--muted); }
 .debug dd { margin: 0 0 4px; font-variant-numeric: tabular-nums; }
+
+.takes { display: grid; gap: 12px; margin-bottom: 20px; font-size: 15px; }
+.take-what { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 16px; align-items: center; }
+.take-what .chord-card { grid-template-columns: minmax(0, 1fr); padding: 8px; }
+.take-what svg .finger { display: inline; }
+.take-what p { margin-top: 4px; color: var(--muted); line-height: 1.45; }
+.take-marks { display: grid; grid-template-columns: repeat(12, 1fr); gap: 4px; }
+.take-marks i { height: 36px; display: grid; place-items: center; border-radius: 8px; background: var(--surface-2); color: var(--muted); font-style: normal; font-weight: 700; }
+.take-marks .beat { color: var(--text); }
+.take-marks .on { background: var(--accent); color: var(--bg); }
+.take-status { min-height: 1.4em; text-align: center; font-weight: 600; }

@@ -37,6 +37,11 @@ describe('readTuning', () => {
     expect(readTuning(f(50), 6).string).toBe(6);
   });
 
+  it('never tells to tighten a string that is already sharp (it would break)', () => {
+    for (let m = 64.5; m < 74; m += 0.5) expect(readTuning(f(m), 1).cents, `midi ${m}`).toBeGreaterThan(0);
+    for (let m = 45; m < 64; m += 0.5) expect(readTuning(f(m), 1).cents, `midi ${m}`).toBeLessThan(0);
+  });
+
   it('labels strings 1..6', () => {
     expect(stringLabels()).toEqual(['Mi', 'Si', 'Sol', 'Ré', 'Lá', 'Mi']);
   });

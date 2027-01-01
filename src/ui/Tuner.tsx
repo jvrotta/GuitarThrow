@@ -12,10 +12,13 @@ import type { PitchState } from './usePitch';
 const HOLD_MS = 1500;
 /** Time a string must stay in tune to get its check mark. */
 const CONFIRM_MS = 400;
-/** Exponential smoothing of the needle (per animation frame). */
-const EMA = 0.35;
+/** Smoothing of the needle: time constant in ms, so a slow screen does not leave it behind. */
+const SMOOTH_MS = 40;
 /** The reference note sounds this long (s); the mic is not read meanwhile, or the app would tune itself. */
 const REFERENCE = 2.2;
+
+/** Cents beyond which Auto may be measuring against the wrong string. */
+const FAR = 150;
 
 const LABELS = stringLabels();
 
@@ -32,8 +35,8 @@ export function Tuner({ p }: { p: PitchState }) {
   const now = performance.now();
   const live = p.freq !== null && now > quietUntil.current ? readTuning(p.freq, locked) : null;
   if (live) {
-    const prev = last.current?.r;
-    const cents = prev && prev.string === live.string ? prev.cents + EMA * (live.cents - prev.cents) : live.cents;
+    const prev = last.current;
+    const cents = prev && prev.r.string === live.string ? live.cents + (prev.r.cents - live.cents) * Math.exp((prev.at - now) / SMOOTH_MS) : live.cents;
     last.current = { r: { ...live, cents }, at: now };
   }
   const shown = last.current && now - last.current.at < HOLD_MS ? last.current.r : null;
@@ -112,6 +115,8 @@ export function Tuner({ p }: { p: PitchState }) {
 function verdict(r: TuningReading | null, locked: number | null): string {
   if (!r) return locked ? `${locked}ª corda travada · toque essa corda` : 'Toque uma corda solta';
   const c = Math.round(r.cents);
+  // Halfway between two strings, Auto cannot know which one is being tuned.
+  if (locked === null && Math.abs(c) > FAR) return 'Longe da nota · toque no desenho a corda que está afinando';
   if (Math.abs(r.cents) < IN_TUNE) return '✓ Afinada';
   if (Math.abs(c) >= 100) return c < 0 ? '▲ Muito grave · aperte a tarraxa' : '▼ Muito aguda · afrouxe a tarraxa';
   return c < 0 ? '▲ Aperte um pouco' : '▼ Afrouxe um pouco';

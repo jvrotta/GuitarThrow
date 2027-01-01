@@ -5,14 +5,19 @@ export interface TuningReading {
   string: number;
   /** MIDI number of that open string. */
   targetMidi: number;
-  /** Deviation from the open string in cents, octave-folded into [-600, 600). */
+  /** Deviation from the open string in cents; beyond ±600 the string is really that far off. */
   cents: number;
 }
+
+/** Cents around the octave above that count as the harmonic of the string. */
+const OCTAVE_WINDOW = 150;
 
 /**
  * Measures a frequency against an open string — the locked one, or the nearest one.
  * Measuring against the string (not the nearest semitone) keeps a badly detuned string
- * from showing up as a different note; octave folding absorbs harmonic (octave) errors.
+ * from showing up as a different note. Only a reading right at the octave above is folded (the detector
+ * heard the harmonic; no string gets there without breaking). Anything else stays as it is: folding a
+ * sharp string into "flat" would tell the player to tighten it until it breaks.
  */
 export function readTuning(
   freq: number,
@@ -23,7 +28,7 @@ export function readTuning(
   const string = lockedString ?? nearestString(midi, tuning);
   const targetMidi = tuning[tuning.length - string]!;
   let cents = (midi - targetMidi) * 100;
-  cents -= 1200 * Math.round(cents / 1200);
+  if (Math.abs(cents - 1200) <= OCTAVE_WINDOW) cents -= 1200;
   return { string, targetMidi, cents };
 }
 

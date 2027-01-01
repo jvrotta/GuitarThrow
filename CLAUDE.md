@@ -39,7 +39,7 @@ Marco atual: **Fases 1 a 9 do `docs/PLAN.md` prontas em código (plano completo)
 | Tela de prática (topo, controles + Opções, mini-mapa, resumo; microfone→juiz, relógio+metrônomo, teclado) | `src/ui/practice/` (`Practice.tsx`, `Hud.tsx`, `Controls.tsx`, `useJudge.ts`, `useFeedback.ts`, `useClock.ts`, `useTransport.ts`, `useKeys.ts`) |
 | Persistência (IndexedDB: ajustes, progresso, importadas, dias, cópia em arquivo) | `src/storage/index.ts` (`history.ts`, `backup.ts`) |
 | Entrada do app e ordem dos estilos | `src/main.tsx` |
-| Afinador: cabeça do violão (SVG) e medidor | `src/ui/tuner/Headstock.tsx`, `src/ui/tuner/Gauge.tsx` |
+| Afinador: cabeça do violão (SVG) e medidor | `src/ui/tuner/Headstock.tsx`, `src/ui/tuner/Gauge.tsx`; gravação guiada: `takes.ts`, `GuidedTakes.tsx` |
 | Scripts: conteúdo (alphaTex → JSON + catálogo), ícones | `scripts/build-content.mjs`, `scripts/gen-icons.mjs` |
 | Testes (Vitest), gerador de áudio realista e áudios de teste (WAV) | `tests/`, `tests/synth.ts`, `tests/fixtures/` |
 | Testes de batida repetida e ruídos (dois modelos de corda) | `tests/restrikes.ts`, `tests/repeat*.test.ts` (um arquivo por modelo e andamento: rodam em paralelo) |
